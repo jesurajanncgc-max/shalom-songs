@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>கிறிஸ்தவ பாடல்கள்</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #f8d7e0 0%, #c85a9b 55%, #f5b992 100%);
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      background: #141414;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 600; }
+    .header-icons { display: flex; gap: 16px; font-size: 18px; opacity: 0.9; }
+
+    /* Tabs */
+    .tabs {
+      background: #141414;
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid #2b2b2b;
+    }
+    .tab {
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .tab.active { border-bottom: 3px solid #f5c518; color: #fff; }
+
+    /* Content */
+    .content { padding: 14px; }
+
+    .banner {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    /* Tamil Letter Grid */
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    .letter-btn {
+      background: rgba(255, 255, 255, 0.92);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 2px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+      transition: transform 0.1s;
+    }
+    .letter-btn:active { transform: scale(0.94); background: #fff3b0; }
+
+    /* Shortcuts Grid */
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .shortcut-card {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 14px;
+      padding: 18px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .shortcut-icon { font-size: 24px; margin-bottom: 8px; }
+    .shortcut-label { font-size: 13px; font-weight: 600; color: #222; }
+
+    /* Other Views */
+    .hidden { display: none; }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .empty-msg {
+      background: rgba(255,255,255,0.85);
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      color: #444;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <span>☰</span>
+      <span>SHALOM SONGS</span>
+    </div>
+    <div class="header-icons">
+      <span>⚙️</span>
+      <span>📺</span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('all', this)">ALL SONGS</div>
+    <div class="tab" onclick="showTab('search', this)">SEARCH</div>
+    <div class="tab" onclick="showTab('albums', this)">ALBUMS</div>
+    <div class="tab" onclick="showTab('favorites', this)">FAVORITES</div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+
+    <!-- ALL SONGS VIEW -->
+    <div id="view-all">
+      <div class="banner">
+        <span>SHALOM SONGS</span>
+        <span>›</span>
+      </div>
+
+      <div class="section-title">Songs Index</div>
+      <div class="letter-grid" id="letterGrid"></div>
+
+      <div class="section-title">App Shortcuts</div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-card" onclick="showTab('favorites', document.querySelectorAll('.tab')[3])">
+          <div class="shortcut-icon" style="color:#e53935;">♡</div>
+          <div class="shortcut-label">Favorites</div>
+        </div>
+        <div class="shortcut-card" onclick="alert('அடுத்த கட்டத்தில் புதிய பாடல் சேர்க்கும் வசதி இணைக்கப்படும்.')">
+          <div class="shortcut-icon" style="color:#1e88e5;">＋</div>
+          <div class="shortcut-label">Add Song</div>
+        </div>
+        <div class="shortcut-card" onclick="alert('QR ஸ்கேன் வசதி பிறகு இணைக்கப்படும்.')">
+          <div class="shortcut-icon" style="color:#7cb342;">⊞</div>
+          <div class="shortcut-label">Scan QR</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH VIEW -->
+    <div id="view-search" class="hidden">
+      <input type="text" class="search-box" placeholder="பாடல் தலைப்பைத் தேடுங்கள்...">
+      <div class="empty-msg">இன்னும் பாடல்கள் சேர்க்கப்படவில்லை.<br>ஆப் வடிவமைப்பு முடிந்ததும் 162 பாடல்களும் இங்கே இணைக்கப்படும்.</div>
+    </div>
+
+    <!-- ALBUMS VIEW -->
+    <div id="view-albums" class="hidden">
+      <div class="empty-msg">ஆல்பங்கள் (Albums) பகுதி தயாராக உள்ளது.<br>பிறகு வகை வாரியாகப் பாடல்களைப் பிரிக்கலாம்.</div>
+    </div>
+
+    <!-- FAVORITES VIEW -->
+    <div id="view-favorites" class="hidden">
+      <div class="empty-msg">பிடித்த பாடல்கள் (Favorites) காலியாக உள்ளது.</div>
+    </div>
+
+  </div>
+
+  <script>
+    const letters = [
+      'அ','ஆ','இ','ஈ','உ','ஊ',
+      'எ','ஏ','ஐ','ஒ','ஓ','க',
+      'ச','ஞ','ட','த','ந','ப',
+      'ம','ய','ர','ல','வ','ஜ',
+      'ஷ','ஸ','ஸ்ரீ','ஹ'
+    ];
+
+    const grid = document.getElementById('letterGrid');
+    letters.forEach(letter => {
+      const btn = document.createElement('button');
+      btn.className = 'letter-btn';
+      btn.textContent = letter;
+      btn.onclick = () => {
+        alert(`"${letter}" என்ற எழுத்தில் தொடங்கும் பாடல்கள் இன்னும் சேர்க்கப்படவில்லை.`);
+      };
+      grid.appendChild(btn);
+    });
+
+    function showTab(tabName, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('view-all').classList.add('hidden');
+      document.getElementById('view-search').classList.add('hidden');
+      document.getElementById('view-albums').classList.add('hidden');
+      document.getElementById('view-favorites').classList.add('hidden');
+      document.getElementById('view-' + tabName).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
