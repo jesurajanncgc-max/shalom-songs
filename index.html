@@ -25,7 +25,8 @@
       top: 0;
       z-index: 10;
     }
-    .header-left { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; }
+    .header-left { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; max-width: 72%; }
+    #headerTitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .back-icon-btn {
       background: #262626;
       color: #fff;
@@ -34,6 +35,7 @@
       font-size: 18px;
       cursor: pointer;
       padding: 4px 10px;
+      flex-shrink: 0;
     }
     .tabs {
       background: #141414;
@@ -43,8 +45,8 @@
     }
     .tab {
       color: #fff;
-      padding: 12px 16px;
-      font-size: 13px;
+      padding: 12px 14px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -85,12 +87,27 @@
     .letter-btn:active { transform: scale(0.95); background: #f5c518; }
     .screen { min-height: calc(100vh - 140px); }
     .hidden { display: none; }
-    .search-box {
+    .search-box, .form-input, .form-textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
       border: none;
       font-size: 15px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.96);
+      color: #111;
+    }
+    .form-textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
+    .btn-primary {
+      width: 100%;
+      background: #141414;
+      color: #f5c518;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
       margin-bottom: 14px;
     }
     .song-card, .empty-msg {
@@ -100,12 +117,27 @@
       margin-bottom: 10px;
       color: #222;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .song-card { cursor: pointer; }
+    .song-card-main { flex: 1; cursor: pointer; }
     .song-title { font-size: 17px; font-weight: 700; }
     .song-meta { font-size: 12px; color: #555; margin-top: 4px; }
+    .icon-btn {
+      background: #f3f3f3;
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      font-size: 19px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn.fav-active { color: #e53935; border-color: #e53935; background: #ffebee; }
 
-    /* Dark Lyrics Screen with Line Gaps */
+    /* Dark Lyrics Screen */
     .lyrics-box {
       background: #141414;
       color: #ffffff;
@@ -114,48 +146,45 @@
       box-shadow: 0 6px 18px rgba(0,0,0,0.35);
       border: 1px solid #2b2b2b;
     }
-    .lyrics-box .song-title {
-      color: #f5c518;
-      font-size: 19px;
-      font-weight: 800;
+    .lyrics-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
+    .lyrics-box .song-title { color: #f5c518; font-size: 19px; font-weight: 800; }
     .lyrics-box .song-meta {
       color: #cccccc;
       margin-top: 6px;
       padding-bottom: 12px;
       border-bottom: 1px solid #2d2d2d;
     }
-    .lyrics-lines {
-      margin-top: 18px;
-    }
+    .lyrics-lines { margin-top: 18px; }
     .lyric-line {
       font-size: 17px;
       font-weight: 700;
       line-height: 2.2;
       color: #ffffff;
       margin-bottom: 12px;
-      letter-spacing: 0.2px;
     }
-    .lyric-line:empty {
-      height: 14px;
-      margin-bottom: 4px;
-    }
+    .lyric-line:empty { height: 14px; margin-bottom: 4px; }
   </style>
 </head>
 <body>
   <div class="header">
     <div class="header-left">
-      <button id="headerBackBtn" class="back-icon-btn hidden" onclick="goBackScreen(true)">←</button>
+      <button id="headerBackBtn" class="back-icon-btn hidden" onclick="handleBackAction()">←</button>
       <span id="headerTitle">SHALOM SONGS</span>
     </div>
     <div id="songCount" style="font-size:13px;">0 songs</div>
   </div>
 
   <div id="tabsBar" class="tabs">
-    <div class="tab active" onclick="showTab('all', this)">ALL SONGS</div>
-    <div class="tab" onclick="showTab('search', this)">SEARCH</div>
-    <div class="tab" onclick="showTab('albums', this)">ALBUMS</div>
-    <div class="tab" onclick="showTab('favorites', this)">FAVORITES</div>
+    <div class="tab active" data-tab="all" onclick="showTab('all', this)">ALL SONGS</div>
+    <div class="tab" data-tab="search" onclick="showTab('search', this)">SEARCH</div>
+    <div class="tab" data-tab="albums" onclick="showTab('albums', this)">ALBUMS</div>
+    <div class="tab" data-tab="favorites" onclick="showTab('favorites', this)">FAVORITES</div>
+    <div class="tab" data-tab="mylist" onclick="showTab('mylist', this)">MY SONG LIST</div>
   </div>
 
   <div class="content">
@@ -186,7 +215,15 @@
     </div>
 
     <div id="screen-favorites" class="screen hidden">
-      <div class="empty-msg">Favorites பிறகு இணைக்கப்படும்.</div>
+      <div id="favoritesList"></div>
+    </div>
+
+    <div id="screen-mylist" class="screen hidden">
+      <div class="section-title">என் சொந்தப் பாடல் பட்டியல் (உங்களுக்கு மட்டும்)</div>
+      <input type="text" id="customTitle" class="form-input" placeholder="பாடல் தலைப்பு...">
+      <textarea id="customLyrics" class="form-textarea" placeholder="பாடல் வரிகளை இங்கே டைப் செய்யவும்..."></textarea>
+      <button class="btn-primary" onclick="saveCustomSong()">Save to My Song List</button>
+      <div id="mySongList"></div>
     </div>
   </div>
 
@@ -199,11 +236,17 @@
       'ஷ','ஸ','ஸ்ரீ','ஹ'
     ];
 
+    const FAV_KEY = 'shalom_favorites_v1';
+    const CUSTOM_KEY = 'shalom_custom_songs_v1';
+
     let songs = [];
-    let currentScreen = 'home';
+    let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    let customSongs = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
     let currentLetter = null;
-    let previousTab = 'all';
-    let navStack = ['home'];
+    let currentTab = 'all';
+    let currentLyricsItem = null;
+    let stateStack = [{ type: 'tab', tab: 'all', title: 'SHALOM SONGS' }];
+    let ignorePopState = false;
 
     function getTamilGroupLetter(title) {
       const t = (title || '').trim();
@@ -228,40 +271,79 @@
       return baseMap[first] || first;
     }
 
-    function setScreen(name, titleText, showBack, hideTabs, pushHistory = true) {
-      currentScreen = name;
-      ['home', 'letter', 'lyrics', 'search', 'albums', 'favorites'].forEach(s => {
-        document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
-      });
-      document.getElementById('headerTitle').textContent = titleText;
-      document.getElementById('headerBackBtn').classList.toggle('hidden', !showBack);
-      document.getElementById('tabsBar').classList.toggle('hidden', !!hideTabs);
-      window.scrollTo(0, 0);
+    function isFav(songKey) {
+      return favorites.includes(String(songKey));
+    }
 
-      if (pushHistory) {
-        navStack.push(name);
-        history.pushState({ screen: name, letter: currentLetter }, '');
+    function toggleFav(songKey, ev) {
+      if (ev) ev.stopPropagation();
+      const key = String(songKey);
+      if (favorites.includes(key)) {
+        favorites = favorites.filter(k => k !== key);
+      } else {
+        favorites.push(key);
+      }
+      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      if (currentLetter) openLetterScreen(currentLetter, false);
+      if (currentTab === 'favorites') renderFavorites();
+      if (currentTab === 'search') renderSearch();
+      if (currentLyricsItem && String(currentLyricsItem.key) === key) {
+        openLyricsScreen(currentLyricsItem, false);
       }
     }
 
-    function goBackScreen(fromButton = false) {
-      if (currentScreen === 'lyrics') {
-        if (currentLetter) {
-          openLetterScreen(currentLetter, !fromButton);
-        } else {
-          showTab(previousTab, null, !fromButton);
-        }
-      } else if (currentScreen === 'letter') {
-        currentLetter = null;
-        setScreen('home', 'SHALOM SONGS', false, false, !fromButton);
-      } else if (currentScreen !== 'home') {
-        showTab('all', null, !fromButton);
+    function renderState(st) {
+      const screens = ['home', 'letter', 'lyrics', 'search', 'albums', 'favorites', 'mylist'];
+      screens.forEach(s => document.getElementById('screen-' + s).classList.add('hidden'));
+
+      document.getElementById('headerTitle').textContent = st.title;
+      const showBack = stateStack.length > 1;
+      document.getElementById('headerBackBtn').classList.toggle('hidden', !showBack);
+      document.getElementById('tabsBar').classList.toggle('hidden', st.type === 'letter' || st.type === 'lyrics');
+
+      if (st.type === 'tab') {
+        currentTab = st.tab;
+        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === st.tab));
+        document.getElementById('screen-' + (st.tab === 'all' ? 'home' : st.tab)).classList.remove('hidden');
+        if (st.tab === 'favorites') renderFavorites();
+        if (st.tab === 'mylist') renderMySongList();
+        if (st.tab === 'search') renderSearch();
+        if (st.tab === 'albums') renderAlbums();
+      } else if (st.type === 'letter') {
+        currentLetter = st.letter;
+        document.getElementById('screen-letter').classList.remove('hidden');
+      } else if (st.type === 'lyrics') {
+        currentLyricsItem = st.item;
+        document.getElementById('screen-lyrics').classList.remove('hidden');
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function pushState(st) {
+      stateStack.push(st);
+      history.pushState({ depth: stateStack.length }, '');
+      renderState(st);
+    }
+
+    function handleBackAction() {
+      if (stateStack.length > 1) {
+        ignorePopState = true;
+        history.back();
+        setTimeout(() => {
+          stateStack.pop();
+          renderState(stateStack[stateStack.length - 1]);
+          ignorePopState = false;
+        }, 50);
       }
     }
 
     window.addEventListener('popstate', () => {
-      if (currentScreen !== 'home') {
-        goBackScreen(true);
+      if (ignorePopState) return;
+      if (stateStack.length > 1) {
+        stateStack.pop();
+        renderState(stateStack[stateStack.length - 1]);
+      } else {
+        history.pushState({ depth: 1 }, '');
       }
     });
 
@@ -277,6 +359,7 @@
             document.getElementById('statusText').textContent = `${songs.length} loaded`;
             renderAlbums();
             renderSearch();
+            renderFavorites();
             return;
           }
         } catch (e) {}
@@ -296,84 +379,146 @@
       });
     }
 
-    function openLetterScreen(letter, pushHistory = true) {
+    function openLetterScreen(letter, push = true) {
       currentLetter = letter;
       const matched = songs.filter(s => getTamilGroupLetter(s.title) === letter);
       const listEl = document.getElementById('letterSongList');
-
-      if (!matched.length) {
-        listEl.innerHTML = `<div class="empty-msg">"${letter}" எழுத்தில் தொடங்கும் பாடல்கள் இல்லை.</div>`;
-      } else {
-        listEl.innerHTML = matched.map(s => `
-          <div class="song-card" onclick="openLyricsScreen(${s.id})">
-            <div class="song-title">${s.title}</div>
-            <div class="song-meta">${s.category || ''} • ${s.language || ''}</div>
+      listEl.innerHTML = matched.length ? matched.map(s => {
+        const key = 's_' + s.id;
+        const active = isFav(key);
+        return `
+          <div class="song-card">
+            <div class="song-card-main" onclick='openLyricsScreen(${JSON.stringify({ key, title: s.title, category: s.category || "", language: s.language || "", lyrics: s.lyrics || "" })}, true)'>
+              <div class="song-title">${s.title}</div>
+              <div class="song-meta">${s.category || ''} • ${s.language || ''}</div>
+            </div>
+            <button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${key}', event)">${active ? '♥' : '♡'}</button>
           </div>
-        `).join('');
-      }
-      setScreen('letter', `${letter} (${matched.length})`, true, true, pushHistory);
+        `;
+      }).join('') : `<div class="empty-msg">"${letter}" எழுத்தில் பாடல்கள் இல்லை.</div>`;
+
+      const st = { type: 'letter', letter, title: `${letter} (${matched.length})` };
+      if (push) pushState(st);
+      else { stateStack[stateStack.length - 1] = st; renderState(st); }
     }
 
     function formatLyricsHtml(rawLyrics) {
-      const lines = String(rawLyrics || '').replace(/\r\n/g, '\n').split('\n');
-      return lines.map(line => `<div class="lyric-line">${line.trim() ? line : ''}</div>`).join('');
+      return String(rawLyrics || '').replace(/\r\n/g, '\n').split('\n')
+        .map(line => `<div class="lyric-line">${line.trim() ? line : ''}</div>`).join('');
     }
 
-    function openLyricsScreen(id) {
-      const song = songs.find(s => s.id === id);
-      if (!song) return;
+    function openLyricsScreen(item, push = true) {
+      currentLyricsItem = item;
+      const active = isFav(item.key);
       document.getElementById('lyricsBox').innerHTML = `
         <div class="lyrics-box">
-          <div class="song-title">${song.title}</div>
-          <div class="song-meta">${song.category || ''} • ${song.language || ''}</div>
-          <div class="lyrics-lines">${formatLyricsHtml(song.lyrics)}</div>
+          <div class="lyrics-top">
+            <div>
+              <div class="song-title">${item.title}</div>
+              <div class="song-meta">${item.category || ''} ${item.language ? '• ' + item.language : ''}</div>
+            </div>
+            <button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${item.key}', event)">${active ? '♥' : '♡'}</button>
+          </div>
+          <div class="lyrics-lines">${formatLyricsHtml(item.lyrics)}</div>
         </div>
       `;
-      setScreen('lyrics', song.title, true, true, true);
+      const st = { type: 'lyrics', item, title: item.title };
+      if (push) pushState(st);
+      else { stateStack[stateStack.length - 1] = st; renderState(st); }
+    }
+
+    function renderFavorites() {
+      const allItems = [
+        ...songs.map(s => ({ key: 's_' + s.id, title: s.title, category: s.category || '', language: s.language || '', lyrics: s.lyrics || '' })),
+        ...customSongs.map(c => ({ key: c.key, title: c.title, category: 'My Song List', language: '', lyrics: c.lyrics || '' }))
+      ];
+      const favItems = allItems.filter(it => favorites.includes(String(it.key)));
+      document.getElementById('favoritesList').innerHTML = favItems.length ? favItems.map(it => `
+        <div class="song-card">
+          <div class="song-card-main" onclick='openLyricsScreen(${JSON.stringify(it)}, true)'>
+            <div class="song-title">${it.title}</div>
+            <div class="song-meta">${it.category}</div>
+          </div>
+          <button class="icon-btn fav-active" onclick="toggleFav('${it.key}', event)">♥</button>
+        </div>
+      `).join('') : '<div class="empty-msg">Favorites காலியாக உள்ளது. பாடல்களின் பக்கத்தில் உள்ள ♡ ஐகானைத் தொடவும்.</div>';
+    }
+
+    function saveCustomSong() {
+      const title = document.getElementById('customTitle').value.trim();
+      const lyrics = document.getElementById('customLyrics').value.trim();
+      if (!title || !lyrics) return;
+      customSongs.unshift({ key: 'c_' + Date.now(), title, lyrics });
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(customSongs));
+      document.getElementById('customTitle').value = '';
+      document.getElementById('customLyrics').value = '';
+      renderMySongList();
+    }
+
+    function deleteCustomSong(key, ev) {
+      ev.stopPropagation();
+      customSongs = customSongs.filter(c => c.key !== key);
+      favorites = favorites.filter(k => k !== key);
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(customSongs));
+      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      renderMySongList();
+    }
+
+    function renderMySongList() {
+      document.getElementById('mySongList').innerHTML = customSongs.length ? customSongs.map(c => {
+        const item = { key: c.key, title: c.title, category: 'My Song List', language: '', lyrics: c.lyrics };
+        return `
+          <div class="song-card">
+            <div class="song-card-main" onclick='openLyricsScreen(${JSON.stringify(item)}, true)'>
+              <div class="song-title">${c.title}</div>
+              <div class="song-meta">Saved locally</div>
+            </div>
+            <button class="icon-btn" onclick="deleteCustomSong('${c.key}', event)">🗑</button>
+          </div>
+        `;
+      }).join('') : '<div class="empty-msg">இன்னும் சொந்தப் பாடல்கள் சேர்க்கப்படவில்லை.</div>';
     }
 
     function renderSearch() {
       const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-      const el = document.getElementById('searchResults');
       const matched = q
         ? songs.filter(s => (s.title || '').toLowerCase().includes(q) || (s.lyrics || '').toLowerCase().includes(q))
         : songs.slice(0, 20);
-      el.innerHTML = matched.length ? matched.map(s => `
-        <div class="song-card" onclick="previousTab='search'; currentLetter=null; openLyricsScreen(${s.id});">
-          <div class="song-title">${s.title}</div>
-          <div class="song-meta">${s.category || ''}</div>
-        </div>
-      `).join('') : '<div class="empty-msg">பாடல் கிடைக்கவில்லை.</div>';
+      document.getElementById('searchResults').innerHTML = matched.length ? matched.map(s => {
+        const key = 's_' + s.id;
+        const active = isFav(key);
+        const item = { key, title: s.title, category: s.category || '', language: s.language || '', lyrics: s.lyrics || '' };
+        return `
+          <div class="song-card">
+            <div class="song-card-main" onclick='openLyricsScreen(${JSON.stringify(item)}, true)'>
+              <div class="song-title">${s.title}</div>
+              <div class="song-meta">${s.category || ''}</div>
+            </div>
+            <button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${key}', event)">${active ? '♥' : '♡'}</button>
+          </div>
+        `;
+      }).join('') : '<div class="empty-msg">பாடல் கிடைக்கவில்லை.</div>';
     }
 
     function renderAlbums() {
       const cats = [...new Set(songs.map(s => s.category).filter(Boolean))];
       document.getElementById('albumsList').innerHTML = cats.length ? cats.map(c => {
         const count = songs.filter(s => s.category === c).length;
-        return `<div class="song-card"><div class="song-title">${c}</div><div class="song-meta">${count} songs</div></div>`;
+        return `<div class="song-card"><div class="song-card-main"><div class="song-title">${c}</div><div class="song-meta">${count} songs</div></div></div>`;
       }).join('') : '<div class="empty-msg">ஆல்பங்கள் இல்லை.</div>';
     }
 
-    function showTab(tabName, el, pushHistory = true) {
-      previousTab = tabName;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      if (el) {
-        el.classList.add('active');
-      } else {
-        const idx = ['all', 'search', 'albums', 'favorites'].indexOf(tabName);
-        if (idx >= 0) document.querySelectorAll('.tab')[idx].classList.add('active');
-      }
-      if (tabName === 'all') {
-        currentLetter = null;
-        setScreen('home', 'SHALOM SONGS', false, false, pushHistory);
-      } else {
-        setScreen(tabName, tabName.toUpperCase(), false, false, pushHistory);
-      }
+    function showTab(tabName) {
+      const titleMap = {
+        all: 'SHALOM SONGS',
+        search: 'SEARCH',
+        albums: 'ALBUMS',
+        favorites: 'FAVORITES',
+        mylist: 'MY SONG LIST'
+      };
+      const st = { type: 'tab', tab: tabName, title: titleMap[tabName] || 'SHALOM SONGS' };
+      stateStack = [st];
+      history.replaceState({ depth: 1 }, '');
+      renderState(st);
     }
 
-    history.replaceState({ screen: 'home', letter: null }, '');
-    renderLetterGrid();
-    loadSongs();
-  </script>
-</body>
-</html>
