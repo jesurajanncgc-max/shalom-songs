@@ -20,7 +20,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(env(safe-area-inset-top, 14px) + 14px) 16px 14px 16px;
+      padding: calc(env(safe-area-inset-top, 14px) + 16px) 16px 14px 16px;
       position: sticky;
       top: 0;
       z-index: 10;
@@ -61,8 +61,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 16px;
-      font-weight: 500;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
       color: #222;
       margin-bottom: 18px;
     }
@@ -85,7 +86,7 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.12);
     }
     .letter-btn:active { transform: scale(0.95); background: #f5c518; }
-    .screen { min-height: calc(100vh - 140px); }
+    .screen { min-height: calc(100vh - 145px); }
     .hidden { display: none; }
     .search-box, .form-input, .form-textarea {
       width: 100%;
@@ -139,7 +140,7 @@
 
     /* Dark Lyrics Screen */
     .lyrics-box {
-      background: #141414;
+     background: #141414;
       color: #ffffff;
       padding: 22px 18px;
       border-radius: 14px;
@@ -180,11 +181,11 @@
   </div>
 
   <div id="tabsBar" class="tabs">
-    <div class="tab active" data-tab="all" onclick="showTab('all', this)">ALL SONGS</div>
-    <div class="tab" data-tab="search" onclick="showTab('search', this)">SEARCH</div>
-    <div class="tab" data-tab="albums" onclick="showTab('albums', this)">ALBUMS</div>
-    <div class="tab" data-tab="favorites" onclick="showTab('favorites', this)">FAVORITES</div>
-    <div class="tab" data-tab="mylist" onclick="showTab('mylist', this)">MY SONG LIST</div>
+    <div class="tab active" data-tab="all" onclick="showTab('all')">ALL SONGS</div>
+    <div class="tab" data-tab="search" onclick="showTab('search')">SEARCH</div>
+    <div class="tab" data-tab="albums" onclick="showTab('albums')">ALBUMS</div>
+    <div class="tab" data-tab="favorites" onclick="showTab('favorites')">FAVORITES</div>
+    <div class="tab" data-tab="mylist" onclick="showTab('mylist')">MY SONG LIST</div>
   </div>
 
   <div class="content">
@@ -244,7 +245,7 @@
     let customSongs = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
     let currentLetter = null;
     let currentTab = 'all';
-    let currentLyricsItem = null;
+    let currentLyricsKey = null;
     let stateStack = [{ type: 'tab', tab: 'all', title: 'SHALOM SONGS' }];
     let ignorePopState = false;
 
@@ -271,6 +272,25 @@
       return baseMap[first] || first;
     }
 
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function findSongByKey(songKey) {
+      const key = String(songKey);
+      if (key.startsWith('c_')) {
+        const c = customSongs.find(item => String(item.key) === key);
+        return c ? { key: c.key, title: c.title, category: 'My Song List', language: '', lyrics: c.lyrics || '' } : null;
+      }
+      const idPart = key.startsWith('s_') ? key.slice(2) : key;
+      const s = songs.find(item => String(item.id) === idPart);
+      return s ? { key: 's_' + s.id, title: s.title, category: s.category || '', language: s.language || '', lyrics: s.lyrics || '' } : null;
+    }
+
     function isFav(songKey) {
       return favorites.includes(String(songKey));
     }
@@ -287,8 +307,9 @@
       if (currentLetter) openLetterScreen(currentLetter, false);
       if (currentTab === 'favorites') renderFavorites();
       if (currentTab === 'search') renderSearch();
-      if (currentLyricsItem && String(currentLyricsItem.key) === key) {
-        openLyricsScreen(currentLyricsItem, false);
+      if (currentLyricsKey === key) {
+        const item = findSongByKey(key);
+        if (item) renderLyricsBox(item);
       }
     }
 
@@ -313,7 +334,9 @@
         currentLetter = st.letter;
         document.getElementById('screen-letter').classList.remove('hidden');
       } else if (st.type === 'lyrics') {
-        currentLyricsItem = st.item;
+        currentLyricsKey = st.key;
+        const item = findSongByKey(st.key);
+        if (item) renderLyricsBox(item);
         document.getElementById('screen-lyrics').classList.remove('hidden');
       }
       window.scrollTo(0, 0);
@@ -349,22 +372,29 @@
 
     async function loadSongs() {
       const candidates = ['./songs.json', './data.json'];
+      let lastError = 'JSON not found';
       for (const url of candidates) {
         try {
           const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
-          if (res.ok) {
-            const data = await res.json();
-            songs = Array.isArray(data) ? data : (data.songs || []);
-            document.getElementById('songCount').textContent = `${songs.length} songs`;
-            document.getElementById('statusText').textContent = `${songs.length} loaded`;
-            renderAlbums();
-            renderSearch();
-            renderFavorites();
-            return;
+          if (!res.ok) {
+            lastError = `${url} (${res.status})`;
+            continue;
           }
-        } catch (e) {}
+          const data = await res.json();
+          songs = Array.isArray(data) ? data : (data.songs || []);
+          document.getElementById('songCount').textContent = `${songs.length} songs`;
+          document.getElementById('statusText').textContent = `${songs.length} loaded`;
+          renderAlbums();
+          renderSearch();
+          renderFavorites();
+          return;
+        } catch (e) {
+          lastError = `${url} parse/network error`;
+        }
       }
-      document.getElementById('statusText').textContent = 'JSON not found';
+
+      document.getElementById('statusText').textContent = lastError;
+      document.getElementById('songCount').textContent = 'Error';
     }
 
     function renderLetterGrid() {
@@ -379,23 +409,34 @@
       });
     }
 
+    function buildSongCardHtml(item, showDelete = false) {
+      const active = isFav(item.key);
+      const rightBtn = showDelete
+        ? `<button class="icon-btn" onclick="deleteCustomSong('${escapeHtml(item.key)}', event)">🗑</button>`
+        : `<button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${escapeHtml(item.key)}', event)">${active ? '♥' : '♡'}</button>`;
+      return `
+        <div class="song-card">
+          <div class="song-card-main" onclick="openLyricsByKey('${escapeHtml(item.key)}')">
+            <div class="song-title">${escapeHtml(item.title)}</div>
+            <div class="song-meta">${escapeHtml(item.category)}${item.language ? ' • ' + escapeHtml(item.language) : ''}</div>
+          </div>
+          ${rightBtn}
+        </div>
+      `;
+    }
+
     function openLetterScreen(letter, push = true) {
       currentLetter = letter;
       const matched = songs.filter(s => getTamilGroupLetter(s.title) === letter);
       const listEl = document.getElementById('letterSongList');
-      listEl.innerHTML = matched.length ? matched.map(s => {
-        const key = 's_' + s.id;
-        const active = isFav(key);
-        return `
-          <div class="song-card">
-            <div class="song-card-main" onclick='openLyricsScreen(${JSON.stringify({ key, title: s.title, category: s.category || "", language: s.language || "", lyrics: s.lyrics || "" })}, true)'>
-              <div class="song-title">${s.title}</div>
-              <div class="song-meta">${s.category || ''} • ${s.language || ''}</div>
-            </div>
-            <button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${key}', event)">${active ? '♥' : '♡'}</button>
-          </div>
-        `;
-      }).join('') : `<div class="empty-msg">"${letter}" எழுத்தில் பாடல்கள் இல்லை.</div>`;
+      listEl.innerHTML = matched.length
+        ? matched.map(s => buildSongCardHtml({
+            key: 's_' + s.id,
+            title: s.title,
+            category: s.category || '',
+            language: s.language || ''
+          })).join('')
+        : `<div class="empty-msg">"${escapeHtml(letter)}" எழுத்தில் பாடல்கள் இல்லை.</div>`;
 
       const st = { type: 'letter', letter, title: `${letter} (${matched.length})` };
       if (push) pushState(st);
@@ -404,44 +445,42 @@
 
     function formatLyricsHtml(rawLyrics) {
       return String(rawLyrics || '').replace(/\r\n/g, '\n').split('\n')
-        .map(line => `<div class="lyric-line">${line.trim() ? line : ''}</div>`).join('');
+        .map(line => `<div class="lyric-line">${line.trim() ? escapeHtml(line) : ''}</div>`).join('');
     }
 
-    function openLyricsScreen(item, push = true) {
-      currentLyricsItem = item;
+    function renderLyricsBox(item) {
       const active = isFav(item.key);
       document.getElementById('lyricsBox').innerHTML = `
         <div class="lyrics-box">
           <div class="lyrics-top">
             <div>
-              <div class="song-title">${item.title}</div>
-              <div class="song-meta">${item.category || ''} ${item.language ? '• ' + item.language : ''}</div>
+              <div class="song-title">${escapeHtml(item.title)}</div>
+              <div class="song-meta">${escapeHtml(item.category)}${item.language ? ' • ' + escapeHtml(item.language) : ''}</div>
             </div>
-            <button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${item.key}', event)">${active ? '♥' : '♡'}</button>
+            <button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${escapeHtml(item.key)}', event)">${active ? '♥' : '♡'}</button>
           </div>
           <div class="lyrics-lines">${formatLyricsHtml(item.lyrics)}</div>
         </div>
       `;
-      const st = { type: 'lyrics', item, title: item.title };
-      if (push) pushState(st);
-      else { stateStack[stateStack.length - 1] = st; renderState(st); }
+    }
+
+    function openLyricsByKey(songKey) {
+      const item = findSongByKey(songKey);
+      if (!item) return;
+      currentLyricsKey = item.key;
+      renderLyricsBox(item);
+      pushState({ type: 'lyrics', key: item.key, title: item.title });
     }
 
     function renderFavorites() {
       const allItems = [
-        ...songs.map(s => ({ key: 's_' + s.id, title: s.title, category: s.category || '', language: s.language || '', lyrics: s.lyrics || '' })),
-        ...customSongs.map(c => ({ key: c.key, title: c.title, category: 'My Song List', language: '', lyrics: c.lyrics || '' }))
+        ...songs.map(s => ({ key: 's_' + s.id, title: s.title, category: s.category || '', language: s.language || '' })),
+        ...customSongs.map(c => ({ key: c.key, title: c.title, category: 'My Song List', language: '' }))
       ];
       const favItems = allItems.filter(it => favorites.includes(String(it.key)));
-      document.getElementById('favoritesList').innerHTML = favItems.length ? favItems.map(it => `
-        <div class="song-card">
-          <div class="song-card-main" onclick='openLyricsScreen(${JSON.stringify(it)}, true)'>
-            <div class="song-title">${it.title}</div>
-            <div class="song-meta">${it.category}</div>
-          </div>
-          <button class="icon-btn fav-active" onclick="toggleFav('${it.key}', event)">♥</button>
-        </div>
-      `).join('') : '<div class="empty-msg">Favorites காலியாக உள்ளது. பாடல்களின் பக்கத்தில் உள்ள ♡ ஐகானைத் தொடவும்.</div>';
+      document.getElementById('favoritesList').innerHTML = favItems.length
+        ? favItems.map(it => buildSongCardHtml(it)).join('')
+        : '<div class="empty-msg">Favorites காலியாக உள்ளது. பாடல்களின் பக்கத்தில் உள்ள ♡ ஐகானைத் தொடவும்.</div>';
     }
 
     function saveCustomSong() {
@@ -465,18 +504,9 @@
     }
 
     function renderMySongList() {
-      document.getElementById('mySongList').innerHTML = customSongs.length ? customSongs.map(c => {
-        const item = { key: c.key, title: c.title, category: 'My Song List', language: '', lyrics: c.lyrics };
-        return `
-          <div class="song-card">
-            <div class="song-card-main" onclick='openLyricsScreen(${JSON.stringify(item)}, true)'>
-              <div class="song-title">${c.title}</div>
-              <div class="song-meta">Saved locally</div>
-            </div>
-            <button class="icon-btn" onclick="deleteCustomSong('${c.key}', event)">🗑</button>
-          </div>
-        `;
-      }).join('') : '<div class="empty-msg">இன்னும் சொந்தப் பாடல்கள் சேர்க்கப்படவில்லை.</div>';
+      document.getElementById('mySongList').innerHTML = customSongs.length
+        ? customSongs.map(c => buildSongCardHtml({ key: c.key, title: c.title, category: 'Saved locally', language: '' }, true)).join('')
+        : '<div class="empty-msg">இன்னும் சொந்தப் பாடல்கள் சேர்க்கப்படவில்லை.</div>';
     }
 
     function renderSearch() {
@@ -484,28 +514,19 @@
       const matched = q
         ? songs.filter(s => (s.title || '').toLowerCase().includes(q) || (s.lyrics || '').toLowerCase().includes(q))
         : songs.slice(0, 20);
-      document.getElementById('searchResults').innerHTML = matched.length ? matched.map(s => {
-        const key = 's_' + s.id;
-        const active = isFav(key);
-        const item = { key, title: s.title, category: s.category || '', language: s.language || '', lyrics: s.lyrics || '' };
-        return `
-          <div class="song-card">
-            <div class="song-card-main" onclick='openLyricsScreen(${JSON.stringify(item)}, true)'>
-              <div class="song-title">${s.title}</div>
-              <div class="song-meta">${s.category || ''}</div>
-            </div>
-            <button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${key}', event)">${active ? '♥' : '♡'}</button>
-          </div>
-        `;
-      }).join('') : '<div class="empty-msg">பாடல் கிடைக்கவில்லை.</div>';
+      document.getElementById('searchResults').innerHTML = matched.length
+        ? matched.map(s => buildSongCardHtml({ key: 's_' + s.id, title: s.title, category: s.category || '', language: '' })).join('')
+        : '<div class="empty-msg">பாடல் கிடைக்கவில்லை.</div>';
     }
 
     function renderAlbums() {
       const cats = [...new Set(songs.map(s => s.category).filter(Boolean))];
-      document.getElementById('albumsList').innerHTML = cats.length ? cats.map(c => {
-        const count = songs.filter(s => s.category === c).length;
-        return `<div class="song-card"><div class="song-card-main"><div class="song-title">${c}</div><div class="song-meta">${count} songs</div></div></div>`;
-      }).join('') : '<div class="empty-msg">ஆல்பங்கள் இல்லை.</div>';
+      document.getElementById('albumsList').innerHTML = cats.length
+        ? cats.map(c => {
+            const count = songs.filter(s => s.category === c).length;
+            return `<div class="song-card"><div class="song-card-main"><div class="song-title">${escapeHtml(c)}</div><div class="song-meta">${count} songs</div></div></div>`;
+          }).join('')
+        : '<div class="empty-msg">ஆல்பங்கள் இல்லை.</div>';
     }
 
     function showTab(tabName) {
@@ -516,9 +537,17 @@
         favorites: 'FAVORITES',
         mylist: 'MY SONG LIST'
       };
+      currentLetter = null;
+      currentLyricsKey = null;
       const st = { type: 'tab', tab: tabName, title: titleMap[tabName] || 'SHALOM SONGS' };
       stateStack = [st];
       history.replaceState({ depth: 1 }, '');
       renderState(st);
     }
 
+    history.replaceState({ depth: 1 }, '');
+    renderLetterGrid();
+    loadSongs();
+  </script>
+</body>
+</html>
