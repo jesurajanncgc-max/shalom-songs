@@ -140,7 +140,7 @@
 
     /* Dark Lyrics Screen */
     .lyrics-box {
-     background: #141414;
+      background: #141414;
       color: #ffffff;
       padding: 22px 18px;
       border-radius: 14px;
@@ -202,6 +202,10 @@
       <div id="letterSongList"></div>
     </div>
 
+    <div id="screen-album" class="screen hidden">
+      <div id="albumSongList"></div>
+    </div>
+
     <div id="screen-lyrics" class="screen hidden">
       <div id="lyricsBox"></div>
     </div>
@@ -244,6 +248,7 @@
     let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
     let customSongs = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
     let currentLetter = null;
+    let currentAlbum = null;
     let currentTab = 'all';
     let currentLyricsKey = null;
     let stateStack = [{ type: 'tab', tab: 'all', title: 'SHALOM SONGS' }];
@@ -305,6 +310,7 @@
       }
       localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
       if (currentLetter) openLetterScreen(currentLetter, false);
+      if (currentAlbum) openAlbumScreen(currentAlbum, false);
       if (currentTab === 'favorites') renderFavorites();
       if (currentTab === 'search') renderSearch();
       if (currentLyricsKey === key) {
@@ -314,16 +320,22 @@
     }
 
     function renderState(st) {
-      const screens = ['home', 'letter', 'lyrics', 'search', 'albums', 'favorites', 'mylist'];
+      const screens = ['home', 'letter', 'album', 'lyrics', 'search', 'albums', 'favorites', 'mylist'];
       screens.forEach(s => document.getElementById('screen-' + s).classList.add('hidden'));
 
       document.getElementById('headerTitle').textContent = st.title;
       const showBack = stateStack.length > 1;
       document.getElementById('headerBackBtn').classList.toggle('hidden', !showBack);
-      document.getElementById('tabsBar').classList.toggle('hidden', st.type === 'letter' || st.type === 'lyrics');
+      document.getElementById('tabsBar').classList.toggle(
+        'hidden',
+        st.type === 'letter' || st.type === 'album' || st.type === 'lyrics'
+      );
 
       if (st.type === 'tab') {
         currentTab = st.tab;
+        currentLetter = null;
+        currentAlbum = null;
+        currentLyricsKey = null;
         document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === st.tab));
         document.getElementById('screen-' + (st.tab === 'all' ? 'home' : st.tab)).classList.remove('hidden');
         if (st.tab === 'favorites') renderFavorites();
@@ -333,6 +345,9 @@
       } else if (st.type === 'letter') {
         currentLetter = st.letter;
         document.getElementById('screen-letter').classList.remove('hidden');
+      } else if (st.type === 'album') {
+        currentAlbum = st.category;
+        document.getElementById('screen-album').classList.remove('hidden');
       } else if (st.type === 'lyrics') {
         currentLyricsKey = st.key;
         const item = findSongByKey(st.key);
@@ -373,6 +388,7 @@
     async function loadSongs() {
       const candidates = ['./songs.json', './data.json'];
       let lastError = 'JSON not found';
+
       for (const url of candidates) {
         try {
           const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
@@ -443,6 +459,24 @@
       else { stateStack[stateStack.length - 1] = st; renderState(st); }
     }
 
+    function openAlbumScreen(category, push = true) {
+      currentAlbum = category;
+      const matched = songs.filter(s => (s.category || '').trim() === String(category).trim());
+      const listEl = document.getElementById('albumSongList');
+      listEl.innerHTML = matched.length
+        ? matched.map(s => buildSongCardHtml({
+            key: 's_' + s.id,
+            title: s.title,
+            category: s.category || '',
+            language: s.language || ''
+          })).join('')
+        : `<div class="empty-msg">"${escapeHtml(category)}" ஆல்பத்தில் பாடல்கள் இல்லை.</div>`;
+
+      const st = { type: 'album', category, title: `${category} (${matched.length})` };
+      if (push) pushState(st);
+      else { stateStack[stateStack.length - 1] = st; renderState(st); }
+    }
+
     function formatLyricsHtml(rawLyrics) {
       return String(rawLyrics || '').replace(/\r\n/g, '\n').split('\n')
         .map(line => `<div class="lyric-line">${line.trim() ? escapeHtml(line) : ''}</div>`).join('');
@@ -508,7 +542,6 @@
         ? customSongs.map(c => buildSongCardHtml({ key: c.key, title: c.title, category: 'Saved locally', language: '' }, true)).join('')
         : '<div class="empty-msg">இன்னும் சொந்தப் பாடல்கள் சேர்க்கப்படவில்லை.</div>';
     }
-
     function renderSearch() {
       const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
       const matched = q
@@ -520,11 +553,19 @@
     }
 
     function renderAlbums() {
-      const cats = [...new Set(songs.map(s => s.category).filter(Boolean))];
+      const cats = [...new Set(songs.map(s => (s.category || '').trim()).filter(Boolean))];
       document.getElementById('albumsList').innerHTML = cats.length
         ? cats.map(c => {
-            const count = songs.filter(s => s.category === c).length;
-            return `<div class="song-card"><div class="song-card-main"><div class="song-title">${escapeHtml(c)}</div><div class="song-meta">${count} songs</div></div></div>`;
+            const count = songs.filter(s => (s.category || '').trim() === c).length;
+            return `
+              <div class="song-card">
+                <div class="song-card-main" onclick="openAlbumScreen('${escapeHtml(c)}', true)">
+                  <div class="song-title">${escapeHtml(c)}</div>
+                  <div class="song-meta">${count} songs</div>
+                </div>
+                <span>›</span>
+              </div>
+            `;
           }).join('')
         : '<div class="empty-msg">ஆல்பங்கள் இல்லை.</div>';
     }
@@ -538,6 +579,7 @@
         mylist: 'MY SONG LIST'
       };
       currentLetter = null;
+      currentAlbum = null;
       currentLyricsKey = null;
       const st = { type: 'tab', tab: tabName, title: titleMap[tabName] || 'SHALOM SONGS' };
       stateStack = [st];
