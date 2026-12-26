@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SHALOM SONGS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
@@ -20,19 +20,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: calc(env(safe-area-inset-top, 14px) + 14px) 16px 14px 16px;
       position: sticky;
       top: 0;
       z-index: 10;
     }
-    .header-left { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; }
+    .header-left { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; }
     .back-icon-btn {
-      background: transparent;
+      background: #262626;
       color: #fff;
-      border: none;
-      font-size: 20px;
+      border: 1px solid #3d3d3d;
+      border-radius: 8px;
+      font-size: 18px;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 4px 10px;
     }
     .tabs {
       background: #141414;
@@ -82,7 +83,7 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.12);
     }
     .letter-btn:active { transform: scale(0.95); background: #f5c518; }
-    .screen { min-height: calc(100vh - 115px); }
+    .screen { min-height: calc(100vh - 140px); }
     .hidden { display: none; }
     .search-box {
       width: 100%;
@@ -104,11 +105,11 @@
     .song-title { font-size: 17px; font-weight: 700; }
     .song-meta { font-size: 12px; color: #555; margin-top: 4px; }
 
-    /* Dark Lyrics Screen */
+    /* Dark Lyrics Screen with Line Gaps */
     .lyrics-box {
       background: #141414;
       color: #ffffff;
-      padding: 20px 18px;
+      padding: 22px 18px;
       border-radius: 14px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.35);
       border: 1px solid #2b2b2b;
@@ -124,21 +125,27 @@
       padding-bottom: 12px;
       border-bottom: 1px solid #2d2d2d;
     }
-    .lyrics-text {
-      white-space: pre-line;
-      margin-top: 16px;
-      line-height: 2.15;
+    .lyrics-lines {
+      margin-top: 18px;
+    }
+    .lyric-line {
       font-size: 17px;
       font-weight: 700;
+      line-height: 2.2;
       color: #ffffff;
+      margin-bottom: 12px;
       letter-spacing: 0.2px;
+    }
+    .lyric-line:empty {
+      height: 14px;
+      margin-bottom: 4px;
     }
   </style>
 </head>
 <body>
   <div class="header">
     <div class="header-left">
-      <button id="headerBackBtn" class="back-icon-btn hidden" onclick="goBackScreen()">←</button>
+      <button id="headerBackBtn" class="back-icon-btn hidden" onclick="goBackScreen(true)">←</button>
       <span id="headerTitle">SHALOM SONGS</span>
     </div>
     <div id="songCount" style="font-size:13px;">0 songs</div>
@@ -152,28 +159,23 @@
   </div>
 
   <div class="content">
-    <!-- Screen 1: Home / Letters Grid -->
     <div id="screen-home" class="screen">
       <div class="banner">
         <span>SHALOM SONGS</span>
         <span id="statusText">Loading...</span>
       </div>
-
       <div class="section-title">Songs Index</div>
       <div class="letter-grid" id="letterGrid"></div>
     </div>
 
-    <!-- Screen 2: Songs for Selected Letter -->
     <div id="screen-letter" class="screen hidden">
       <div id="letterSongList"></div>
     </div>
 
-    <!-- Screen 3: Song Lyrics -->
     <div id="screen-lyrics" class="screen hidden">
       <div id="lyricsBox"></div>
     </div>
 
-    <!-- Other Tabs -->
     <div id="screen-search" class="screen hidden">
       <input type="text" id="searchInput" class="search-box" placeholder="பாடல் தலைப்பைத் தேடுங்கள்..." oninput="renderSearch()">
       <div id="searchResults"></div>
@@ -201,6 +203,7 @@
     let currentScreen = 'home';
     let currentLetter = null;
     let previousTab = 'all';
+    let navStack = ['home'];
 
     function getTamilGroupLetter(title) {
       const t = (title || '').trim();
@@ -225,7 +228,7 @@
       return baseMap[first] || first;
     }
 
-    function setScreen(name, titleText, showBack, hideTabs) {
+    function setScreen(name, titleText, showBack, hideTabs, pushHistory = true) {
       currentScreen = name;
       ['home', 'letter', 'lyrics', 'search', 'albums', 'favorites'].forEach(s => {
         document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
@@ -234,19 +237,33 @@
       document.getElementById('headerBackBtn').classList.toggle('hidden', !showBack);
       document.getElementById('tabsBar').classList.toggle('hidden', !!hideTabs);
       window.scrollTo(0, 0);
-    }
 
-    function goBackScreen() {
-      if (currentScreen === 'lyrics') {
-        if (currentLetter) {
-          openLetterScreen(currentLetter);
-        } else {
-          showTab(previousTab);
-        }
-      } else if (currentScreen === 'letter') {
-        setScreen('home', 'SHALOM SONGS', false, false);
+      if (pushHistory) {
+        navStack.push(name);
+        history.pushState({ screen: name, letter: currentLetter }, '');
       }
     }
+
+    function goBackScreen(fromButton = false) {
+      if (currentScreen === 'lyrics') {
+        if (currentLetter) {
+          openLetterScreen(currentLetter, !fromButton);
+        } else {
+          showTab(previousTab, null, !fromButton);
+        }
+      } else if (currentScreen === 'letter') {
+        currentLetter = null;
+        setScreen('home', 'SHALOM SONGS', false, false, !fromButton);
+      } else if (currentScreen !== 'home') {
+        showTab('all', null, !fromButton);
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (currentScreen !== 'home') {
+        goBackScreen(true);
+      }
+    });
 
     async function loadSongs() {
       const candidates = ['./songs.json', './data.json'];
@@ -274,12 +291,12 @@
         const btn = document.createElement('button');
         btn.className = 'letter-btn';
         btn.textContent = letter;
-        btn.onclick = () => openLetterScreen(letter);
+        btn.onclick = () => openLetterScreen(letter, true);
         grid.appendChild(btn);
       });
     }
 
-    function openLetterScreen(letter) {
+    function openLetterScreen(letter, pushHistory = true) {
       currentLetter = letter;
       const matched = songs.filter(s => getTamilGroupLetter(s.title) === letter);
       const listEl = document.getElementById('letterSongList');
@@ -294,7 +311,12 @@
           </div>
         `).join('');
       }
-      setScreen('letter', `${letter} (${matched.length})`, true, true);
+      setScreen('letter', `${letter} (${matched.length})`, true, true, pushHistory);
+    }
+
+    function formatLyricsHtml(rawLyrics) {
+      const lines = String(rawLyrics || '').replace(/\r\n/g, '\n').split('\n');
+      return lines.map(line => `<div class="lyric-line">${line.trim() ? line : ''}</div>`).join('');
     }
 
     function openLyricsScreen(id) {
@@ -304,10 +326,10 @@
         <div class="lyrics-box">
           <div class="song-title">${song.title}</div>
           <div class="song-meta">${song.category || ''} • ${song.language || ''}</div>
-          <div class="lyrics-text">${song.lyrics || ''}</div>
+          <div class="lyrics-lines">${formatLyricsHtml(song.lyrics)}</div>
         </div>
       `;
-      setScreen('lyrics', song.title, true, true);
+      setScreen('lyrics', song.title, true, true, true);
     }
 
     function renderSearch() {
@@ -332,7 +354,7 @@
       }).join('') : '<div class="empty-msg">ஆல்பங்கள் இல்லை.</div>';
     }
 
-    function showTab(tabName, el) {
+    function showTab(tabName, el, pushHistory = true) {
       previousTab = tabName;
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       if (el) {
@@ -343,12 +365,13 @@
       }
       if (tabName === 'all') {
         currentLetter = null;
-        setScreen('home', 'SHALOM SONGS', false, false);
+        setScreen('home', 'SHALOM SONGS', false, false, pushHistory);
       } else {
-        setScreen(tabName, tabName.toUpperCase(), false, false);
+        setScreen(tabName, tabName.toUpperCase(), false, false, pushHistory);
       }
     }
 
+    history.replaceState({ screen: 'home', letter: null }, '');
     renderLetterGrid();
     loadSongs();
   </script>
