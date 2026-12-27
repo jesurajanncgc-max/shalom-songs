@@ -491,7 +491,6 @@
       font-size: 16px;
     }
 
-    /* Landscape Two-Line Slide Stage */
     .slide-stage {
       position: fixed;
       inset: 0;
@@ -646,7 +645,6 @@
     </div>
   </div>
 
-  <!-- Landscape Two-Line Slide Stage -->
   <div id="slideStage" class="slide-stage hidden">
     <div class="slide-stage-top">
       <span id="slideSongTitle"></span>
@@ -673,7 +671,7 @@
     let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
     let audioAvailableIds = new Set();
 
-    let currentTab = "LIBRARY"; // LIBRARY | ALL_SONGS | SEARCH | ALBUMS | ALBUM_SONGS | LETTER_SONGS | FAVORITES | MY_SONGS | AUDIO
+    let currentTab = "LIBRARY";
     let selectedLetter = null;
     let selectedAlbum = null;
     let currentSongId = null;
@@ -861,7 +859,6 @@
       applyState(entry);
     }
 
-    /* Slide Show (2-line landscape stage) */
     function openSlideStage() {
       const song = getAllSongs().find(s => s.id === currentSongId);
       if (!song) return;
@@ -882,8 +879,12 @@
       renderSlidePair();
       slideStage.classList.remove("hidden");
 
-      if (screen.orientation && screen.orientation.lock) {
-        screen.orientation.lock("landscape").catch(() => {});
+      if (window.ShalomBridge && typeof window.ShalomBridge.setLandscape === "function") {
+        window.ShalomBridge.setLandscape(true);
+      } else if (slideStage.requestFullscreen) {
+        slideStage.requestFullscreen()
+          .then(() => screen.orientation?.lock?.("landscape"))
+          .catch(() => {});
       }
     }
 
@@ -895,8 +896,13 @@
 
     function closeSlideStage() {
       slideStage.classList.add("hidden");
-      if (screen.orientation && screen.orientation.unlock) {
-        try { screen.orientation.unlock(); } catch {}
+      if (window.ShalomBridge && typeof window.ShalomBridge.setLandscape === "function") {
+        window.ShalomBridge.setLandscape(false);
+      } else {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        try { screen.orientation?.unlock?.(); } catch {}
       }
     }
 
@@ -1107,7 +1113,6 @@
       }
     }
 
-    /* Swipe handlers */
     function bindSwipe(el, onLeft, onRight) {
       let startX = 0;
       let startY = 0;
@@ -1129,8 +1134,8 @@
 
     bindSwipe(
       lyricsCard,
-      () => stepSong(1),   // Right -> Left: அடுத்த பாடல்
-      () => stepSong(-1)   // Left -> Right: முந்தைய பாடல்
+      () => stepSong(1),
+      () => stepSong(-1)
     );
 
     bindSwipe(
