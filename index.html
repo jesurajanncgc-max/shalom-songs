@@ -1,595 +1,964 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="ta" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SHALOM SONGS</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body {
-      background: linear-gradient(135deg, #f8d7e0 0%, #c85a9b 55%, #f5b992 100%);
-      min-height: 100vh;
-      max-width: 430px;
-      margin: 0 auto;
-      box-shadow: 0 0 25px rgba(0,0,0,0.3);
-      overflow-x: hidden;
+    :root {
+      --header-bg: linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #be185d 100%);
+      --header-text: #ffffff;
+      --accent: #8b5cf6;
+      --accent-soft: rgba(139, 92, 246, 0.16);
+      --gold: #fbbf24;
+      --danger: #f43f5e;
+      --bg: #09090b;
+      --surface: #141418;
+      --surface-2: #1e1e26;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --drawer-bg: #111116;
     }
-    .header {
-      background: #141414;
-      color: #fff;
+
+    html[data-theme="light"] {
+      --bg: #f4f4f7;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --drawer-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(env(safe-area-inset-top, 14px) + 16px) 16px 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
-    .header-left { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; max-width: 72%; }
-    #headerTitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .back-icon-btn {
-      background: #262626;
+
+    .menu-btn, .back-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
-      border: 1px solid #3d3d3d;
-      border-radius: 8px;
-      font-size: 18px;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      padding: 4px 10px;
-      flex-shrink: 0;
+      white-space: nowrap;
     }
-    .tabs {
-      background: #141414;
-      display: flex;
-      overflow-x: auto;
-      border-bottom: 1px solid #2b2b2b;
-    }
-    .tab {
+
+    .brand-btn {
+      background: none;
+      border: none;
       color: #fff;
-      padding: 12px 14px;
-      font-size: 12px;
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .loaded-pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--gold);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Slide-out Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 300;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 84vw;
+      background: var(--drawer-bg);
+      border-right: 1px solid var(--border);
+      z-index: 350;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      transition: transform 0.22s ease;
+    }
+
+    .drawer.closed {
+      transform: translateX(-105%);
+      pointer-events: none;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .drawer-title {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--gold);
+    }
+
+    .theme-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+
+    .theme-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .drawer-item {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-item.active, .drawer-item:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .container {
+      padding: 12px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
-      border-bottom: 3px solid transparent;
     }
-    .tab.active { border-bottom: 3px solid #f5c518; }
-    .content { padding: 14px; }
-    .banner {
-      background: rgba(255, 255, 255, 0.78);
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #222;
-      margin-bottom: 18px;
+
+    .nav-tab.active {
+      background: var(--header-bg);
+      color: #fff;
+      border-color: transparent;
     }
-    .section-title { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 10px; }
-    .letter-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 7px;
-      margin-bottom: 22px;
-    }
-    .letter-btn {
-      background: rgba(255, 255, 255, 0.92);
-      border: none;
-      border-radius: 10px;
-      padding: 12px 2px;
-      font-size: 20px;
-      font-weight: 700;
-      color: #111;
-      cursor: pointer;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
-    }
-    .letter-btn:active { transform: scale(0.95); background: #f5c518; }
-    .screen { min-height: calc(100vh - 145px); }
-    .hidden { display: none; }
-    .search-box, .form-input, .form-textarea {
+
+    .search-box {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 10px;
-      border: none;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       font-size: 15px;
-      margin-bottom: 12px;
-      background: rgba(255,255,255,0.96);
-      color: #111;
+      margin-bottom: 10px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
     }
-    .form-textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
-    .btn-primary {
-      width: 100%;
-      background: #141414;
-      color: #f5c518;
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .album-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .album-chip {
+      padding: 6px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .album-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mylist-create {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 12px;
-      font-size: 15px;
+      padding: 0 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 14px;
+      white-space: nowrap;
     }
-    .song-card, .empty-msg {
-      background: rgba(255,255,255,0.94);
-      padding: 14px;
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .song-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 10px;
-      color: #222;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      padding: 12px 14px;
+      margin-bottom: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .song-card-main { flex: 1; cursor: pointer; }
-    .song-title { font-size: 17px; font-weight: 700; }
-    .song-meta { font-size: 12px; color: #555; margin-top: 4px; }
-    .icon-btn {
-      background: #f3f3f3;
-      border: 1px solid #ddd;
-      border-radius: 999px;
-      width: 38px;
-      height: 38px;
-      font-size: 19px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .icon-btn.fav-active { color: #e53935; border-color: #e53935; background: #ffebee; }
 
-    /* Dark Lyrics Screen */
-    .lyrics-box {
-      background: #141414;
-      color: #ffffff;
-      padding: 22px 18px;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-      border: 1px solid #2b2b2b;
+    .song-open {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
     }
+
+    .song-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .song-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    .song-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .side-topic {
+      background: var(--accent-soft);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    html[data-theme="light"] .side-topic {
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+
+    .actions-col {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .icon-btn.fav-active {
+      color: var(--danger);
+      border-color: rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.14);
+    }
+
+    .lyrics-view {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
     .lyrics-top {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-    }
-    .lyrics-box .song-title { color: #f5c518; font-size: 19px; font-weight: 800; }
-    .lyrics-box .song-meta {
-      color: #cccccc;
-      margin-top: 6px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #2d2d2d;
-    }
-    .lyrics-lines { margin-top: 18px; }
-    .lyric-line {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 2.2;
-      color: #ffffff;
+      align-items: flex-start;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    .lyric-line:empty { height: 14px; margin-bottom: 4px; }
+
+    .lyrics-title {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      color: var(--gold);
+    }
+
+    html[data-theme="light"] .lyrics-title {
+      color: #312e81;
+    }
+
+    .lyrics-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .audio-box {
+      margin: 12px 0 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .audio-box audio {
+      width: 100%;
+      height: 38px;
+    }
+
+    .lyrics-text {
+      white-space: pre-wrap;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .status {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 18px 0;
+    }
+
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div class="header-left">
-      <button id="headerBackBtn" class="back-icon-btn hidden" onclick="handleBackAction()">←</button>
-      <span id="headerTitle">SHALOM SONGS</span>
+  <header>
+    <button type="button" class="menu-btn" onclick="openDrawer()" aria-label="Menu">&#9776;</button>
+    <button type="button" class="brand-btn" onclick="switchTab('ALL')">
+      <span class="brand-title">SHALOM SONGS</span>
+      <span id="loadedBadge" class="loaded-pill">0 Loaded</span>
+    </button>
+    <button type="button" id="headerBackBtn" class="back-btn hidden" onclick="window.shalomStepBack()">Back</button>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="closeDrawer()"></div>
+  <aside id="sideDrawer" class="drawer closed" aria-label="Navigation Drawer">
+    <div class="drawer-head">
+      <span class="drawer-title">SHALOM MENU</span>
+      <button type="button" class="icon-btn" onclick="closeDrawer()">&#10005;</button>
     </div>
-    <div id="songCount" style="font-size:13px;">0 songs</div>
-  </div>
 
-  <div id="tabsBar" class="tabs">
-    <div class="tab active" data-tab="all" onclick="showTab('all')">ALL SONGS</div>
-    <div class="tab" data-tab="search" onclick="showTab('search')">SEARCH</div>
-    <div class="tab" data-tab="albums" onclick="showTab('albums')">ALBUMS</div>
-    <div class="tab" data-tab="favorites" onclick="showTab('favorites')">FAVORITES</div>
-    <div class="tab" data-tab="mylist" onclick="showTab('mylist')">MY SONG LIST</div>
-  </div>
+    <div class="theme-row">
+      <button type="button" id="btnLightMode" class="theme-btn" onclick="setTheme('light')">Light Mode</button>
+      <button type="button" id="btnDarkMode" class="theme-btn" onclick="setTheme('dark')">Dark Mode</button>
+    </div>
 
-  <div class="content">
-    <div id="screen-home" class="screen">
-      <div class="banner">
-        <span>SHALOM SONGS</span>
-        <span id="statusText">Loading...</span>
+    <button type="button" class="drawer-item" data-tab="ALL" onclick="drawerNavigate('ALL')">
+      <span>All Songs</span><span id="dAllCount">0</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="SEARCH" onclick="drawerNavigate('SEARCH')">
+      <span>Search</span><span>&#128269;</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="ALBUMS" onclick="drawerNavigate('ALBUMS')">
+      <span>Albums</span><span id="dAlbumCount">0</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="FAVORITES" onclick="drawerNavigate('FAVORITES')">
+      <span>Favorites</span><span id="dFavCount">0</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="MY_LISTS" onclick="drawerNavigate('MY_LISTS')">
+      <span>My Songs List</span><span id="dListCount">0</span>
+    </button>
+    <button type="button" class="drawer-item" data-tab="AUDIO" onclick="drawerNavigate('AUDIO')">
+      <span>Audio</span><span id="dAudioCount">0</span>
+    </button>
+  </aside>
+
+  <div class="container">
+    <div id="listView">
+      <div class="nav-tabs" id="topNavTabs">
+        <button type="button" class="nav-tab active" data-tab="ALL" onclick="switchTab('ALL')">All Songs</button>
+        <button type="button" class="nav-tab" data-tab="SEARCH" onclick="switchTab('SEARCH')">Search</button>
+        <button type="button" class="nav-tab" data-tab="ALBUMS" onclick="switchTab('ALBUMS')">Albums</button>
+        <button type="button" class="nav-tab" data-tab="FAVORITES" onclick="switchTab('FAVORITES')">Favorites</button>
+        <button type="button" class="nav-tab" data-tab="MY_LISTS" onclick="switchTab('MY_LISTS')">My Songs</button>
+        <button type="button" class="nav-tab" data-tab="AUDIO" onclick="switchTab('AUDIO')">Audio</button>
       </div>
-      <div class="section-title">Songs Index</div>
-      <div class="letter-grid" id="letterGrid"></div>
+
+      <input type="text" id="searchInput" class="search-box" placeholder="Search song by number, title, album or lyrics..." />
+
+      <div id="albumStrip" class="album-strip hidden"></div>
+
+      <div id="myListsPanel" class="panel hidden">
+        <div class="mylist-create">
+          <input type="text" id="newListInput" class="search-box" style="margin-bottom:0;" placeholder="New list name (e.g., Sunday Praise)" />
+          <button type="button" class="btn-accent" onclick="createCustomList()">Add</button>
+        </div>
+        <div id="customListChips" class="album-strip" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="section-bar">
+        <span id="sectionLabel">ALL SONGS</span>
+        <span id="resultCount">0</span>
+      </div>
+
+      <div id="songList"></div>
+      <div id="statusMsg" class="status">Loading songs...</div>
     </div>
 
-    <div id="screen-letter" class="screen hidden">
-      <div id="letterSongList"></div>
-    </div>
+    <div id="detailView" class="hidden">
+      <div class="lyrics-view">
+        <div class="lyrics-top">
+          <div>
+            <h2 id="detailTitle" class="lyrics-title"></h2>
+            <div id="detailMeta" class="lyrics-meta"></div>
+          </div>
+          <div class="actions-col">
+            <span id="detailTopicBadge" class="side-topic"></span>
+            <button type="button" id="detailFavBtn" class="icon-btn" onclick="toggleCurrentFavorite()" title="Favorite">&#9829;</button>
+            <button type="button" class="icon-btn" onclick="addCurrentSongToActiveList()" title="Add to My List">+</button>
+          </div>
+        </div>
 
-    <div id="screen-album" class="screen hidden">
-      <div id="albumSongList"></div>
-    </div>
+        <div id="audioBox" class="audio-box hidden">
+          <audio id="songAudio" controls preload="none"></audio>
+        </div>
 
-    <div id="screen-lyrics" class="screen hidden">
-      <div id="lyricsBox"></div>
-    </div>
-
-    <div id="screen-search" class="screen hidden">
-      <input type="text" id="searchInput" class="search-box" placeholder="பாடல் தலைப்பைத் தேடுங்கள்..." oninput="renderSearch()">
-      <div id="searchResults"></div>
-    </div>
-
-    <div id="screen-albums" class="screen hidden">
-      <div id="albumsList"></div>
-    </div>
-
-    <div id="screen-favorites" class="screen hidden">
-      <div id="favoritesList"></div>
-    </div>
-
-    <div id="screen-mylist" class="screen hidden">
-      <div class="section-title">என் சொந்தப் பாடல் பட்டியல் (உங்களுக்கு மட்டும்)</div>
-      <input type="text" id="customTitle" class="form-input" placeholder="பாடல் தலைப்பு...">
-      <textarea id="customLyrics" class="form-textarea" placeholder="பாடல் வரிகளை இங்கே டைப் செய்யவும்..."></textarea>
-      <button class="btn-primary" onclick="saveCustomSong()">Save to My Song List</button>
-      <div id="mySongList"></div>
+        <div id="detailLyrics" class="lyrics-text"></div>
+      </div>
     </div>
   </div>
 
   <script>
-    const LETTERS = [
-      'அ','ஆ','இ','ஈ','உ','ஊ',
-      'எ','ஏ','ஐ','ஒ','ஓ','க',
-      'ச','ஞ','ட','த','ந','ப',
-      'ம','ய','ர','ல','வ','ஜ',
-      'ஷ','ஸ','ஸ்ரீ','ஹ'
+    const REMOTE_URL = "https://prakash-1-88bg.github.io/songs.json";
+    const AUDIO_BASE_URL = "https://prakash-1-88bg.github.io/audio/";
+    const CACHE_KEY = "shalom_songs_cache_v1";
+    const FAV_KEY = "shalom_songs_favs_v1";
+    const LISTS_KEY = "shalom_songs_mylists_v1";
+    const THEME_KEY = "shalom_theme_v1";
+
+    let allSongs = [];
+    let audioAvailableIds = new Set();
+    let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    let customLists = JSON.parse(localStorage.getItem(LISTS_KEY) || '{"My List": []}');
+    let activeListName = Object.keys(customLists)[0] || "My List";
+
+    let currentTab = "ALL"; // ALL | SEARCH | ALBUMS | FAVORITES | MY_LISTS | AUDIO
+    let currentAlbum = "ALL";
+    let currentSongId = null;
+    let drawerOpen = false;
+
+    let stateStack = [
+      { tab: "ALL", album: "ALL", songId: null, drawer: false }
     ];
 
-    const FAV_KEY = 'shalom_favorites_v1';
-    const CUSTOM_KEY = 'shalom_custom_songs_v1';
+    const listView = document.getElementById("listView");
+    const detailView = document.getElementById("detailView");
+    const headerBackBtn = document.getElementById("headerBackBtn");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const searchInput = document.getElementById("searchInput");
+    const albumStrip = document.getElementById("albumStrip");
+    const myListsPanel = document.getElementById("myListsPanel");
+    const customListChips = document.getElementById("customListChips");
+    const sectionLabel = document.getElementById("sectionLabel");
+    const resultCount = document.getElementById("resultCount");
+    const songList = document.getElementById("songList");
+    const statusMsg = document.getElementById("statusMsg");
+    const audioBox = document.getElementById("audioBox");
+    const songAudio = document.getElementById("songAudio");
 
-    let songs = [];
-    let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-    let customSongs = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
-    let currentLetter = null;
-    let currentAlbum = null;
-    let currentTab = 'all';
-    let currentLyricsKey = null;
-    let stateStack = [{ type: 'tab', tab: 'all', title: 'SHALOM SONGS' }];
-    let ignorePopState = false;
-
-    function getTamilGroupLetter(title) {
-      const t = (title || '').trim();
-      if (t.startsWith('ஸ்ரீ')) return 'ஸ்ரீ';
-      const first = t.charAt(0);
-      if (['அ','ஆ','இ','ஈ','உ','ஊ','எ','ஏ','ஐ','ஒ','ஓ'].includes(first)) return first;
-      const baseMap = {
-        'க':'க','கா':'க','கி':'க','கீ':'க','கு':'க','கூ':'க','கெ':'க','கே':'க','கை':'க','கொ':'க','கோ':'க','கௌ':'க',
-        'ச':'ச','சா':'ச','சி':'ச','சீ':'ச','சு':'ச','சூ':'ச','செ':'ச','சே':'ச','சை':'ச','சொ':'ச','சோ':'ச','சௌ':'ச',
-        'ஞ':'ஞ','டா':'ட','டி':'ட','டீ':'ட','டு':'ட','டூ':'ட','டெ':'ட','டே':'ட',
-        'த':'த','தா':'த','தி':'த','தீ':'த','து':'த','தூ':'த','தெ':'த','தே':'த','தை':'த','தொ':'த','தோ':'த',
-        'ந':'ந','நா':'ந','நி':'ந','நீ':'ந','நு':'ந','நூ':'ந','நெ':'ந','நே':'ந','நை':'ந','நொ':'ந','நோ':'ந',
-        'ப':'ப','பா':'ப','பி':'ப','பீ':'ப','பு':'ப','பூ':'ப','பெ':'ப','பே':'ப','பை':'ப','பொ':'ப','போ':'ப',
-        'ம':'ம','மா':'ம','மி':'ம','மீ':'ம','மு':'ம','மூ':'ம','மெ':'ம','மே':'ம','மை':'ம','மொ':'ம','மோ':'ம',
-        'ய':'ய','யா':'ய','யு':'ய','யே':'ய',
-        'ர':'ர','ரா':'ர','ரு':'ர',
-        'ல':'ல','லா':'ல',
-        'வ':'வ','வா':'வ','வி':'வ','வீ':'வ','வு':'வ','வூ':'வ','வெ':'வ','வே':'வ','வை':'வ','வொ':'வ','வோ':'வ',
-        'ஜ':'ஜ','ஜெ':'ஜ','ஜீ':'ஜ',
-        'ஷ':'ஷ','ஸ':'ஸ','ஹ':'ஹ'
-      };
-      return baseMap[first] || first;
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      document.getElementById("btnLightMode").classList.toggle("active", theme === "light");
+      document.getElementById("btnDarkMode").classList.toggle("active", theme === "dark");
     }
 
-    function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function findSongByKey(songKey) {
-      const key = String(songKey);
-      if (key.startsWith('c_')) {
-        const c = customSongs.find(item => String(item.key) === key);
-        return c ? { key: c.key, title: c.title, category: 'My Song List', language: '', lyrics: c.lyrics || '' } : null;
-      }
-      const idPart = key.startsWith('s_') ? key.slice(2) : key;
-      const s = songs.find(item => String(item.id) === idPart);
-      return s ? { key: 's_' + s.id, title: s.title, category: s.category || '', language: s.language || '', lyrics: s.lyrics || '' } : null;
-    }
-
-    function isFav(songKey) {
-      return favorites.includes(String(songKey));
-    }
-
-    function toggleFav(songKey, ev) {
-      if (ev) ev.stopPropagation();
-      const key = String(songKey);
-      if (favorites.includes(key)) {
-        favorites = favorites.filter(k => k !== key);
-      } else {
-        favorites.push(key);
-      }
+    function saveUserData() {
       localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-      if (currentLetter) openLetterScreen(currentLetter, false);
-      if (currentAlbum) openAlbumScreen(currentAlbum, false);
-      if (currentTab === 'favorites') renderFavorites();
-      if (currentTab === 'search') renderSearch();
-      if (currentLyricsKey === key) {
-        const item = findSongByKey(key);
-        if (item) renderLyricsBox(item);
+      localStorage.setItem(LISTS_KEY, JSON.stringify(customLists));
+      updateCounters();
+    }
+
+    function getAlbums() {
+      return Array.from(new Set(allSongs.map(s => s.category).filter(Boolean)));
+    }
+
+    function hasAudioEntry(song) {
+      return Boolean(song && (song.audio || audioAvailableIds.has(song.id)));
+    }
+
+    function updateCounters() {
+      const albums = getAlbums();
+      const audioCount = allSongs.filter(hasAudioEntry).length;
+      document.getElementById("loadedBadge").textContent = allSongs.length + " Loaded";
+      document.getElementById("dAllCount").textContent = allSongs.length;
+      document.getElementById("dAlbumCount").textContent = albums.length;
+      document.getElementById("dFavCount").textContent = favorites.length;
+      document.getElementById("dListCount").textContent = Object.keys(customLists).length;
+      document.getElementById("dAudioCount").textContent = audioCount;
+    }
+
+    function pushHistory(entry) {
+      const prev = stateStack[stateStack.length - 1];
+      if (
+        !prev ||
+        prev.tab !== entry.tab ||
+        prev.album !== entry.album ||
+        prev.songId !== entry.songId ||
+        prev.drawer !== entry.drawer
+      ) {
+        stateStack.push(entry);
       }
     }
 
-    function renderState(st) {
-      const screens = ['home', 'letter', 'album', 'lyrics', 'search', 'albums', 'favorites', 'mylist'];
-      screens.forEach(s => document.getElementById('screen-' + s).classList.add('hidden'));
+    function applyState(entry) {
+      currentTab = entry.tab;
+      currentAlbum = entry.album;
+      currentSongId = entry.songId;
+      drawerOpen = entry.drawer;
 
-      document.getElementById('headerTitle').textContent = st.title;
-      const showBack = stateStack.length > 1;
-      document.getElementById('headerBackBtn').classList.toggle('hidden', !showBack);
-      document.getElementById('tabsBar').classList.toggle(
-        'hidden',
-        st.type === 'letter' || st.type === 'album' || st.type === 'lyrics'
-      );
+      sideDrawer.classList.toggle("closed", !drawerOpen);
+      drawerBackdrop.classList.toggle("hidden", !drawerOpen);
 
-      if (st.type === 'tab') {
-        currentTab = st.tab;
-        currentLetter = null;
-        currentAlbum = null;
-        currentLyricsKey = null;
-        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === st.tab));
-        document.getElementById('screen-' + (st.tab === 'all' ? 'home' : st.tab)).classList.remove('hidden');
-        if (st.tab === 'favorites') renderFavorites();
-        if (st.tab === 'mylist') renderMySongList();
-        if (st.tab === 'search') renderSearch();
-        if (st.tab === 'albums') renderAlbums();
-      } else if (st.type === 'letter') {
-        currentLetter = st.letter;
-        document.getElementById('screen-letter').classList.remove('hidden');
-      } else if (st.type === 'album') {
-        currentAlbum = st.category;
-        document.getElementById('screen-album').classList.remove('hidden');
-      } else if (st.type === 'lyrics') {
-        currentLyricsKey = st.key;
-        const item = findSongByKey(st.key);
-        if (item) renderLyricsBox(item);
-        document.getElementById('screen-lyrics').classList.remove('hidden');
-      }
-      window.scrollTo(0, 0);
-    }
+      if (entry.songId !== null) {
+        const song = allSongs.find(s => s.id === entry.songId);
+        if (song) {
+          document.getElementById("detailTitle").textContent = song.id + ". " + song.title;
+          document.getElementById("detailMeta").textContent = (song.category || "") + " | " + (song.language || "");
+          document.getElementById("detailTopicBadge").textContent = song.category || "Album";
+          document.getElementById("detailLyrics").textContent = song.lyrics || "";
+          updateDetailFavBtn();
+          setupAudio(song);
 
-    function pushState(st) {
-      stateStack.push(st);
-      history.pushState({ depth: stateStack.length }, '');
-      renderState(st);
-    }
-
-    function handleBackAction() {
-      if (stateStack.length > 1) {
-        ignorePopState = true;
-        history.back();
-        setTimeout(() => {
-          stateStack.pop();
-          renderState(stateStack[stateStack.length - 1]);
-          ignorePopState = false;
-        }, 50);
-      }
-    }
-
-    window.addEventListener('popstate', () => {
-      if (ignorePopState) return;
-      if (stateStack.length > 1) {
-        stateStack.pop();
-        renderState(stateStack[stateStack.length - 1]);
-      } else {
-        history.pushState({ depth: 1 }, '');
-      }
-    });
-
-    async function loadSongs() {
-      const candidates = ['./songs.json', './data.json'];
-      let lastError = 'JSON not found';
-
-      for (const url of candidates) {
-        try {
-          const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
-          if (!res.ok) {
-            lastError = `${url} (${res.status})`;
-            continue;
-          }
-          const data = await res.json();
-          songs = Array.isArray(data) ? data : (data.songs || []);
-          document.getElementById('songCount').textContent = `${songs.length} songs`;
-          document.getElementById('statusText').textContent = `${songs.length} loaded`;
-          renderAlbums();
-          renderSearch();
-          renderFavorites();
+          listView.classList.add("hidden");
+          detailView.classList.remove("hidden");
+          headerBackBtn.classList.remove("hidden");
+          window.scrollTo(0, 0);
           return;
-        } catch (e) {
-          lastError = `${url} parse/network error`;
         }
       }
 
-      document.getElementById('statusText').textContent = lastError;
-      document.getElementById('songCount').textContent = 'Error';
-    }
+      songAudio.pause();
+      detailView.classList.add("hidden");
+      listView.classList.remove("hidden");
+      headerBackBtn.classList.toggle("hidden", stateStack.length <= 1);
 
-    function renderLetterGrid() {
-      const grid = document.getElementById('letterGrid');
-      grid.innerHTML = '';
-      LETTERS.forEach(letter => {
-        const btn = document.createElement('button');
-        btn.className = 'letter-btn';
-        btn.textContent = letter;
-        btn.onclick = () => openLetterScreen(letter, true);
-        grid.appendChild(btn);
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === currentTab);
       });
+      document.querySelectorAll(".drawer-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === currentTab);
+      });
+
+      if (currentTab === "SEARCH") {
+        searchInput.placeholder = "Search all songs by title, number or lyrics...";
+        searchInput.focus();
+      } else if (currentTab === "AUDIO") {
+        searchInput.placeholder = "Search uploaded audio songs...";
+      } else {
+        searchInput.placeholder = "Search song by number, title, album or lyrics...";
+      }
+
+      albumStrip.classList.toggle("hidden", currentTab !== "ALBUMS");
+      myListsPanel.classList.toggle("hidden", currentTab !== "MY_LISTS");
+
+      renderAlbums();
+      renderCustomListChips();
+      renderSongs();
     }
 
-    function buildSongCardHtml(item, showDelete = false) {
-      const active = isFav(item.key);
-      const rightBtn = showDelete
-        ? `<button class="icon-btn" onclick="deleteCustomSong('${escapeHtml(item.key)}', event)">🗑</button>`
-        : `<button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${escapeHtml(item.key)}', event)">${active ? '♥' : '♡'}</button>`;
-      return `
-        <div class="song-card">
-          <div class="song-card-main" onclick="openLyricsByKey('${escapeHtml(item.key)}')">
-            <div class="song-title">${escapeHtml(item.title)}</div>
-            <div class="song-meta">${escapeHtml(item.category)}${item.language ? ' • ' + escapeHtml(item.language) : ''}</div>
-          </div>
-          ${rightBtn}
-        </div>
-      `;
+    function openDrawer() {
+      const entry = { tab: currentTab, album: currentAlbum, songId: currentSongId, drawer: true };
+      pushHistory(entry);
+      applyState(entry);
     }
 
-    function openLetterScreen(letter, push = true) {
-      currentLetter = letter;
-      const matched = songs.filter(s => getTamilGroupLetter(s.title) === letter);
-      const listEl = document.getElementById('letterSongList');
-      listEl.innerHTML = matched.length
-        ? matched.map(s => buildSongCardHtml({
-            key: 's_' + s.id,
-            title: s.title,
-            category: s.category || '',
-            language: s.language || ''
-          })).join('')
-        : `<div class="empty-msg">"${escapeHtml(letter)}" எழுத்தில் பாடல்கள் இல்லை.</div>`;
-
-      const st = { type: 'letter', letter, title: `${letter} (${matched.length})` };
-      if (push) pushState(st);
-      else { stateStack[stateStack.length - 1] = st; renderState(st); }
+    function closeDrawer() {
+      if (!drawerOpen) return;
+      window.shalomStepBack();
     }
 
-    function openAlbumScreen(category, push = true) {
-      currentAlbum = category;
-      const matched = songs.filter(s => (s.category || '').trim() === String(category).trim());
-      const listEl = document.getElementById('albumSongList');
-      listEl.innerHTML = matched.length
-        ? matched.map(s => buildSongCardHtml({
-            key: 's_' + s.id,
-            title: s.title,
-            category: s.category || '',
-            language: s.language || ''
-          })).join('')
-        : `<div class="empty-msg">"${escapeHtml(category)}" ஆல்பத்தில் பாடல்கள் இல்லை.</div>`;
-
-      const st = { type: 'album', category, title: `${category} (${matched.length})` };
-      if (push) pushState(st);
-      else { stateStack[stateStack.length - 1] = st; renderState(st); }
+    function drawerNavigate(tab) {
+      const entry = { tab, album: currentAlbum, songId: null, drawer: false };
+      pushHistory(entry);
+      applyState(entry);
     }
 
-    function formatLyricsHtml(rawLyrics) {
-      return String(rawLyrics || '').replace(/\r\n/g, '\n').split('\n')
-        .map(line => `<div class="lyric-line">${line.trim() ? escapeHtml(line) : ''}</div>`).join('');
-    }
-
-    function renderLyricsBox(item) {
-      const active = isFav(item.key);
-      document.getElementById('lyricsBox').innerHTML = `
-        <div class="lyrics-box">
-          <div class="lyrics-top">
-            <div>
-              <div class="song-title">${escapeHtml(item.title)}</div>
-              <div class="song-meta">${escapeHtml(item.category)}${item.language ? ' • ' + escapeHtml(item.language) : ''}</div>
-            </div>
-            <button class="icon-btn ${active ? 'fav-active' : ''}" onclick="toggleFav('${escapeHtml(item.key)}', event)">${active ? '♥' : '♡'}</button>
-          </div>
-          <div class="lyrics-lines">${formatLyricsHtml(item.lyrics)}</div>
-        </div>
-      `;
-    }
-
-    function openLyricsByKey(songKey) {
-      const item = findSongByKey(songKey);
-      if (!item) return;
-      currentLyricsKey = item.key;
-      renderLyricsBox(item);
-      pushState({ type: 'lyrics', key: item.key, title: item.title });
-    }
-
-    function renderFavorites() {
-      const allItems = [
-        ...songs.map(s => ({ key: 's_' + s.id, title: s.title, category: s.category || '', language: s.language || '' })),
-        ...customSongs.map(c => ({ key: c.key, title: c.title, category: 'My Song List', language: '' }))
-      ];
-      const favItems = allItems.filter(it => favorites.includes(String(it.key)));
-      document.getElementById('favoritesList').innerHTML = favItems.length
-        ? favItems.map(it => buildSongCardHtml(it)).join('')
-        : '<div class="empty-msg">Favorites காலியாக உள்ளது. பாடல்களின் பக்கத்தில் உள்ள ♡ ஐகானைத் தொடவும்.</div>';
-    }
-
-    function saveCustomSong() {
-      const title = document.getElementById('customTitle').value.trim();
-      const lyrics = document.getElementById('customLyrics').value.trim();
-      if (!title || !lyrics) return;
-      customSongs.unshift({ key: 'c_' + Date.now(), title, lyrics });
-      localStorage.setItem(CUSTOM_KEY, JSON.stringify(customSongs));
-      document.getElementById('customTitle').value = '';
-      document.getElementById('customLyrics').value = '';
-      renderMySongList();
-    }
-
-    function deleteCustomSong(key, ev) {
-      ev.stopPropagation();
-      customSongs = customSongs.filter(c => c.key !== key);
-      favorites = favorites.filter(k => k !== key);
-      localStorage.setItem(CUSTOM_KEY, JSON.stringify(customSongs));
-      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-      renderMySongList();
-    }
-
-    function renderMySongList() {
-      document.getElementById('mySongList').innerHTML = customSongs.length
-        ? customSongs.map(c => buildSongCardHtml({ key: c.key, title: c.title, category: 'Saved locally', language: '' }, true)).join('')
-        : '<div class="empty-msg">இன்னும் சொந்தப் பாடல்கள் சேர்க்கப்படவில்லை.</div>';
-    }
-    function renderSearch() {
-      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-      const matched = q
-        ? songs.filter(s => (s.title || '').toLowerCase().includes(q) || (s.lyrics || '').toLowerCase().includes(q))
-        : songs.slice(0, 20);
-      document.getElementById('searchResults').innerHTML = matched.length
-        ? matched.map(s => buildSongCardHtml({ key: 's_' + s.id, title: s.title, category: s.category || '', language: '' })).join('')
-        : '<div class="empty-msg">பாடல் கிடைக்கவில்லை.</div>';
+    function switchTab(tab) {
+      const entry = { tab, album: currentAlbum, songId: null, drawer: false };
+      pushHistory(entry);
+      applyState(entry);
     }
 
     function renderAlbums() {
-      const cats = [...new Set(songs.map(s => (s.category || '').trim()).filter(Boolean))];
-      document.getElementById('albumsList').innerHTML = cats.length
-        ? cats.map(c => {
-            const count = songs.filter(s => (s.category || '').trim() === c).length;
-            return `
-              <div class="song-card">
-                <div class="song-card-main" onclick="openAlbumScreen('${escapeHtml(c)}', true)">
-                  <div class="song-title">${escapeHtml(c)}</div>
-                  <div class="song-meta">${count} songs</div>
-                </div>
-                <span>›</span>
-              </div>
-            `;
-          }).join('')
-        : '<div class="empty-msg">ஆல்பங்கள் இல்லை.</div>';
+      const albums = ["ALL", ...getAlbums()];
+      albumStrip.innerHTML = "";
+      albums.forEach(alb => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "album-chip" + (alb === currentAlbum ? " active" : "");
+        chip.textContent = alb;
+        chip.onclick = () => {
+          const entry = { tab: "ALBUMS", album: alb, songId: null, drawer: false };
+          pushHistory(entry);
+          applyState(entry);
+        };
+        albumStrip.appendChild(chip);
+      });
     }
 
-    function showTab(tabName) {
-      const titleMap = {
-        all: 'SHALOM SONGS',
-        search: 'SEARCH',
-        albums: 'ALBUMS',
-        favorites: 'FAVORITES',
-        mylist: 'MY SONG LIST'
+    function createCustomList() {
+      const input = document.getElementById("newListInput");
+      const name = input.value.trim();
+      if (!name) return;
+      if (!customLists[name]) customLists[name] = [];
+      activeListName = name;
+      input.value = "";
+      saveUserData();
+      renderCustomListChips();
+      renderSongs();
+    }
+
+    function renderCustomListChips() {
+      customListChips.innerHTML = "";
+      Object.keys(customLists).forEach(name => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "album-chip" + (name === activeListName ? " active" : "");
+        chip.textContent = name + " (" + customLists[name].length + ")";
+        chip.onclick = () => {
+          activeListName = name;
+          renderCustomListChips();
+          renderSongs();
+        };
+        customListChips.appendChild(chip);
+      });
+    }
+
+    function addSongToActiveList(songId) {
+      if (!customLists[activeListName]) customLists[activeListName] = [];
+      if (!customLists[activeListName].includes(songId)) {
+        customLists[activeListName].push(songId);
+        saveUserData();
+        renderCustomListChips();
+        if (currentTab === "MY_LISTS") renderSongs();
+      }
+    }
+
+    function addCurrentSongToActiveList() {
+      if (currentSongId !== null) addSongToActiveList(currentSongId);
+    }
+
+    function setupAudio(song) {
+      songAudio.pause();
+      songAudio.removeAttribute("src");
+      songAudio.load();
+
+      const src = song.audio
+        ? (song.audio.startsWith("http") ? song.audio : "https://prakash-1-88bg.github.io/" + song.audio.replace(/^\/+/, ""))
+        : AUDIO_BASE_URL + song.id + ".mp3";
+
+      audioBox.classList.remove("hidden");
+      songAudio.src = src;
+
+      songAudio.oncanplay = () => {
+        if (!audioAvailableIds.has(song.id)) {
+          audioAvailableIds.add(song.id);
+          updateCounters();
+        }
       };
-      currentLetter = null;
-      currentAlbum = null;
-      currentLyricsKey = null;
-      const st = { type: 'tab', tab: tabName, title: titleMap[tabName] || 'SHALOM SONGS' };
-      stateStack = [st];
-      history.replaceState({ depth: 1 }, '');
-      renderState(st);
+
+      songAudio.onerror = () => {
+        songAudio.pause();
+        songAudio.removeAttribute("src");
+        audioBox.classList.add("hidden");
+        if (audioAvailableIds.delete(song.id)) {
+          updateCounters();
+        }
+      };
     }
 
-    history.replaceState({ depth: 1 }, '');
-    renderLetterGrid();
-    loadSongs();
+    function renderSongs() {
+      const q = searchInput.value.trim().toLowerCase();
+      let base = allSongs;
+
+      if (currentTab === "FAVORITES") {
+        base = allSongs.filter(s => favorites.includes(s.id));
+        sectionLabel.textContent = "FAVORITES";
+      } else if (currentTab === "MY_LISTS") {
+        const ids = customLists[activeListName] || [];
+        base = allSongs.filter(s => ids.includes(s.id));
+        sectionLabel.textContent = "MY LIST: " + activeListName;
+      } else if (currentTab === "ALBUMS" && currentAlbum !== "ALL") {
+        base = allSongs.filter(s => s.category === currentAlbum);
+        sectionLabel.textContent = "ALBUM: " + currentAlbum;
+      } else if (currentTab === "AUDIO") {
+        base = allSongs.filter(hasAudioEntry);
+        sectionLabel.textContent = "AUDIO SONGS";
+      } else if (currentTab === "SEARCH") {
+        sectionLabel.textContent = "SEARCH RESULTS";
+      } else {
+        sectionLabel.textContent = "ALL SONGS";
+      }
+
+      const filtered = base.filter(song => {
+        if (!q) return true;
+        return (
+          String(song.id).includes(q) ||
+          (song.title && song.title.toLowerCase().includes(q)) ||
+          (song.category && song.category.toLowerCase().includes(q)) ||
+          (song.lyrics && song.lyrics.toLowerCase().includes(q))
+        );
+      });
+
+      resultCount.textContent = filtered.length;
+      songList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        statusMsg.textContent = currentTab === "AUDIO"
+          ? "No audio songs uploaded yet."
+          : "No songs found.";
+        statusMsg.classList.remove("hidden");
+        return;
+      }
+
+      statusMsg.classList.add("hidden");
+      filtered.forEach(song => {
+        const card = document.createElement("div");
+        card.className = "song-card";
+
+        const openArea = document.createElement("div");
+        openArea.className = "song-open";
+        openArea.onclick = () => {
+          const entry = { tab: currentTab, album: currentAlbum, songId: song.id, drawer: false };
+          pushHistory(entry);
+          applyState(entry);
+        };
+
+        const main = document.createElement("div");
+        main.className = "song-main";
+
+        const title = document.createElement("div");
+        title.className = "song-title";
+        title.textContent = song.id + ". " + song.title;
+
+        const sub = document.createElement("div");
+        sub.className = "song-sub";
+        sub.textContent = (song.language || "தமிழ்") + (hasAudioEntry(song) ? " • MP3" : "");
+
+        main.appendChild(title);
+        main.appendChild(sub);
+
+        const topic = document.createElement("span");
+        topic.className = "side-topic";
+        topic.textContent = song.category || "Album";
+
+        openArea.appendChild(main);
+        openArea.appendChild(topic);
+
+        const actions = document.createElement("div");
+        actions.className = "actions-col";
+
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "icon-btn" + (favorites.includes(song.id) ? " fav-active" : "");
+        favBtn.innerHTML = "&#9829;";
+        favBtn.onclick = e => {
+          e.stopPropagation();
+          toggleFavorite(song.id);
+        };
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "icon-btn";
+        addBtn.textContent = "+";
+        addBtn.onclick = e => {
+          e.stopPropagation();
+          addSongToActiveList(song.id);
+        };
+
+        actions.appendChild(favBtn);
+        actions.appendChild(addBtn);
+
+        card.appendChild(openArea);
+        card.appendChild(actions);
+        songList.appendChild(card);
+      });
+    }
+
+    function toggleFavorite(id) {
+      favorites = favorites.includes(id)
+        ? favorites.filter(x => x !== id)
+        : [...favorites, id];
+      saveUserData();
+      renderSongs();
+      if (currentSongId === id) updateDetailFavBtn();
+    }
+
+    function toggleCurrentFavorite() {
+      if (currentSongId !== null) toggleFavorite(currentSongId);
+    }
+
+    function updateDetailFavBtn() {
+      document.getElementById("detailFavBtn").classList.toggle("fav-active", favorites.includes(currentSongId));
+    }
+
+    async function loadSongs() {
+      try {
+        const res = await fetch(REMOTE_URL + "?v=" + Date.now());
+        if (!res.ok) throw new Error("Network error");
+        const data = await res.json();
+        localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+        return data;
+      } catch (err) {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) return JSON.parse(cached);
+        const localRes = await fetch("./songs.json");
+        return await localRes.json();
+      }
+    }
+
+    window.shalomStepBack = function () {
+      if (stateStack.length > 1) {
+        stateStack.pop();
+        applyState(stateStack[stateStack.length - 1]);
+        return true;
+      }
+      return false;
+    };
+
+    searchInput.addEventListener("input", renderSongs);
+
+    (async function init() {
+      setTheme(localStorage.getItem(THEME_KEY) || "dark");
+      try {
+        allSongs = await loadSongs();
+        allSongs.forEach(s => {
+          if (s.audio) audioAvailableIds.add(s.id);
+        });
+        updateCounters();
+        applyState(stateStack[0]);
+      } catch (err) {
+        statusMsg.textContent = "Unable to load songs.";
+      }
+    })();
   </script>
 </body>
 </html>
+      
