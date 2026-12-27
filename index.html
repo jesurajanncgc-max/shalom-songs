@@ -6,12 +6,12 @@
   <title>SHALOM SONGS</title>
   <style>
     :root {
-      --header-bg: linear-gradient(135deg, #0f172a 0%, #0e7490 52%, #059669 100%);
+      --header-bg: linear-gradient(135deg, #b45309 0%, #e11d48 55%, #7c3aed 100%);
       --header-text: #ffffff;
-      --accent: #14b8a6;
-      --accent-soft: rgba(20, 184, 166, 0.16);
-      --gold: #fde047;
-      --danger: #f43f5e;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --gold: #fde68a;
+      --danger: #fb7185;
       --bg: #050507;
       --surface: #111318;
       --surface-2: #1a1e26;
@@ -24,7 +24,7 @@
     html[data-theme="light"] {
       --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-2: #e6fffa;
+      --surface-2: #fffbeb;
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
@@ -54,7 +54,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
     }
 
@@ -63,11 +63,12 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 15px;
+      padding: 8px 11px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-area {
@@ -79,9 +80,9 @@
     }
 
     .brand-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
     }
 
@@ -89,9 +90,9 @@
       display: inline-flex;
       align-items: center;
       width: fit-content;
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.32);
       color: var(--gold);
-      border: 1px solid rgba(253, 224, 71, 0.4);
+      border: 1px solid rgba(253, 230, 138, 0.45);
       padding: 2px 10px;
       border-radius: 999px;
       font-size: 11px;
@@ -99,7 +100,7 @@
       cursor: pointer;
     }
 
-    /* Slide-out Drawer */
+    /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -136,7 +137,6 @@
       align-items: center;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 4px;
     }
 
     .drawer-title {
@@ -165,7 +165,7 @@
 
     .theme-btn.active {
       background: var(--accent);
-      color: #052e16;
+      color: #111827;
       border-color: var(--accent);
     }
 
@@ -245,43 +245,33 @@
       resize: vertical;
     }
 
-    .search-box:focus, .text-area:focus {
-      border-color: var(--accent);
-    }
-
     .letter-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-      gap: 10px;
-      margin-top: 6px;
+      grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+      gap: 9px;
     }
 
     .letter-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 6px;
+      border-radius: 12px;
+      padding: 12px 6px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-    }
-
-    .letter-card:active, .letter-card:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      gap: 3px;
     }
 
     .letter-char {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--gold);
     }
 
     html[data-theme="light"] .letter-char {
-      color: #0e7490;
+      color: #b45309;
     }
 
     .letter-count {
@@ -307,16 +297,6 @@
       cursor: pointer;
     }
 
-    .album-row:hover {
-      border-color: var(--accent);
-      background: var(--surface-2);
-    }
-
-    .album-name {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
     .album-badge {
       background: var(--accent-soft);
       color: var(--accent);
@@ -337,7 +317,7 @@
 
     .btn-accent {
       background: var(--accent);
-      color: #052e16;
+      color: #111827;
       border: none;
       border-radius: 10px;
       padding: 11px 16px;
@@ -361,27 +341,18 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 12px;
       margin-bottom: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .song-open {
       flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      min-width: 0;
       cursor: pointer;
-      min-width: 0;
-    }
-
-    .song-main {
-      min-width: 0;
-      flex: 1;
     }
 
     .song-title {
@@ -399,23 +370,25 @@
     .side-topic {
       background: var(--accent-soft);
       color: var(--gold);
-      border: 1px solid rgba(253, 224, 71, 0.35);
+      border: 1px solid rgba(253, 230, 138, 0.35);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     html[data-theme="light"] .side-topic {
-      color: #0e7490;
-      border-color: #99f6e4;
+      color: #9d174d;
+      border-color: #fbcfe8;
     }
 
     .actions-col {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -423,16 +396,17 @@
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 7px 10px;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       color: var(--muted);
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .icon-btn.fav-active {
       color: var(--danger);
-      border-color: rgba(244, 63, 94, 0.55);
-      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(251, 113, 133, 0.55);
+      background: rgba(251, 113, 133, 0.14);
     }
 
     .icon-btn.play-btn {
@@ -445,38 +419,120 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .lyrics-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
     .lyrics-title {
-      margin: 0 0 6px 0;
-      font-size: 20px;
+      margin: 0 0 4px 0;
+      font-size: 19px;
       color: var(--gold);
     }
 
     html[data-theme="light"] .lyrics-title {
-      color: #0e7490;
+      color: #b45309;
     }
 
     .lyrics-meta {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
+    }
+
+    .slide-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .slide-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-btn.active {
+      background: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
     }
 
     .lyrics-text {
       white-space: pre-wrap;
       line-height: 1.95;
       font-size: 16px;
+    }
+
+    /* Tamil Bible 3 Boxes */
+    .bible-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bible-box {
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .bible-box.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--gold);
+    }
+
+    .testament-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .key-pad {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .key-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .status {
@@ -531,9 +587,13 @@
     <button type="button" class="drawer-item" data-tab="AUDIO" onclick="drawerNavigate('AUDIO')">
       <span>Audio</span><span id="dAudioCount">0</span>
     </button>
+    <button type="button" class="drawer-item" data-tab="BIBLE" onclick="drawerNavigate('BIBLE')">
+      <span>Bible (தமிழ் பைபிள்)</span><span>&#128214;</span>
+    </button>
   </aside>
 
   <div class="container">
+    <!-- Songs View -->
     <div id="mainView">
       <div class="nav-tabs" id="topNavTabs">
         <button type="button" class="nav-tab active" data-tab="LETTERS" onclick="switchTab('LETTERS')">All Songs</button>
@@ -564,10 +624,11 @@
       <div id="statusMsg" class="status">Loading songs...</div>
     </div>
 
+    <!-- Detail Lyrics + Slide Show View -->
     <div id="detailView" class="hidden">
       <div class="lyrics-view">
         <div class="lyrics-top">
-          <div>
+          <div style="flex:1; min-width:180px;">
             <h2 id="detailTitle" class="lyrics-title"></h2>
             <div id="detailMeta" class="lyrics-meta"></div>
           </div>
@@ -577,7 +638,72 @@
             <button type="button" id="detailFavBtn" class="icon-btn" onclick="toggleCurrentFavorite()" title="Favorite">&#9829;</button>
           </div>
         </div>
+
+        <div class="slide-bar">
+          <button type="button" class="slide-btn" onclick="stepSlide(-1)">&#8592; Prev</button>
+          <button type="button" id="slidePlayBtn" class="slide-btn" onclick="toggleSlideShow()">Slide Show</button>
+          <button type="button" class="slide-btn" onclick="stepSlide(1)">Next &#8594;</button>
+        </div>
+
         <div id="detailLyrics" class="lyrics-text"></div>
+      </div>
+    </div>
+
+    <!-- Separate Tamil Bible Window -->
+    <div id="bibleView" class="hidden">
+      <div class="panel">
+        <div class="section-bar" style="margin-top:0;">
+          <span>தமிழ் பைபிள்</span>
+          <span id="bibleStatus">bible.json ready</span>
+        </div>
+
+        <div class="bible-boxes">
+          <button type="button" id="boxOldBible" class="bible-box active" onclick="selectBibleBox('READ')">
+            <span>&#128214;</span>
+            <span>பழைய தமிழ் பைபிள்</span>
+          </button>
+          <button type="button" id="boxWordSearch" class="bible-box" onclick="selectBibleBox('SEARCH')">
+            <span>&#128269;</span>
+            <span>வார்த்தையைத் தேடல்</span>
+          </button>
+          <button type="button" id="boxSavedChapters" class="bible-box" onclick="selectBibleBox('SAVED')">
+            <span>&#11088;</span>
+            <span>விருப்பமான அதிகாரங்கள்</span>
+          </button>
+        </div>
+
+        <div id="bibleReadPanel">
+          <div class="testament-row">
+            <button type="button" id="btnOT" class="theme-btn active" onclick="setTestament('OT')">பழைய ஏற்பாடு</button>
+            <button type="button" id="btnNT" class="theme-btn" onclick="setTestament('NT')">புதிய ஏற்பாடு</button>
+          </div>
+          <div id="bibleBooksList" class="album-list"></div>
+        </div>
+
+        <div id="bibleSearchPanel" class="hidden">
+          <div class="testament-row">
+            <button type="button" id="btnSearchOT" class="theme-btn active" onclick="setSearchTestament('OT')">பழைய ஏற்பாடு</button>
+            <button type="button" id="btnSearchNT" class="theme-btn" onclick="setSearchTestament('NT')">புதிய ஏற்பாடு</button>
+          </div>
+          <input type="text" id="bibleSearchInput" class="search-box" placeholder="தேடும் வார்த்தையை டைப் செய்யவும்..." oninput="runBibleSearch()" />
+          <div id="bibleKeyPad" class="key-pad"></div>
+          <div id="bibleSearchResults" class="album-list" style="margin-top:10px;"></div>
+        </div>
+
+        <div id="bibleSavedPanel" class="hidden">
+          <div id="bibleSavedList" class="album-list"></div>
+        </div>
+      </div>
+
+      <div id="bibleChapterReader" class="lyrics-view hidden">
+        <div class="lyrics-top">
+          <div>
+            <h2 id="bibleChapterTitle" class="lyrics-title"></h2>
+            <div id="bibleChapterMeta" class="lyrics-meta"></div>
+          </div>
+          <button type="button" class="icon-btn" onclick="bookmarkCurrentChapter()">Save ★</button>
+        </div>
+        <div id="bibleChapterText" class="lyrics-text"></div>
       </div>
     </div>
   </div>
@@ -587,22 +713,34 @@
   <script>
     const PAGES_BASE_URL = "https://jesurajanncgc-max.github.io/shalom-songs/";
     const REMOTE_URL = PAGES_BASE_URL + "songs.json";
+    const BIBLE_URL = PAGES_BASE_URL + "bible.json";
     const AUDIO_BASE_URL = PAGES_BASE_URL + "audio/";
+    
     const CACHE_KEY = "shalom_songs_cache_v1";
+    const BIBLE_CACHE_KEY = "shalom_bible_cache_v1";
     const FAV_KEY = "shalom_songs_favs_v1";
     const MY_SONGS_KEY = "shalom_my_typed_songs_v1";
+    const BIBLE_SAVED_KEY = "shalom_bible_saved_v1";
     const THEME_KEY = "shalom_theme_v1";
 
     let remoteSongs = [];
     let myTypedSongs = JSON.parse(localStorage.getItem(MY_SONGS_KEY) || "[]");
     let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    let savedChapters = JSON.parse(localStorage.getItem(BIBLE_SAVED_KEY) || "[]");
     let audioAvailableIds = new Set();
+
+    let bibleData = [];
+    let bibleBoxMode = "READ"; // READ | SEARCH | SAVED
+    let testamentMode = "OT"; // OT | NT
+    let searchTestamentMode = "OT";
+    let currentChapterObj = null;
 
     let currentTab = "LETTERS";
     let selectedLetter = null;
     let selectedAlbum = null;
     let currentSongId = null;
     let drawerOpen = false;
+    let slideTimer = null;
 
     let stateStack = [
       { tab: "LETTERS", letter: null, album: null, songId: null, drawer: false }
@@ -610,6 +748,7 @@
 
     const mainView = document.getElementById("mainView");
     const detailView = document.getElementById("detailView");
+    const bibleView = document.getElementById("bibleView");
     const headerBackBtn = document.getElementById("headerBackBtn");
     const sideDrawer = document.getElementById("sideDrawer");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
@@ -623,6 +762,7 @@
     const statusMsg = document.getElementById("statusMsg");
     const songAudio = document.getElementById("songAudio");
     const miniPlayBtn = document.getElementById("miniPlayBtn");
+    const slidePlayBtn = document.getElementById("slidePlayBtn");
 
     function getAllSongs() {
       return [...remoteSongs, ...myTypedSongs];
@@ -679,6 +819,7 @@
     }
 
     function applyState(entry) {
+      stopSlideShow();
       currentTab = entry.tab;
       selectedLetter = entry.letter;
       selectedAlbum = entry.album;
@@ -687,6 +828,19 @@
 
       sideDrawer.classList.toggle("closed", !drawerOpen);
       drawerBackdrop.classList.toggle("hidden", !drawerOpen);
+
+      if (currentTab === "BIBLE") {
+        stopMiniAudio();
+        mainView.classList.add("hidden");
+        detailView.classList.add("hidden");
+        bibleView.classList.remove("hidden");
+        headerBackBtn.classList.toggle("hidden", stateStack.length <= 1);
+        loadBibleOnce();
+        selectBibleBox(bibleBoxMode);
+        return;
+      }
+
+      bibleView.classList.add("hidden");
 
       if (entry.songId !== null) {
         const song = getAllSongs().find(s => s.id === entry.songId);
@@ -705,6 +859,7 @@
           return;
         }
       }
+
       stopMiniAudio();
       detailView.classList.add("hidden");
       mainView.classList.remove("hidden");
@@ -719,7 +874,7 @@
         btn.classList.toggle("active", btn.dataset.tab === activeNav);
       });
       document.querySelectorAll(".drawer-item").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === activeNav);
+        btn.classList.toggle("active", btn.dataset.tab === currentTab);
       });
 
       const showSearch = ["SEARCH", "AUDIO", "ALL_SERIAL", "FAVORITES", "LETTER_SONGS", "ALBUM_SONGS"].includes(currentTab);
@@ -773,10 +928,46 @@
       applyState(entry);
     }
 
-    function renderLetterGrid() {
+    function stepSlide(delta) {
       const all = getAllSongs();
+      if (!all.length || currentSongId === null) return;
+      const idx = all.findIndex(s => s.id === currentSongId);
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + all.length) % all.length;
+      const nextSong = all[nextIdx];
+      const entry = {
+        tab: currentTab,
+        letter: selectedLetter,
+        album: selectedAlbum,
+        songId: nextSong.id,
+        drawer: false
+      };
+      stateStack[stateStack.length - 1] = entry;
+      applyState(entry);
+    }
+
+    function stopSlideShow() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+      slidePlayBtn.classList.remove("active");
+      slidePlayBtn.textContent = "Slide Show";
+    }
+
+    function toggleSlideShow() {
+      if (slideTimer) {
+        stopSlideShow();
+      } else {
+        slidePlayBtn.classList.add("active");
+        slidePlayBtn.textContent = "Stop Slide";
+        slideTimer = setInterval(() => stepSlide(1), 6000);
+      }
+    }
+
+    function renderLetterGrid() {
       const map = {};
-      all.forEach(s => {
+      getAllSongs().forEach(s => {
         const ch = getFirstLetter(s.title);
         map[ch] = (map[ch] || 0) + 1;
       });
@@ -786,12 +977,6 @@
       resultCount.textContent = letters.length + " Letters";
       letterGrid.innerHTML = "";
       letterGrid.classList.remove("hidden");
-
-      if (letters.length === 0) {
-        statusMsg.textContent = "No songs loaded.";
-        statusMsg.classList.remove("hidden");
-        return;
-      }
 
       letters.forEach(ch => {
         const card = document.createElement("button");
@@ -833,31 +1018,18 @@
       const titleEl = document.getElementById("newSongTitle");
       const catEl = document.getElementById("newSongCategory");
       const lyricsEl = document.getElementById("newSongLyrics");
-
       const title = titleEl.value.trim();
       const category = catEl.value.trim() || "My Songs";
       const lyrics = lyricsEl.value.trim();
-
       if (!title || !lyrics) return;
 
-      const all = getAllSongs();
-      const maxId = all.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0);
-      const newSong = {
-        id: maxId + 1,
-        title,
-        category,
-        language: "தமிழ்",
-        lyrics,
-        isCustom: true
-      };
-
-      myTypedSongs.push(newSong);
+      const maxId = getAllSongs().reduce((m, s) => Math.max(m, Number(s.id) || 0), 0);
+      myTypedSongs.push({ id: maxId + 1, title, category, language: "தமிழ்", lyrics, isCustom: true });
       localStorage.setItem(MY_SONGS_KEY, JSON.stringify(myTypedSongs));
 
       titleEl.value = "";
       catEl.value = "";
       lyricsEl.value = "";
-
       updateCounters();
       renderSongs();
     }
@@ -867,9 +1039,8 @@
       const q = searchInput.value.trim().toLowerCase();
       let base = all;
 
-      if (currentTab === "ALL_SERIAL") {
-        sectionLabel.textContent = "ALL SONGS (SERIAL)";
-      } else if (currentTab === "LETTER_SONGS" && selectedLetter) {
+      if (currentTab === "ALL_SERIAL") sectionLabel.textContent = "ALL SONGS (SERIAL)";
+      else if (currentTab === "LETTER_SONGS" && selectedLetter) {
         base = all.filter(s => getFirstLetter(s.title) === selectedLetter);
         sectionLabel.textContent = "LETTER: " + selectedLetter;
       } else if (currentTab === "ALBUM_SONGS" && selectedAlbum) {
@@ -902,11 +1073,7 @@
       songList.innerHTML = "";
 
       if (filtered.length === 0) {
-        statusMsg.textContent = currentTab === "AUDIO"
-          ? "No audio songs uploaded yet."
-          : currentTab === "MY_SONGS"
-          ? "Type and save your first song above."
-          : "No songs found.";
+        statusMsg.textContent = currentTab === "AUDIO" ? "No audio songs uploaded yet." : "No songs found.";
         statusMsg.classList.remove("hidden");
         return;
       }
@@ -919,40 +1086,18 @@
         const openArea = document.createElement("div");
         openArea.className = "song-open";
         openArea.onclick = () => {
-          const entry = {
-            tab: currentTab,
-            letter: selectedLetter,
-            album: selectedAlbum,
-            songId: song.id,
-            drawer: false
-          };
+          const entry = { tab: currentTab, letter: selectedLetter, album: selectedAlbum, songId: song.id, drawer: false };
           pushHistory(entry);
           applyState(entry);
         };
-
-        const main = document.createElement("div");
-        main.className = "song-main";
-
-        const title = document.createElement("div");
-        title.className = "song-title";
-        title.textContent = song.id + ". " + song.title;
-
-        const sub = document.createElement("div");
-        sub.className = "song-sub";
-        sub.textContent = (song.language || "தமிழ்") + (hasAudioEntry(song) ? " • MP3" : "");
-
-        main.appendChild(title);
-        main.appendChild(sub);
+        openArea.innerHTML = `
+          <div class="song-title">${song.id}. ${song.title}</div>
+          <div class="song-sub">${song.language || "தமிழ்"}${hasAudioEntry(song) ? " • MP3" : ""}</div>
+        `;
 
         const topic = document.createElement("span");
         topic.className = "side-topic";
         topic.textContent = song.category || "Album";
-
-        openArea.appendChild(main);
-        openArea.appendChild(topic);
-
-        const actions = document.createElement("div");
-        actions.className = "actions-col";
 
         const favBtn = document.createElement("button");
         favBtn.type = "button";
@@ -963,22 +1108,18 @@
           toggleFavorite(song.id);
         };
 
-        actions.appendChild(favBtn);
         card.appendChild(openArea);
-        card.appendChild(actions);
+        card.appendChild(topic);
+        card.appendChild(favBtn);
         songList.appendChild(card);
       });
     }
 
     function toggleFavorite(id) {
-      favorites = favorites.includes(id)
-        ? favorites.filter(x => x !== id)
-        : [...favorites, id];
+      favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
       localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
       updateCounters();
-      if (detailView.classList.contains("hidden") && !songList.classList.contains("hidden")) {
-        renderSongs();
-      }
+      if (detailView.classList.contains("hidden") && !songList.classList.contains("hidden")) renderSongs();
       if (currentSongId === id) updateDetailFavBtn();
     }
 
@@ -1013,14 +1154,10 @@
           updateCounters();
         }
       };
-
       songAudio.onerror = () => {
         miniPlayBtn.classList.add("hidden");
-        if (audioAvailableIds.delete(song.id)) {
-          updateCounters();
-        }
+        if (audioAvailableIds.delete(song.id)) updateCounters();
       };
-
       songAudio.onended = () => {
         miniPlayBtn.innerHTML = "&#9654;";
       };
@@ -1029,24 +1166,158 @@
     function toggleMiniAudio() {
       if (!songAudio.src) return;
       if (songAudio.paused) {
-        songAudio.play().then(() => {
-          miniPlayBtn.innerHTML = "&#10074;&#10074;";
-        }).catch(() => {
-          miniPlayBtn.innerHTML = "&#9654;";
-        });
+        songAudio.play().then(() => { miniPlayBtn.innerHTML = "&#10074;&#10074;"; }).catch(() => {});
       } else {
         stopMiniAudio();
       }
     }
 
+    /* Tamil Bible Helpers */
+    async function loadBibleOnce() {
+      if (bibleData.length) return;
+      try {
+        const res = await fetch(BIBLE_URL + "?v=" + Date.now());
+        if (!res.ok) throw new Error();
+        bibleData = await res.json();
+        localStorage.setItem(BIBLE_CACHE_KEY, JSON.stringify(bibleData));
+        document.getElementById("bibleStatus").textContent = bibleData.length + " books";
+      } catch {
+        const cached = localStorage.getItem(BIBLE_CACHE_KEY);
+        if (cached) {
+          bibleData = JSON.parse(cached);
+          document.getElementById("bibleStatus").textContent = "Offline Bible";
+        } else {
+          document.getElementById("bibleStatus").textContent = "Upload bible.json";
+        }
+      }
+      renderBibleKeyPad();
+      renderBibleBooks();
+    }
+
+    function selectBibleBox(mode) {
+      bibleBoxMode = mode;
+      document.getElementById("boxOldBible").classList.toggle("active", mode === "READ");
+      document.getElementById("boxWordSearch").classList.toggle("active", mode === "SEARCH");
+      document.getElementById("boxSavedChapters").classList.toggle("active", mode === "SAVED");
+
+      document.getElementById("bibleReadPanel").classList.toggle("hidden", mode !== "READ");
+      document.getElementById("bibleSearchPanel").classList.toggle("hidden", mode !== "SEARCH");
+      document.getElementById("bibleSavedPanel").classList.toggle("hidden", mode !== "SAVED");
+
+      if (mode === "READ") renderBibleBooks();
+      if (mode === "SEARCH") runBibleSearch();
+      if (mode === "SAVED") renderSavedChapters();
+    }
+
+    function setTestament(t) {
+      testamentMode = t;
+      document.getElementById("btnOT").classList.toggle("active", t === "OT");
+      document.getElementById("btnNT").classList.toggle("active", t === "NT");
+      renderBibleBooks();
+    }
+
+    function setSearchTestament(t) {
+      searchTestamentMode = t;
+      document.getElementById("btnSearchOT").classList.toggle("active", t === "OT");
+      document.getElementById("btnSearchNT").classList.toggle("active", t === "NT");
+      runBibleSearch();
+    }
+
+    function renderBibleBooks() {
+      const box = document.getElementById("bibleBooksList");
+      box.innerHTML = "";
+      const list = bibleData.filter(b => (b.testament || "OT") === testamentMode);
+      list.forEach(book => {
+        const row = document.createElement("div");
+        row.className = "album-row";
+        row.innerHTML = `<span>${book.book}</span><span class="album-badge">${(book.chapters || []).length} Ch</span>`;
+        row.onclick = () => openBibleChapter(book, (book.chapters && book.chapters[0]) || { chapter: 1, text: "" });
+        box.appendChild(row);
+      });
+    }
+
+    function renderBibleKeyPad() {
+      const keys = ["அ","ஆ","இ","ஈ","உ","ஊ","எ","ஏ","ஐ","ஒ","ஓ","க","ச","த","ந","ப","ம","ய","ர","ல","வ","A","E","G","J","L","S"];
+      const pad = document.getElementById("bibleKeyPad");
+      pad.innerHTML = "";
+      keys.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "key-btn";
+        btn.textContent = ch;
+        btn.onclick = () => {
+          const inp = document.getElementById("bibleSearchInput");
+          inp.value += ch;
+          runBibleSearch();
+        };
+        pad.appendChild(btn);
+      });
+    }
+
+      function runBibleSearch() {
+      const q = document.getElementById("bibleSearchInput").value.trim().toLowerCase();
+      const out = document.getElementById("bibleSearchResults");
+      out.innerHTML = "";
+      if (!q) return;
+
+      bibleData
+        .filter(b => (b.testament || "OT") === searchTestamentMode)
+        .forEach(book => {
+          (book.chapters || []).forEach(ch => {
+            const txt = String(ch.text || "");
+            if (txt.toLowerCase().includes(q) || String(book.book || "").toLowerCase().includes(q)) {
+              const row = document.createElement("div");
+              row.className = "album-row";
+              row.innerHTML = `<span>${book.book} ${ch.chapter}</span><span class="album-badge">Open</span>`;
+              row.onclick = () => openBibleChapter(book, ch);
+              out.appendChild(row);
+            }
+          });
+        });
+    }
+
+    function openBibleChapter(book, ch) {
+      currentChapterObj = { testament: book.testament || testamentMode, book: book.book, chapter: ch.chapter, text: ch.text || "" };
+      document.getElementById("bibleChapterTitle").textContent = `${book.book} - அதிகாரம் ${ch.chapter}`;
+      document.getElementById("bibleChapterMeta").textContent = currentChapterObj.testament === "OT" ? "பழைய ஏற்பாடு" : "புதிய ஏற்பாடு";
+      document.getElementById("bibleChapterText").textContent = currentChapterObj.text || "அதிகார உரை இல்லை.";
+      document.getElementById("bibleChapterReader").classList.remove("hidden");
+    }
+
+    function bookmarkCurrentChapter() {
+      if (!currentChapterObj) return;
+      const key = `${currentChapterObj.book}-${currentChapterObj.chapter}`;
+      if (!savedChapters.some(x => x.key === key)) {
+        savedChapters.push({ ...currentChapterObj, key });
+        localStorage.setItem(BIBLE_SAVED_KEY, JSON.stringify(savedChapters));
+      }
+      renderSavedChapters();
+    }
+
+    function renderSavedChapters() {
+      const box = document.getElementById("bibleSavedList");
+      box.innerHTML = "";
+      if (!savedChapters.length) {
+        box.innerHTML = `<div class="status">விருப்பமான அதிகாரங்கள் எதுவும் சேமிக்கப்படவில்லை.</div>`;
+        return;
+      }
+      savedChapters.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "album-row";
+        row.innerHTML = `<span>${item.book} ${item.chapter}</span><span class="album-badge">Read</span>`;
+        row.onclick = () => openBibleChapter(item, item);
+        box.appendChild(row);
+      });
+    }
+
     async function loadSongs() {
       try {
         const res = await fetch(REMOTE_URL + "?v=" + Date.now());
-        if (!res.ok) throw new Error("Network error");
+        if (!res.ok) throw new Error();
         const data = await res.json();
         localStorage.setItem(CACHE_KEY, JSON.stringify(data));
         return data;
-      } catch (err) {
+      } catch {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) return JSON.parse(cached);
         const localRes = await fetch("./songs.json");
@@ -1069,12 +1340,10 @@
       setTheme(localStorage.getItem(THEME_KEY) || "dark");
       try {
         remoteSongs = await loadSongs();
-        remoteSongs.forEach(s => {
-          if (s.audio) audioAvailableIds.add(s.id);
-        });
+        remoteSongs.forEach(s => { if (s.audio) audioAvailableIds.add(s.id); });
         updateCounters();
         applyState(stateStack[0]);
-      } catch (err) {
+      } catch {
         statusMsg.textContent = "Unable to load songs.";
       }
     })();
