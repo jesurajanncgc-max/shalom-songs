@@ -1,1057 +1,1085 @@
 <!DOCTYPE html>
-<html lang="ta" data-theme="dark">
+<html lang="ta">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>SHALOM SONGS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shalom Songs</title>
   <style>
     :root {
-      --header-bg: linear-gradient(135deg, #3730a3 0%, #9d174d 55%, #d97706 100%);
-      --header-text: #ffffff;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.16);
-      --gold: #fde68a;
-      --danger: #fb7185;
-      --bg: #0b0d14;
-      --bg-pattern:
-        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.22), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.18), transparent 38%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      --surface: rgba(20, 24, 38, 0.92);
-      --surface-2: rgba(34, 40, 62, 0.95);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --border: rgba(255, 255, 255, 0.11);
-      --drawer-bg: #101320;
+      --bg-primary: #0b1020;
+      --bg-secondary: #121933;
+      --bg-card: #182246;
+      --accent: #f5b942;
+      --accent-soft: rgba(245, 185, 66, 0.16);
+      --text-main: #f4f6fc;
+      --text-muted: #9aa7c7;
+      --border: rgba(255, 255, 255, 0.12);
+      --grid-color: rgba(255, 255, 255, 0.06);
+      --lyric-size: 18px;
+      --bg-pattern-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px),
+        radial-gradient(circle at 20% 10%, rgba(245, 185, 66, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 130, 246, 0.16), transparent 45%);
+      --bg-pattern-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
     }
 
-    html[data-theme="light"] {
-      --bg: #eef2ff;
-      --bg-pattern:
-        radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.14), transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(219, 39, 119, 0.12), transparent 40%),
-        linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-2: #fdf2f8;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
-      --drawer-bg: #ffffff;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      background-image: var(--bg-pattern);
-      background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
-      color: var(--text);
+      font-family: 'Segoe UI', 'Noto Sans Tamil', Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-primary);
+      background-image: var(--bg-pattern-image);
+      background-size: var(--bg-pattern-size);
+      background-attachment: fixed;
       min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 200;
-      background: var(--header-bg);
-      color: var(--header-text);
-      padding: calc(env(safe-area-inset-top, 0px) + 18px) 14px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      border-bottom-left-radius: 18px;
-      border-bottom-right-radius: 18px;
-    }
-
-    .menu-btn, .back-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #fff;
-      border-radius: 12px;
-      padding: 9px 13px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .brand-area { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.4px; cursor: pointer; }
-
-    .loaded-pill {
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
-      background: rgba(0, 0, 0, 0.32);
-      color: var(--gold);
-      border: 1px solid rgba(253, 230, 138, 0.45);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 300; }
-
-    .drawer {
+    /* Welcome Splash Screen */
+    #splash-screen {
       position: fixed;
-      top: 0; left: 0; bottom: 0;
-      width: 280px;
-      max-width: 84vw;
-      background: var(--drawer-bg);
-      border-right: 1px solid var(--border);
-      z-index: 350;
-      padding: calc(env(safe-area-inset-top, 0px) + 20px) 14px 16px;
+      inset: 0;
+      z-index: 9999;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-      transition: transform 0.22s ease;
-    }
-
-    .drawer.closed { transform: translateX(-105%); pointer-events: none; }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .drawer-title { font-weight: 800; font-size: 16px; color: var(--accent); }
-    .theme-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 10px; }
-
-    .theme-btn {
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
+      justify-content: center;
+      background:
+        linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px),
+        radial-gradient(circle at center, #1c2856 0%, #090d1a 78%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      padding: 24px;
+      text-align: center;
       cursor: pointer;
     }
 
-    .theme-btn.active { background: var(--accent); color: #111827; border-color: var(--accent); }
+    #splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      max-width: 360px;
+      width: 100%;
+      padding: 36px 26px;
+      border-radius: 26px;
+      background: rgba(18, 25, 51, 0.84);
+      border: 1px solid rgba(245, 185, 66, 0.42);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(245, 185, 66, 0.14);
+      backdrop-filter: blur(10px);
+      animation: popIn 0.75s ease forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .splash-logo {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5b942, #c97f10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 28px rgba(245, 185, 66, 0.4);
+    }
+
+    .splash-subtitle {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .splash-title {
+      font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+      font-style: italic;
+      font-size: 32px;
+      line-height: 1.25;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff6d6, #f5b942, #ffd97d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .splash-tamil {
+      font-size: 15px;
+      color: #c8d3f0;
+      margin-bottom: 18px;
+    }
+
+    .splash-hint {
+      display: inline-block;
+      font-size: 12px;
+      color: #eef3ff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Side Drawer (3-line Menu) */
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    #drawer-backdrop.open { display: block; }
+
+    #side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 290px;
+      max-width: 84vw;
+      z-index: 210;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      overflow-y: auto;
+    }
+
+    #side-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .drawer-head h2 {
+      font-size: 19px;
+      color: var(--accent);
+    }
+
+    .drawer-head p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
 
     .drawer-item {
       width: 100%;
       text-align: left;
       padding: 11px 12px;
       border-radius: 10px;
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
+      color: var(--text-main);
+      font-size: 15px;
       cursor: pointer;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
     }
 
-    .drawer-item.active, .drawer-item:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .drawer-item:hover, .drawer-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-    .container { padding: 12px; max-width: 820px; margin: 0 auto; }
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
 
-    .nav-tabs {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 6px;
+    .drawer-credit-small {
+      font-size: 10px;
+      color: var(--text-muted);
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 14px 96px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 15px;
       margin-bottom: 10px;
-      scrollbar-width: none;
+      outline: none;
     }
 
-    .nav-tabs::-webkit-scrollbar { display: none; }
+    .search-box:focus {
+      border-color: var(--accent);
+    }
 
-    .nav-tab {
-      padding: 8px 13px;
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      background: var(--bg-secondary);
+      color: var(--text-muted);
       font-size: 13px;
-      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .nav-tab.active { background: var(--header-bg); color: #fff; border-color: transparent; }
-
-    .search-box, .text-area {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 15px;
-      margin-bottom: 10px;
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-      font-family: inherit;
-    }
-
-    .text-area { min-height: 110px; resize: vertical; }
-    .letter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 9px; }
-
-    .letter-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 6px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .letter-char { font-size: 19px; font-weight: 800; color: var(--gold); }
-    html[data-theme="light"] .letter-char { color: #9d174d; }
-    .letter-count { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .album-list { display: flex; flex-direction: column; gap: 9px; }
-
-    .album-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .album-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
+    .tab-btn.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
       font-weight: 700;
     }
 
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .status-box {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
 
-    .btn-accent {
-      background: var(--accent);
-      color: #111827;
-      border: none;
+    .retry-btn {
+      margin-top: 12px;
+      padding: 9px 18px;
       border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 800;
+      border: none;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
       cursor: pointer;
+    }
+
+    .song-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      opacity: 0.96;
+    }
+
+    .song-card:hover {
+      border-color: var(--accent);
+    }
+
+    .song-id {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .song-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .song-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .song-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge-audio {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(46, 204, 113, 0.16);
+      color: #6ef0a4;
+      border: 1px solid rgba(46, 204, 113, 0.4);
+      margin-left: 6px;
+      font-weight: 700;
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 4px;
+    }
+
+    .fav-btn.active { color: #ff5c7c; }
+
+    /* Panel Views (Themes / Backgrounds / Settings) */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-card h3 {
+      color: var(--accent);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    .settings-row:last-child { border-bottom: none; }
+
+    .font-preview {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      font-size: var(--lyric-size);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Swatch Grids */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .swatch-item {
+      border-radius: 12px;
+      padding: 10px 8px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      color: var(--text-main);
+    }
+
+    .swatch-item.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .swatch-preview {
+      height: 44px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .action-btn.yt {
+      background: #ff2d2d;
+      color: #fff;
+    }
+
+    /* Lyrics Modal */
+    #lyrics-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--bg-primary);
+      background-image: var(--bg-pattern-image);
+      background-size: var(--bg-pattern-size);
+      display: none;
+      flex-direction: column;
+    }
+
+    #lyrics-modal.open { display: flex; }
+
+    .lyrics-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary);
+      gap: 8px;
+    }
+
+    .lyrics-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px 36px;
+      font-size: var(--lyric-size);
+      line-height: 1.85;
+      white-space: pre-wrap;
+      max-width: 780px;
+      margin: 0 auto;
       width: 100%;
     }
 
-    .section-bar { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .audio-bar {
+      padding: 10px 14px 14px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+    }
 
-    .song-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 9px;
+    .audio-bar audio {
+      width: 100%;
+      height: 40px;
+      margin-bottom: 6px;
+    }
+
+    .audio-status {
+      font-size: 12px;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .song-open { flex: 1; min-width: 0; cursor: pointer; }
-    .song-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; word-break: break-word; }
-    .song-sub { font-size: 12px; color: var(--muted); }
-
-    .side-topic {
-      background: var(--accent-soft);
-      color: var(--gold);
-      border: 1px solid rgba(253, 230, 138, 0.35);
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    html[data-theme="light"] .side-topic { color: #9d174d; border-color: #fbcfe8; }
-    .actions-col { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .icon-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 10px;
-      font-size: 14px;
-      cursor: pointer;
-      color: var(--muted);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .icon-btn.fav-active { color: var(--danger); border-color: rgba(251, 113, 133, 0.55); background: rgba(251, 113, 133, 0.14); }
-    .icon-btn.play-btn { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-    .lyrics-view { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; touch-action: pan-y; }
-
-    .lyrics-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .lyrics-title { margin: 0 0 4px 0; font-size: 19px; color: var(--gold); }
-    html[data-theme="light"] .lyrics-title { color: #9d174d; }
-    .lyrics-meta { font-size: 12px; color: var(--muted); }
-    .slide-trigger-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-
-    .slide-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--accent);
-      background: var(--accent-soft);
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    html[data-theme="light"] .slide-btn { color: #9d174d; }
-    .lyrics-text { white-space: pre-wrap; line-height: 1.95; font-size: 16px; }
-
-    .slide-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: radial-gradient(circle at center, #1e1b4b 0%, #090b12 100%);
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px 22px;
-      touch-action: none;
-    }
-
-    .slide-stage-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--gold); font-weight: 700; }
-
-    .slide-stage-body {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* Home Screen Footer (Prakash name REMOVED here) */
+    .home-footer {
       text-align: center;
-      font-size: clamp(22px, 4.4vw, 34px);
-      line-height: 1.7;
-      font-weight: 800;
-      white-space: pre-line;
-      padding: 12px;
+      padding: 18px 12px 28px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+      letter-spacing: 0.3px;
     }
 
-    .slide-stage-hint { text-align: center; font-size: 12px; color: var(--muted); }
-    .status { text-align: center; color: var(--muted); font-size: 13px; padding: 18px 0; }
-    .hidden { display: none; }
+    .home-footer strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <button type="button" class="menu-btn" onclick="openDrawer()" aria-label="Menu">&#9776;</button>
-    <div class="brand-area">
-      <span class="brand-title" onclick="switchTab('LIBRARY')">SHALOM SONGS</span>
-      <button type="button" id="loadedBadge" class="loaded-pill" onclick="switchTab('ALL_SONGS')">0 Loaded</button>
+
+  <!-- Welcome Splash Screen -->
+  <div id="splash-screen" onclick="hideSplash()">
+    <div class="splash-card">
+      <div class="splash-logo">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+      <div class="splash-subtitle">SHALOM STUDIO</div>
+      <h1 class="splash-title">Welcome to<br/>Shalom Songs</h1>
+      <div class="splash-tamil">ஷாலோம் பாடல்கள் தொகுப்பு</div>
+      <span class="splash-hint">Tap to Continue</span>
     </div>
-    <button type="button" id="headerBackBtn" class="back-btn hidden" onclick="window.shalomStepBack()">Back</button>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="icon-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
+      <div>
+        <div class="brand-title">SHALOM SONGS</div>
+        <div class="brand-sub" id="song-count-sub">Loading...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="switchView('themes')" title="Themes">🎨</button>
+      <button class="icon-btn" onclick="openYouTube()" title="YouTube Channel">▶</button>
+    </div>
   </header>
 
-  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="closeDrawer()"></div>
-  <aside id="sideDrawer" class="drawer closed" aria-label="Navigation Drawer">
+  <!-- Side Drawer (3-line Menu) -->
+  <div id="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="side-drawer">
     <div class="drawer-head">
-      <span class="drawer-title">SHALOM MENU</span>
-      <button type="button" class="icon-btn" onclick="closeDrawer()">&#10005;</button>
+      <h2>SHALOM SONGS</h2>
+      <p>NEW COVENANT GOSPEL CHURCH<br/>THALAVAIPURAM, RAJAPALAM</p>
     </div>
+    <button class="drawer-item" id="nav-all" onclick="switchView('all'); closeDrawer();">🎵 All Songs (அனைத்து பாடல்கள்)</button>
+    <button class="drawer-item" id="nav-audio" onclick="switchView('audio'); closeDrawer();">🎧 Audio Songs (MP3 பாடல்கள்)</button>
+    <button class="drawer-item" id="nav-fav" onclick="switchView('fav'); closeDrawer();">❤️ Favorites (விருப்பமானவை)</button>
+    <button class="drawer-item" id="nav-themes" onclick="switchView('themes'); closeDrawer();">🎨 Themes (30 கலர் தீம்கள்)</button>
+    <button class="drawer-item" id="nav-backgrounds" onclick="switchView('backgrounds'); closeDrawer();">🖼️ Backgrounds (20 பேக்ரவுண்ட்)</button>
+    <button class="drawer-item" id="nav-settings" onclick="switchView('settings'); closeDrawer();">⚙️ Settings (அமைப்புகள்)</button>
+    <button class="drawer-item" onclick="openYouTube(); closeDrawer();">▶️ YouTube: SHALOM SONGS jesurajan</button>
 
-    <div class="theme-row">
-      <button type="button" id="btnLightMode" class="theme-btn" onclick="setTheme('light')">Light Mode</button>
-      <button type="button" id="btnDarkMode" class="theme-btn" onclick="setTheme('dark')">Dark Mode</button>
+    <div class="drawer-footer">
+      Designed by <strong>Shalom Studio Team, Sivakasi</strong>
+      <div class="drawer-credit-small">App Design &amp; Dev: Prakash</div>
     </div>
-
-    <button type="button" class="drawer-item" data-tab="LIBRARY" onclick="drawerNavigate('LIBRARY')">
-      <span>Library</span><span id="dLetterCount">0</span>
-    </button>
-    <button type="button" class="drawer-item" data-tab="ALL_SONGS" onclick="drawerNavigate('ALL_SONGS')">
-      <span>All Songs</span><span id="dAllCount">0</span>
-    </button>
-    <button type="button" class="drawer-item" data-tab="SEARCH" onclick="drawerNavigate('SEARCH')">
-      <span>Search</span><span>&#128269;</span>
-    </button>
-    <button type="button" class="drawer-item" data-tab="ALBUMS" onclick="drawerNavigate('ALBUMS')">
-      <span>Albums</span><span id="dAlbumCount">0</span>
-    </button>
-    <button type="button" class="drawer-item" data-tab="FAVORITES" onclick="drawerNavigate('FAVORITES')">
-      <span>Favorites</span><span id="dFavCount">0</span>
-    </button>
-    <button type="button" class="drawer-item" data-tab="MY_SONGS" onclick="drawerNavigate('MY_SONGS')">
-      <span>My Songs</span><span id="dMySongsCount">0</span>
-    </button>
-    <button type="button" class="drawer-item" data-tab="AUDIO" onclick="drawerNavigate('AUDIO')">
-      <span>Audio</span><span id="dAudioCount">0</span>
-    </button>
   </aside>
 
-  <div class="container">
-    <div id="mainView">
-      <div class="nav-tabs" id="topNavTabs">
-        <button type="button" class="nav-tab active" data-tab="LIBRARY" onclick="switchTab('LIBRARY')">Library</button>
-        <button type="button" class="nav-tab" data-tab="ALL_SONGS" onclick="switchTab('ALL_SONGS')">All Songs</button>
-        <button type="button" class="nav-tab" data-tab="SEARCH" onclick="switchTab('SEARCH')">Search</button>
-        <button type="button" class="nav-tab" data-tab="ALBUMS" onclick="switchTab('ALBUMS')">Albums</button>
-        <button type="button" class="nav-tab" data-tab="FAVORITES" onclick="switchTab('FAVORITES')">Favorites</button>
-        <button type="button" class="nav-tab" data-tab="MY_SONGS" onclick="switchTab('MY_SONGS')">My Songs</button>
-        <button type="button" class="nav-tab" data-tab="AUDIO" onclick="switchTab('AUDIO')">Audio</button>
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Songs List View -->
+    <div id="main-list-view">
+      <input id="search-input" class="search-box" type="search" placeholder="பாடல் எண், தலைப்பு அல்லது வரிகள் தேட..." oninput="renderSongs()" />
+      <div class="tabs" id="category-tabs"></div>
+      <div id="songs-container">
+        <div class="status-box" id="status-box">Loading songs...</div>
       </div>
-
-      <input type="text" id="searchInput" class="search-box hidden" placeholder="Search song by number, title, album or lyrics..." />
-
-      <div id="mySongsPanel" class="panel hidden">
-        <input type="text" id="newSongTitle" class="search-box" placeholder="New song title..." />
-        <input type="text" id="newSongCategory" class="search-box" placeholder="Album / Category (e.g., ஆராதனை)" />
-        <textarea id="newSongLyrics" class="text-area" placeholder="Type full song lyrics here..."></textarea>
-        <button type="button" class="btn-accent" onclick="saveNewMySong()">Save New Song</button>
-      </div>
-
-      <div class="section-bar">
-        <span id="sectionLabel">LIBRARY</span>
-        <span id="resultCount">0</span>
-      </div>
-
-      <div id="letterGrid" class="letter-grid hidden"></div>
-      <div id="albumList" class="album-list hidden"></div>
-      <div id="songList"></div>
-      <div id="statusMsg" class="status">Loading songs...</div>
     </div>
 
-    <div id="detailView" class="hidden">
-      <div id="lyricsCard" class="lyrics-view">
-        <div class="lyrics-top">
-          <div style="flex:1; min-width:180px;">
-            <h2 id="detailTitle" class="lyrics-title"></h2>
-            <div id="detailMeta" class="lyrics-meta"></div>
-          </div>
-          <div class="actions-col">
-            <span id="detailTopicBadge" class="side-topic"></span>
-            <button type="button" id="miniPlayBtn" class="icon-btn play-btn hidden" onclick="toggleMiniAudio()" title="Play MP3">&#9654;</button>
-            <button type="button" id="detailFavBtn" class="icon-btn" onclick="toggleCurrentFavorite()" title="Favorite">&#9829;</button>
+    <!-- Themes View (30 High-Contrast Color Palettes) -->
+    <div id="themes-view" style="display:none;">
+      <div class="panel-card">
+        <h3>🎨 Color Themes (30 High-Contrast Themes)</h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">உங்களுக்குப் பிடித்த கலர் தீமைத் தேர்வு செய்யுங்கள்:</p>
+        <div class="swatch-grid" id="themes-grid"></div>
+      </div>
+      <button class="action-btn" onclick="switchView('all')">← Back to Songs</button>
+    </div>
+
+    <!-- Backgrounds View (20 Background Panels / Patterns) -->
+    <div id="backgrounds-view" style="display:none;">
+      <div class="panel-card">
+        <h3>🖼️ Background Patterns (20 Backgrounds)</h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">ஹோம் ஸ்கிரீன் பின்புலத்தை மாற்றலாம் (கட்டம் Default ஆக உள்ளது):</p>
+        <div class="swatch-grid" id="backgrounds-grid"></div>
+      </div>
+      <button class="action-btn" onclick="switchView('all')">← Back to Songs</button>
+    </div>
+
+    <!-- Settings View -->
+    <div id="settings-view" style="display:none;">
+      <div class="panel-card">
+        <h3>🔠 Lyrics Font Size (எழுத்து அளவு)</h3>
+        <div class="settings-row">
+          <span>தற்போதைய அளவு: <strong id="font-size-val">18px</strong></span>
+          <div style="display:flex; gap:6px;">
+            <button class="tab-btn" onclick="changeFont(-2)">A-</button>
+            <button class="tab-btn" onclick="changeFont(2)">A+</button>
           </div>
         </div>
+        <input type="range" id="font-slider" min="13" max="34" value="18" style="width:100%; margin-top:8px;" oninput="setFontExact(this.value)" />
+        <div class="font-preview">கர்த்தர் என் மேய்ப்பராய் இருக்கிறார் — ஷாலோம் பாடல்கள்</div>
+      </div>
 
-        <div class="slide-trigger-row">
-          <span class="lyrics-meta">Swipe left/right for next/prev song</span>
-          <button type="button" class="slide-btn" onclick="openSlideStage()">Slide Show</button>
+      <div class="panel-card">
+        <h3>🎨 Quick Appearance</h3>
+        <div class="settings-row">
+          <span>Color Themes (30)</span>
+          <button class="tab-btn active" onclick="switchView('themes')">Open Themes</button>
         </div>
+        <div class="settings-row">
+          <span>Backgrounds (20)</span>
+          <button class="tab-btn active" onclick="switchView('backgrounds')">Open Backgrounds</button>
+        </div>
+      </div>
 
-        <div id="detailLyrics" class="lyrics-text"></div>
+      <div class="panel-card">
+        <h3>▶️ YouTube Channel</h3>
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:10px;">
+          <strong>SHALOM SONGS jesurajan</strong>
+        </p>
+        <button class="action-btn yt" onclick="openYouTube()">Open YouTube Channel</button>
+      </div>
+
+      <div class="panel-card">
+        <h3>⛪ Church Address (சர்ச் முகவரி)</h3>
+        <p style="font-size:14px; color:var(--text-main); line-height:1.65;">
+          <strong>NEW COVENANT GOSPEL CHURCH</strong><br/>
+          THALAVAIPURAM, RAJAPALAM.
+        </p>
+      </div>
+
+      <div class="panel-card">
+        <h3>ℹ️ About</h3>
+        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.6;">
+          Designed by <strong>Shalom Studio Team, Sivakasi</strong><br/>
+          <span style="font-size:11.5px;">App Design &amp; Dev: Prakash</span>
+        </p>
+      </div>
+
+      <button class="action-btn" onclick="switchView('all')">← Back to Songs</button>
+    </div>
+
+    <!-- Home Screen Footer (Prakash name REMOVED here) -->
+    <footer class="home-footer">
+      Designed by <strong>Shalom Studio Team, Sivakasi</strong>
+    </footer>
+  </main>
+
+  <!-- Lyrics Modal -->
+  <div id="lyrics-modal">
+    <div class="lyrics-header">
+      <button class="icon-btn" onclick="closeLyrics()">←</button>
+      <div style="flex:1; min-width:0;">
+        <div id="modal-title" style="font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+        <div id="modal-sub" style="font-size:12px; color:var(--text-muted);"></div>
+      </div>
+      <button class="tab-btn" onclick="changeFont(-2)">A-</button>
+      <button class="tab-btn" onclick="changeFont(2)">A+</button>
+    </div>
+    <div id="modal-lyrics" class="lyrics-body"></div>
+    <div class="audio-bar" id="modal-audio-bar" style="display:none;">
+      <audio id="modal-audio" controls preload="metadata"></audio>
+      <div class="audio-status">
+        <span id="audio-status-text">Ready to play</span>
+        <a id="audio-direct-link" href="#" target="_blank" style="color:var(--accent); font-size:11.5px; text-decoration:none;">Open MP3 ↗</a>
       </div>
     </div>
   </div>
-
-  <div id="slideStage" class="slide-stage hidden">
-    <div class="slide-stage-top">
-      <span id="slideSongTitle"></span>
-      <button type="button" class="back-btn" onclick="closeSlideStage()">Exit</button>
-    </div>
-    <div id="slideLinePair" class="slide-stage-body"></div>
-    <div id="slideProgress" class="slide-stage-hint">Swipe left / right to move 2 lines</div>
-  </div>
-
-  <audio id="songAudio" preload="none"></audio>
 
   <script>
-    window.addEventListener("error", (e) => alert("JS ERR: " + (e.message || e.error || "Unknown")));
-    window.addEventListener("unhandledrejection", (e) => alert("PROMISE ERR: " + (e.reason && e.reason.message ? e.reason.message : e.reason)));
+    const YT_URL = "https://www.youtube.com/results?search_query=SHALOM+SONGS+jesurajan";
 
-    const PAGES_BASE_URL = "https://jesurajanncgc-max.github.io/shalom-songs/";
-    const REMOTE_URL = PAGES_BASE_URL + "songs.json";
-    const AUDIO_BASE_URL = PAGES_BASE_URL + "audio/";
-
-    const CACHE_KEY = "shalom_songs_cache_v1";
-    const FAV_KEY = "shalom_songs_favs_v1";
-    const MY_SONGS_KEY = "shalom_my_typed_songs_v1";
-    const THEME_KEY = "shalom_theme_v1";
-
-    function safeJsonParse(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (_) {
-        return fallback;
-      }
-    }
-
-    function normalizeSongsList(rawData) {
-      const arr = Array.isArray(rawData)
-        ? rawData
-        : (rawData && Array.isArray(rawData.songs) ? rawData.songs : []);
-      return arr.map((s, idx) => ({
-        id: s.id ?? s.ID ?? (idx + 1),
-        title: s.title ?? s.Title ?? "Untitled",
-        category: s.category ?? s.Category ?? "Other",
-        language: s.language ?? s.Language ?? "தமிழ்",
-        lyrics: s.lyrics ?? s.Lyrics ?? "",
-        audio: s.audio ?? s.Audio ?? "",
-        isCustom: Boolean(s.isCustom)
-      }));
-    }
-
-    let remoteSongs = [];
-    let myTypedSongs = safeJsonParse(MY_SONGS_KEY, []);
-    let favorites = safeJsonParse(FAV_KEY, []);
-    let audioAvailableIds = new Set();
-
-    let currentTab = "LIBRARY";
-    let selectedLetter = null;
-    let selectedAlbum = null;
-    let currentSongId = null;
-    let drawerOpen = false;
-
-    let slidePairs = [];
-    let slideIndex = 0;
-
-    let stateStack = [
-      { tab: "LIBRARY", letter: null, album: null, songId: null, drawer: false }
+    // 30 High-Contrast Color Themes
+    const THEMES = [
+      { id: "navy-gold", name: "Midnight Gold", p: "#0b1020", s: "#121933", c: "#182246", a: "#f5b942", t: "#f4f6fc", m: "#9aa7c7" },
+      { id: "amoled-amber", name: "AMOLED Amber", p: "#000000", s: "#0d0d0d", c: "#171717", a: "#ffb300", t: "#ffffff", m: "#b0b0b0" },
+      { id: "royal-cyan", name: "Royal Cyan", p: "#071626", s: "#0c223a", c: "#123052", a: "#22d3ee", t: "#ecfeff", m: "#8ec5d6" },
+      { id: "emerald-dark", name: "Emerald Night", p: "#061a14", s: "#0b2920", c: "#113a2d", a: "#34d399", t: "#ecfdf5", m: "#8bc4b0" },
+      { id: "crimson-velvet", name: "Crimson Velvet", p: "#1c080c", s: "#2b0d14", c: "#3b131d", a: "#fb7185", t: "#fff1f2", m: "#d6a0aa" },
+      { id: "violet-glow", name: "Violet Glow", p: "#130924", s: "#1f103b", c: "#2b1652", a: "#c084fc", t: "#faf5ff", m: "#bfa4e0" },
+      { id: "teal-wave", name: "Deep Teal", p: "#06191e", s: "#0b2830", c: "#103945", a: "#2dd4bf", t: "#f0fdfa", m: "#8dc2bc" },
+      { id: "sunset-orange", name: "Sunset Fire", p: "#1d0f07", s: "#2d180c", c: "#3e2212", a: "#fb923c", t: "#fff7ed", m: "#d6ae92" },
+      { id: "indigo-spark", name: "Indigo Spark", p: "#0d1026", s: "#161b40", c: "#202759", a: "#818cf8", t: "#eef2ff", m: "#9fa7db" },
+      { id: "rose-gold", name: "Rose Gold", p: "#1b0f16", s: "#2b1823", c: "#3d2332", a: "#f472b6", t: "#fdf2f8", m: "#d1a3bb" },
+      { id: "lime-carbon", name: "Lime Carbon", p: "#0f140a", s: "#182110", c: "#233018", a: "#a3e635", t: "#f7fee7", m: "#adc28c" },
+      { id: "ocean-blue", name: "Ocean Blue", p: "#061529", s: "#0b2242", c: "#12325c", a: "#38bdf8", t: "#f0f9ff", m: "#93b9d6" },
+      { id: "charcoal-ice", name: "Charcoal Ice", p: "#111317", s: "#1b1f26", c: "#252a33", a: "#7dd3fc", t: "#f8fafc", m: "#a3aebf" },
+      { id: "bronze-dark", name: "Classic Bronze", p: "#1a130b", s: "#291e12", c: "#382919", a: "#eab308", t: "#fefce8", m: "#c7b992" },
+      { id: "plum-berry", name: "Plum Berry", p: "#180b1c", s: "#27122e", c: "#361a40", a: "#e879f9", t: "#fdf4ff", m: "#c79ed1" },
+      { id: "forest-gold", name: "Forest Gold", p: "#0a170e", s: "#122618", c: "#1b3623", a: "#facc15", t: "#f0fdf4", m: "#96bd9f" },
+      { id: "ruby-silver", name: "Ruby Silver", p: "#1f0909", s: "#300f0f", c: "#421616", a: "#f87171", t: "#fef2f2", m: "#d49c9c" },
+      { id: "slate-coral", name: "Slate Coral", p: "#0f172a", s: "#1e293b", c: "#293548", a: "#fb7185", t: "#f8fafc", m: "#94a3b8" },
+      { id: "cobalt-neon", name: "Cobalt Neon", p: "#080f24", s: "#0f1c40", c: "#17295c", a: "#60a5fa", t: "#eff6ff", m: "#96b3e0" },
+      { id: "coffee-cream", name: "Coffee Cream", p: "#1a120e", s: "#291d17", c: "#382820", a: "#fdba74", t: "#fff7ed", m: "#c7aea0" },
+      { id: "mint-obsidian", name: "Mint Obsidian", p: "#091412", s: "#102420", c: "#18332e", a: "#5eead4", t: "#f0fdfa", m: "#92bfb8" },
+      { id: "copper-night", name: "Copper Night", p: "#1a0e0a", s: "#2b1811", c: "#3c2218", a: "#f97316", t: "#fff7ed", m: "#cfa695" },
+      { id: "arctic-dark", name: "Arctic Dark", p: "#0b131a", s: "#12202b", c: "#1a2d3d", a: "#bae6fd", t: "#f0f9ff", m: "#9db7c9" },
+      { id: "grape-gold", name: "Grape Gold", p: "#140b24", s: "#21123b", c: "#2f1a52", a: "#fbbf24", t: "#faf5ff", m: "#b5a0d1" },
+      { id: "magenta-pro", name: "Magenta Pro", p: "#1d0816", s: "#2e0d23", c: "#401331", a: "#f43f5e", t: "#fff1f2", m: "#d19ab3" },
+      { id: "pure-light", name: "Pure Daylight", p: "#f8fafc", s: "#ffffff", c: "#eef2f7", a: "#b45309", t: "#0f172a", m: "#475569" },
+      { id: "warm-paper", name: "Warm Paper", p: "#fdf6e3", s: "#f5ebd1", c: "#ece0c0", a: "#9a3412", t: "#292524", m: "#78716c" },
+      { id: "sky-light", name: "Sky Breeze", p: "#f0f9ff", s: "#ffffff", c: "#e0f2fe", a: "#0369a1", t: "#0c4a6e", m: "#475569" },
+      { id: "mint-light", name: "Mint Fresh", p: "#ecfdf5", s: "#ffffff", c: "#d1fae5", a: "#047857", t: "#064e3b", m: "#4b5563" },
+      { id: "lavender-light", name: "Soft Lavender", p: "#faf5ff", s: "#ffffff", c: "#f3e8ff", a: "#6d28d9", t: "#2e1065", m: "#5b526e" }
     ];
 
-    const mainView = document.getElementById("mainView");
-    const detailView = document.getElementById("detailView");
-    const lyricsCard = document.getElementById("lyricsCard");
-    const slideStage = document.getElementById("slideStage");
-    const headerBackBtn = document.getElementById("headerBackBtn");
-    const sideDrawer = document.getElementById("sideDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    const searchInput = document.getElementById("searchInput");
-    const mySongsPanel = document.getElementById("mySongsPanel");
-    const sectionLabel = document.getElementById("sectionLabel");
-    const resultCount = document.getElementById("resultCount");
-    const letterGrid = document.getElementById("letterGrid");
-    const albumList = document.getElementById("albumList");
-    const songList = document.getElementById("songList");
-    const statusMsg = document.getElementById("statusMsg");
-    const songAudio = document.getElementById("songAudio");
-    const miniPlayBtn = document.getElementById("miniPlayBtn");
+    // 20 Background Patterns / Panels (Default: 0 = Classic Grid கட்டம்)
+    const BACKGROUNDS = [
+      { id: "grid-classic", name: "Classic Grid (கட்டம்)", img: "linear-gradient(to right, rgba(255,255,255,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.065) 1px, transparent 1px)", size: "28px 28px" },
+      { id: "grid-gold", name: "Golden Grid", img: "linear-gradient(to right, rgba(245,185,66,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,185,66,0.12) 1px, transparent 1px)", size: "32px 32px" },
+      { id: "grid-fine", name: "Fine Graph", img: "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)", size: "16px 16px" },
+      { id: "dots-soft", name: "Soft Dots", img: "radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)", size: "20px 20px" },
+      { id: "dots-gold", name: "Gold Dots", img: "radial-gradient(rgba(245,185,66,0.22) 1.5px, transparent 1.5px)", size: "24px 24px" },
+      { id: "diag-lines", name: "Diagonal Lines", img: "repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 14px)", size: "auto" },
+      { id: "diag-reverse", name: "Crosshatch", img: "repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 16px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 16px)", size: "auto" },
+      { id: "aurora-1", name: "Aurora Glow", img: "radial-gradient(circle at 15% 20%, rgba(245,185,66,0.18), transparent 45%), radial-gradient(circle at 85% 80%, rgba(56,189,248,0.18), transparent 45%)", size: "100% 100%" },
+      { id: "aurora-2", name: "Purple Nebula", img: "radial-gradient(circle at 80% 15%, rgba(192,132,252,0.2), transparent 48%), radial-gradient(circle at 20% 85%, rgba(244,114,182,0.16), transparent 48%)", size: "100% 100%" },
+      { id: "aurora-3", name: "Emerald Mist", img: "radial-gradient(circle at 25% 25%, rgba(52,211,153,0.18), transparent 48%), radial-gradient(circle at 75% 75%, rgba(34,211,238,0.16), transparent 48%)", size: "100% 100%" },
+      { id: "cross-pattern", name: "Subtle Cross", img: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px)", size: "30px 30px" },
+      { id: "blueprint", name: "Blueprint", img: "linear-gradient(to right, rgba(56,189,248,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.11) 1px, transparent 1px)", size: "24px 24px" },
+      { id: "notebook", name: "Ruled Lines", img: "linear-gradient(to bottom, transparent 27px, rgba(255,255,255,0.07) 28px)", size: "100% 28px" },
+      { id: "checker", name: "Soft Checker", img: "linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%), linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%)", size: "32px 32px" },
+      { id: "sunset-fade", name: "Sunset Glow", img: "linear-gradient(180deg, rgba(249,115,22,0.14) 0%, transparent 50%, rgba(244,63,94,0.12) 100%)", size: "100% 100%" },
+      { id: "spotlight", name: "Top Spotlight", img: "radial-gradient(ellipse at 50% 0%, rgba(245,185,66,0.22), transparent 60%)", size: "100% 100%" },
+      { id: "radial-center", name: "Center Halo", img: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.09), transparent 55%)", size: "100% 100%" },
+      { id: "vertical-stripes", name: "Vertical Beams", img: "repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 24px)", size: "auto" },
+      { id: "woven", name: "Woven Fabric", img: "linear-gradient(to right, rgba(255,255,255,0.04) 2px, transparent 2px), linear-gradient(to bottom, rgba(255,255,255,0.04) 2px, transparent 2px)", size: "12px 12px" },
+      { id: "solid", name: "Solid Clean", img: "none", size: "auto" }
+    ];
 
-    function getAllSongs() {
-      return [...remoteSongs, ...myTypedSongs];
+    let allSongs = [];
+    let currentView = "all";
+    let currentCategory = "All";
+    let favorites = JSON.parse(localStorage.getItem("shalom_favs") || "[]");
+    let lyricSize = parseInt(localStorage.getItem("shalom_font") || "18", 10);
+    let activeThemeId = localStorage.getItem("shalom_theme") || "navy-gold";
+    let activeBgId = localStorage.getItem("shalom_bg") || "grid-classic";
+
+    function applyTheme(id) {
+      const th = THEMES.find(x => x.id === id) || THEMES[0];
+      activeThemeId = th.id;
+      const root = document.documentElement.style;
+      root.setProperty("--bg-primary", th.p);
+      root.setProperty("--bg-secondary", th.s);
+      root.setProperty("--bg-card", th.c);
+      root.setProperty("--accent", th.a);
+      root.setProperty("--text-main", th.t);
+      root.setProperty("--text-muted", th.m);
+      root.setProperty("--accent-soft", th.a + "28");
+      localStorage.setItem("shalom_theme", th.id);
+      renderThemesGrid();
     }
 
-    function getFirstLetter(title) {
-      if (!title) return "#";
-      const clean = String(title).trim();
-      return clean ? clean[0].toUpperCase() : "#";
+    function applyBackground(id) {
+      const bg = BACKGROUNDS.find(x => x.id === id) || BACKGROUNDS[0];
+      activeBgId = bg.id;
+      document.documentElement.style.setProperty("--bg-pattern-image", bg.img);
+      document.documentElement.style.setProperty("--bg-pattern-size", bg.size);
+      localStorage.setItem("shalom_bg", bg.id);
+      renderBackgroundsGrid();
     }
 
-    function setTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
-      document.getElementById("btnLightMode").classList.toggle("active", theme === "light");
-      document.getElementById("btnDarkMode").classList.toggle("active", theme === "dark");
+    function renderThemesGrid() {
+      const el = document.getElementById("themes-grid");
+      if (!el) return;
+      el.innerHTML = THEMES.map(th => `
+        <div class="swatch-item ${th.id === activeThemeId ? 'active' : ''}" onclick="applyTheme('${th.id}')">
+          <div class="swatch-preview" style="background: linear-gradient(135deg, ${th.p} 45%, ${th.a} 100%);"></div>
+          <div>${th.name}</div>
+        </div>
+      `).join("");
     }
 
-    function hasAudioEntry(song) {
-      return Boolean(song && (song.audio || audioAvailableIds.has(song.id)));
+    function renderBackgroundsGrid() {
+      const el = document.getElementById("backgrounds-grid");
+      if (!el) return;
+      el.innerHTML = BACKGROUNDS.map(bg => `
+        <div class="swatch-item ${bg.id === activeBgId ? 'active' : ''}" onclick="applyBackground('${bg.id}')">
+          <div class="swatch-preview" style="background-color: var(--bg-primary); background-image: ${bg.img}; background-size: ${bg.size};"></div>
+          <div>${bg.name}</div>
+        </div>
+      `).join("");
     }
 
-    function getAlbumsWithCount() {
-      const counts = {};
-      getAllSongs().forEach(s => {
-        const cat = (s.category || "Other").trim();
-        counts[cat] = (counts[cat] || 0) + 1;
-      });
-      return Object.entries(counts).sort((a, b) => a[0].localeCompare(b[0]));
+    function setFontExact(val) {
+      lyricSize = Math.min(34, Math.max(13, parseInt(val, 10) || 18));
+      document.documentElement.style.setProperty("--lyric-size", lyricSize + "px");
+      const valEl = document.getElementById("font-size-val");
+      const slider = document.getElementById("font-slider");
+      if (valEl) valEl.textContent = lyricSize + "px";
+      if (slider) slider.value = lyricSize;
+      localStorage.setItem("shalom_font", String(lyricSize));
     }
 
-    function updateCounters() {
-      const all = getAllSongs();
-      const letters = new Set(all.map(s => getFirstLetter(s.title)));
-      document.getElementById("loadedBadge").textContent = all.length + " Loaded";
-      document.getElementById("dLetterCount").textContent = letters.size;
-      document.getElementById("dAllCount").textContent = all.length;
-      document.getElementById("dAlbumCount").textContent = getAlbumsWithCount().length;
-      document.getElementById("dFavCount").textContent = favorites.length;
-      document.getElementById("dMySongsCount").textContent = myTypedSongs.length;
-      document.getElementById("dAudioCount").textContent = all.filter(hasAudioEntry).length;
+    function changeFont(delta) {
+      setFontExact(lyricSize + delta);
     }
 
-    function pushHistory(entry) {
-      const prev = stateStack[stateStack.length - 1];
-      if (
-        !prev ||
-        prev.tab !== entry.tab ||
-        prev.letter !== entry.letter ||
-        prev.album !== entry.album ||
-        prev.songId !== entry.songId ||
-        prev.drawer !== entry.drawer
-      ) {
-        stateStack.push(entry);
+    function hideSplash() {
+      const el = document.getElementById("splash-screen");
+      if (el) el.classList.add("hide");
+    }
+    setTimeout(hideSplash, 2200);
+
+    function openDrawer() {
+      document.getElementById("side-drawer").classList.add("open");
+      document.getElementById("drawer-backdrop").classList.add("open");
+    }
+    function closeDrawer() {
+      document.getElementById("side-drawer").classList.remove("open");
+      document.getElementById("drawer-backdrop").classList.remove("open");
+    }
+
+    function openYouTube() {
+      if (window.ShalomBridge && typeof window.ShalomBridge.openExternal === "function") {
+        window.ShalomBridge.openExternal(YT_URL);
+      } else {
+        window.open(YT_URL, "_blank");
       }
     }
 
-    function applyState(entry) {
-      currentTab = entry.tab;
-      selectedLetter = entry.letter;
-      selectedAlbum = entry.album;
-      currentSongId = entry.songId;
-      drawerOpen = entry.drawer;
+    function switchView(view) {
+      currentView = view;
+      const map = {
+        all: "main-list-view",
+        audio: "main-list-view",
+        fav: "main-list-view",
+        themes: "themes-view",
+        backgrounds: "backgrounds-view",
+        settings: "settings-view"
+      };
+      ["main-list-view", "themes-view", "backgrounds-view", "settings-view"].forEach(id => {
+        document.getElementById(id).style.display = (map[view] === id) ? "block" : "none";
+      });
+      ["all", "audio", "fav", "themes", "backgrounds", "settings"].forEach(k => {
+        const nav = document.getElementById("nav-" + k);
+        if (nav) nav.classList.toggle("active", k === view);
+      });
+      if (map[view] === "main-list-view") renderSongs();
+    }
 
-      sideDrawer.classList.toggle("closed", !drawerOpen);
-      drawerBackdrop.classList.toggle("hidden", !drawerOpen);
+    function toggleFav(id, ev) {
+      ev.stopPropagation();
+      const idx = favorites.indexOf(id);
+      if (idx >= 0) favorites.splice(idx, 1);
+      else favorites.push(id);
+      localStorage.setItem("shalom_favs", JSON.stringify(favorites));
+      renderSongs();
+    }
 
-      if (entry.songId !== null) {
-        const song = getAllSongs().find(s => s.id === entry.songId);
-        if (song) {
-          document.getElementById("detailTitle").textContent = song.id + ". " + song.title;
-          document.getElementById("detailMeta").textContent = (song.category || "") + " | " + (song.language || "தமிழ்");
-          document.getElementById("detailTopicBadge").textContent = song.category || "Album";
-          document.getElementById("detailLyrics").textContent = song.lyrics || "";
-          updateDetailFavBtn();
-          prepareMiniAudio(song);
+    function buildCategories() {
+      const cats = ["All", ...new Set(allSongs.map(s => s.category).filter(Boolean))];
+      const box = document.getElementById("category-tabs");
+      box.innerHTML = cats.map(c =>
+        `<button class="tab-btn ${c === currentCategory ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join("");
+    }
 
-          mainView.classList.add("hidden");
-          detailView.classList.remove("hidden");
-          headerBackBtn.classList.remove("hidden");
-          window.scrollTo(0, 0);
-          return;
+    function setCategory(cat) {
+      currentCategory = cat;
+      buildCategories();
+      renderSongs();
+    }
+
+    function normalizeSongs(data) {
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data.songs)) return data.songs;
+      return [];
+    }
+
+    async function loadSongs() {
+      const status = document.getElementById("status-box");
+      if (status) status.innerHTML = "Loading songs...";
+
+      // 1. Offline Android WebView Bridge first
+      try {
+        if (window.ShalomBridge && typeof window.ShalomBridge.getSongsJson === "function") {
+          const raw = window.ShalomBridge.getSongsJson();
+          if (raw) {
+            const parsed = JSON.parse(raw.replace(/^\uFEFF/, ""));
+            allSongs = normalizeSongs(parsed);
+            if (allSongs.length) return onSongsLoaded();
+          }
+        }
+      } catch (e) {
+        console.warn("Bridge load failed:", e);
+      }
+
+      // 2. Web / GitHub Pages fetch
+      const urls = ["./songs.json", "songs.json"];
+      let lastErr = null;
+      for (const u of urls) {
+        try {
+          const res = await fetch(u + "?v=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status + " (" + u + ")");
+          const text = await res.text();
+          const data = JSON.parse(text.replace(/^\uFEFF/, ""));
+          allSongs = normalizeSongs(data);
+          if (allSongs.length) return onSongsLoaded();
+          throw new Error("songs.json is empty");
+        } catch (err) {
+          lastErr = err;
+          console.error("Failed loading", u, err);
         }
       }
 
-      stopMiniAudio();
-      detailView.classList.add("hidden");
-      mainView.classList.remove("hidden");
-      headerBackBtn.classList.toggle("hidden", stateStack.length <= 1);
-
-      const activeNav =
-        currentTab === "LETTER_SONGS" ? "LIBRARY" :
-        currentTab === "ALBUM_SONGS" ? "ALBUMS" :
-        currentTab;
-
-      document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeNav));
-      document.querySelectorAll(".drawer-item").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeNav));
-
-      const showSearch = ["SEARCH", "AUDIO", "ALL_SONGS", "FAVORITES", "LETTER_SONGS", "ALBUM_SONGS"].includes(currentTab);
-      searchInput.classList.toggle("hidden", !showSearch);
-      mySongsPanel.classList.toggle("hidden", currentTab !== "MY_SONGS");
-
-      letterGrid.classList.add("hidden");
-      albumList.classList.add("hidden");
-      songList.classList.add("hidden");
-      statusMsg.classList.add("hidden");
-
-      if (currentTab === "LIBRARY") renderLetterGrid();
-      else if (currentTab === "ALBUMS") renderAlbumRows();
-      else {
-        songList.classList.remove("hidden");
-        renderSongs();
-      }
+      document.getElementById("song-count-sub").textContent = "Load failed";
+      document.getElementById("songs-container").innerHTML = `
+        <div class="status-box">
+          <div style="color:#ff8a8a; font-weight:700; margin-bottom:6px;">songs.json திறக்க முடியவில்லை</div>
+          <div style="font-size:12px;">${lastErr ? String(lastErr.message) : "Unknown error"}</div>
+          <button class="retry-btn" onclick="loadSongs()">மீண்டும் முயற்சி (Retry)</button>
+        </div>
+      `;
     }
 
-    function openDrawer() {
-      const entry = { tab: currentTab, letter: selectedLetter, album: selectedAlbum, songId: currentSongId, drawer: true };
-      pushHistory(entry);
-      applyState(entry);
-    }
-
-    function closeDrawer() {
-      if (drawerOpen) window.shalomStepBack();
-    }
-
-    function drawerNavigate(tab) { switchTab(tab); }
-
-    function switchTab(tab) {
-      searchInput.value = "";
-      const entry = { tab, letter: null, album: null, songId: null, drawer: false };
-      pushHistory(entry);
-      applyState(entry);
-    }
-
-    function stepSong(delta) {
-      const all = getAllSongs();
-      if (!all.length || currentSongId === null) return;
-      const idx = all.findIndex(s => s.id === currentSongId);
-      if (idx === -1) return;
-      const nextSong = all[(idx + delta + all.length) % all.length];
-      const entry = { tab: currentTab, letter: selectedLetter, album: selectedAlbum, songId: nextSong.id, drawer: false };
-      stateStack[stateStack.length - 1] = entry;
-      applyState(entry);
-    }
-
-    function openSlideStage() {
-      const song = getAllSongs().find(s => s.id === currentSongId);
-      if (!song) return;
-      const lines = String(song.lyrics || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      slidePairs = [];
-      for (let i = 0; i < lines.length; i += 2) slidePairs.push(lines.slice(i, i + 2).join("\n"));
-      if (!slidePairs.length) slidePairs = [song.title];
-      slideIndex = 0;
-      document.getElementById("slideSongTitle").textContent = song.id + ". " + song.title;
-      renderSlidePair();
-      slideStage.classList.remove("hidden");
-
-      if (window.ShalomBridge && typeof window.ShalomBridge.setLandscape === "function") {
-        window.ShalomBridge.setLandscape(true);
-      } else if (slideStage.requestFullscreen) {
-        slideStage.requestFullscreen().then(() => screen.orientation?.lock?.("landscape")).catch(() => {});
-      }
-    }
-
-    function renderSlidePair() {
-      document.getElementById("slideLinePair").textContent = slidePairs[slideIndex] || "";
-      document.getElementById("slideProgress").textContent = (slideIndex + 1) + " / " + slidePairs.length + "  •  Swipe left/right";
-    }
-
-    function closeSlideStage() {
-      slideStage.classList.add("hidden");
-      if (window.ShalomBridge && typeof window.ShalomBridge.setLandscape === "function") {
-        window.ShalomBridge.setLandscape(false);
-      } else {
-        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-        try { screen.orientation?.unlock?.(); } catch (_) {}
-      }
-    }
-
-    function renderLetterGrid() {
-      const map = {};
-      getAllSongs().forEach(s => {
-        const ch = getFirstLetter(s.title);
-        map[ch] = (map[ch] || 0) + 1;
-      });
-      const letters = Object.keys(map).sort((a, b) => a.localeCompare(b));
-      sectionLabel.textContent = "LIBRARY (A-Z)";
-      resultCount.textContent = letters.length + " Letters";
-      letterGrid.innerHTML = "";
-      letterGrid.classList.remove("hidden");
-
-      letters.forEach(ch => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "letter-card";
-        card.innerHTML = `<span class="letter-char">${ch}</span><span class="letter-count">${map[ch]}</span>`;
-        card.onclick = () => {
-          searchInput.value = "";
-          const entry = { tab: "LETTER_SONGS", letter: ch, album: null, songId: null, drawer: false };
-          pushHistory(entry);
-          applyState(entry);
-        };
-        letterGrid.appendChild(card);
-      });
-    }
-
-    function renderAlbumRows() {
-      const albums = getAlbumsWithCount();
-      sectionLabel.textContent = "ALBUMS";
-      resultCount.textContent = albums.length + " Albums";
-      albumList.innerHTML = "";
-      albumList.classList.remove("hidden");
-
-      albums.forEach(([name, count]) => {
-        const row = document.createElement("div");
-        row.className = "album-row";
-        row.innerHTML = `<span>${name}</span><span class="album-badge">${count} Songs</span>`;
-        row.onclick = () => {
-          searchInput.value = "";
-          const entry = { tab: "ALBUM_SONGS", letter: null, album: name, songId: null, drawer: false };
-          pushHistory(entry);
-          applyState(entry);
-        };
-        albumList.appendChild(row);
-      });
-    }
-
-    function saveNewMySong() {
-      const titleEl = document.getElementById("newSongTitle");
-      const catEl = document.getElementById("newSongCategory");
-      const lyricsEl = document.getElementById("newSongLyrics");
-      const title = titleEl.value.trim();
-      const category = catEl.value.trim() || "My Songs";
-      const lyrics = lyricsEl.value.trim();
-      if (!title || !lyrics) return;
-
-      const maxId = getAllSongs().reduce((m, s) => Math.max(m, Number(s.id) || 0), 0);
-      myTypedSongs.push({ id: maxId + 1, title, category, language: "தமிழ்", lyrics, isCustom: true });
-      try { localStorage.setItem(MY_SONGS_KEY, JSON.stringify(myTypedSongs)); } catch (_) {}
-
-      titleEl.value = "";
-      catEl.value = "";
-      lyricsEl.value = "";
-      updateCounters();
+    function onSongsLoaded() {
+      const audioCount = allSongs.filter(s => !!s.audio).length;
+      document.getElementById("song-count-sub").textContent = `${allSongs.length} Songs • ${audioCount} MP3`;
+      buildCategories();
       renderSongs();
     }
 
     function renderSongs() {
-      const all = getAllSongs();
-      const q = searchInput.value.trim().toLowerCase();
-      let base = all;
-
-      if (currentTab === "ALL_SONGS") sectionLabel.textContent = "ALL SONGS";
-      else if (currentTab === "LETTER_SONGS" && selectedLetter) {
-        base = all.filter(s => getFirstLetter(s.title) === selectedLetter);
-        sectionLabel.textContent = "LETTER: " + selectedLetter;
-      } else if (currentTab === "ALBUM_SONGS" && selectedAlbum) {
-        base = all.filter(s => (s.category || "Other").trim() === selectedAlbum);
-        sectionLabel.textContent = "ALBUM: " + selectedAlbum;
-      } else if (currentTab === "FAVORITES") {
-        base = all.filter(s => favorites.includes(s.id));
-        sectionLabel.textContent = "FAVORITES";
-      } else if (currentTab === "MY_SONGS") {
-        base = myTypedSongs;
-        sectionLabel.textContent = "MY TYPED SONGS";
-      } else if (currentTab === "AUDIO") {
-        base = all.filter(hasAudioEntry);
-        sectionLabel.textContent = "AUDIO SONGS";
-      } else if (currentTab === "SEARCH") {
-        sectionLabel.textContent = "SEARCH SONGS";
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      let list = allSongs.slice();
+      if (currentView === "audio") list = list.filter(s => !!s.audio);
+      if (currentView === "fav") list = list.filter(s => favorites.includes(s.id));
+      if (currentCategory !== "All") list = list.filter(s => s.category === currentCategory);
+      if (q) {
+        list = list.filter(s =>
+          String(s.id).includes(q) ||
+          (s.title || "").toLowerCase().includes(q) ||
+          (s.lyrics || "").toLowerCase().includes(q)
+        );
       }
 
-      const filtered = base.filter(song => {
-        if (!q) return true;
-        return (
-          String(song.id).includes(q) ||
-          (song.title && song.title.toLowerCase().includes(q)) ||
-          (song.category && song.category.toLowerCase().includes(q)) ||
-          (song.lyrics && song.lyrics.toLowerCase().includes(q))
-        );
-      });
-
-      resultCount.textContent = filtered.length + " Songs";
-      songList.innerHTML = "";
-
-      if (filtered.length === 0) {
-        statusMsg.textContent = currentTab === "AUDIO" ? "No audio songs uploaded yet." : "No songs found.";
-        statusMsg.classList.remove("hidden");
+      const container = document.getElementById("songs-container");
+      if (!list.length) {
+        container.innerHTML = `<div class="status-box">பாடல்கள் எதுவும் கிடைக்கவில்லை.</div>`;
         return;
       }
 
-      statusMsg.classList.add("hidden");
-      filtered.forEach(song => {
-        const card = document.createElement("div");
-        card.className = "song-card";
+      container.innerHTML = list.map(s => `
+        <div class="song-card" onclick="openLyrics(${s.id})">
+          <div class="song-id">${s.id}</div>
+          <div class="song-meta">
+            <div class="song-title">${s.title || "Untitled"}${s.audio ? '<span class="badge-audio">MP3</span>' : ''}</div>
+            <div class="song-sub">${s.category || ""}${s.language ? " • " + s.language : ""}</div>
+          </div>
+          <button class="fav-btn ${favorites.includes(s.id) ? "active" : ""}" onclick="toggleFav(${s.id}, event)">
+            ${favorites.includes(s.id) ? "♥" : "♡"}
+          </button>
+        </div>
+      `).join("");
+    }
 
-        const openArea = document.createElement("div");
-        openArea.className = "song-open";
-        openArea.onclick = () => {
-          const entry = { tab: currentTab, letter: selectedLetter, album: selectedAlbum, songId: song.id, drawer: false };
-          pushHistory(entry);
-          applyState(entry);
+    function openLyrics(id) {
+      const s = allSongs.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("modal-title").textContent = s.id + ". " + (s.title || "");
+      document.getElementById("modal-sub").textContent = (s.category || "") + (s.language ? " • " + s.language : "");
+      document.getElementById("modal-lyrics").textContent = s.lyrics || "";
+
+      const bar = document.getElementById("modal-audio-bar");
+      const audio = document.getElementById("modal-audio");
+      const statusText = document.getElementById("audio-status-text");
+      const directLink = document.getElementById("audio-direct-link");
+
+      if (s.audio) {
+        const audioUrl = s.audio.trim();
+        audio.src = audioUrl;
+        audio.load();
+        directLink.href = audioUrl;
+        statusText.textContent = "Loading audio: " + audioUrl;
+        audio.oncanplay = () => { statusText.textContent = "Ready to play"; };
+        audio.onplaying = () => { statusText.textContent = "Playing..."; };
+        audio.onerror = () => {
+          statusText.textContent = "Audio load failed (404 / format) — " + audioUrl;
         };
-        openArea.innerHTML = `
-          <div class="song-title">${song.id}. ${song.title}</div>
-          <div class="song-sub">${song.language || "தமிழ்"}${hasAudioEntry(song) ? " • MP3" : ""}</div>
-        `;
-
-        const topic = document.createElement("span");
-        topic.className = "side-topic";
-        topic.textContent = song.category || "Album";
-
-        const favBtn = document.createElement("button");
-        favBtn.type = "button";
-        favBtn.className = "icon-btn" + (favorites.includes(song.id) ? " fav-active" : "");
-        favBtn.innerHTML = "&#9829;";
-        favBtn.onclick = e => {
-          e.stopPropagation();
-          toggleFavorite(song.id);
-        };
-
-        card.appendChild(openArea);
-        card.appendChild(topic);
-        card.appendChild(favBtn);
-        songList.appendChild(card);
-      });
-    }
-
-    function toggleFavorite(id) {
-      favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
-      try { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); } catch (_) {}
-      updateCounters();
-      if (detailView.classList.contains("hidden") && !songList.classList.contains("hidden")) renderSongs();
-      if (currentSongId === id) updateDetailFavBtn();
-    }
-
-    function toggleCurrentFavorite() {
-      if (currentSongId !== null) toggleFavorite(currentSongId);
-    }
-
-    function updateDetailFavBtn() {
-      document.getElementById("detailFavBtn").classList.toggle("fav-active", favorites.includes(currentSongId));
-    }
-
-    function stopMiniAudio() {
-      songAudio.pause();
-      miniPlayBtn.innerHTML = "&#9654;";
-    }
-
-    function prepareMiniAudio(song) {
-      stopMiniAudio();
-      songAudio.removeAttribute("src");
-      songAudio.load();
-
-      const src = song.audio
-        ? (song.audio.startsWith("http") ? song.audio : PAGES_BASE_URL + song.audio.replace(/^\/+/, ""))
-        : AUDIO_BASE_URL + song.id + ".mp3";
-
-      miniPlayBtn.classList.remove("hidden");
-      songAudio.src = src;
-
-      songAudio.oncanplay = () => {
-        if (!audioAvailableIds.has(song.id)) {
-          audioAvailableIds.add(song.id);
-          updateCounters();
-        }
-      };
-      songAudio.onerror = () => {
-        miniPlayBtn.classList.add("hidden");
-        if (audioAvailableIds.delete(song.id)) updateCounters();
-      };
-      songAudio.onended = () => { miniPlayBtn.innerHTML = "&#9654;"; };
-    }
-
-    function toggleMiniAudio() {
-      if (!songAudio.src) return;
-      if (songAudio.paused) {
-        songAudio.play().then(() => { miniPlayBtn.innerHTML = "&#10074;&#10074;"; }).catch(() => {});
+        bar.style.display = "block";
       } else {
-        stopMiniAudio();
+        audio.pause();
+        audio.removeAttribute("src");
+        bar.style.display = "none";
       }
+      document.getElementById("lyrics-modal").classList.add("open");
     }
 
-    function bindSwipe(el, onLeft, onRight) {
-      let startX = 0, startY = 0;
-      el.addEventListener("touchstart", e => {
-        const t = e.touches[0];
-        startX = t.clientX;
-        startY = t.clientY;
-      }, { passive: true });
-      el.addEventListener("touchend", e => {
-        const t = e.changedTouches[0];
-        const dx = t.clientX - startX;
-        const dy = t.clientY - startY;
-        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          if (dx < 0) onLeft();
-          else onRight();
-        }
-      }, { passive: true });
+    function closeLyrics() {
+      const audio = document.getElementById("modal-audio");
+      audio.pause();
+      document.getElementById("lyrics-modal").classList.remove("open");
     }
 
-    bindSwipe(lyricsCard, () => stepSong(1), () => stepSong(-1));
-    bindSwipe(
-      slideStage,
-      () => { if (slideIndex < slidePairs.length - 1) { slideIndex++; renderSlidePair(); } },
-      () => { if (slideIndex > 0) { slideIndex--; renderSlidePair(); } }
-    );
-
-    async function loadSongs() {
-      const errors = [];
-
-      // 1. Android Asset Bridge (offline-first)
-      if (window.ShalomBridge && typeof window.ShalomBridge.getSongsJson === "function") {
-        try {
-          const raw = window.ShalomBridge.getSongsJson();
-          if (typeof raw === "string" && raw.startsWith("__ERR__:")) {
-            errors.push("Bridge: " + raw.slice(8));
-          } else if (raw && String(raw).trim()) {
-            const parsed = JSON.parse(raw);
-            const normalized = normalizeSongsList(parsed);
-            if (normalized.length) {
-              try { localStorage.setItem(CACHE_KEY, JSON.stringify(normalized)); } catch (_) {}
-              return normalized;
-            }
-          }
-        } catch (e) {
-          errors.push("Bridge parse: " + (e.message || e));
-        }
-      }
-
-      // 2. Local assets fallback
-      for (const localPath of ["./songs.json", "file:///android_asset/songs.json"]) {
-        try {
-          const res = await fetch(localPath);
-          if (res.ok) {
-            const normalized = normalizeSongsList(await res.json());
-            if (normalized.length) {
-              try { localStorage.setItem(CACHE_KEY, JSON.stringify(normalized)); } catch (_) {}
-              return normalized;
-            }
-          }
-        } catch (_) {}
-      }
-
-      // 3. Remote GitHub Pages fallback
-      try {
-        const res = await fetch(REMOTE_URL + "?v=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const normalized = normalizeSongsList(await res.json());
-        if (normalized.length) {
-          try { localStorage.setItem(CACHE_KEY, JSON.stringify(normalized)); } catch (_) {}
-          return normalized;
-        }
-      } catch (e) {
-        errors.push("Remote: " + (e.message || e));
-      }
-
-      // 4. Cached localStorage fallback
-      const cached = normalizeSongsList(safeJsonParse(CACHE_KEY, []));
-      if (cached.length) return cached;
-
-      throw new Error(errors.join(" | ") || "No songs source available");
-    }
-
-    window.shalomStepBack = function () {
-      if (!slideStage.classList.contains("hidden")) {
-        closeSlideStage();
-        return true;
-      }
-      if (stateStack.length > 1) {
-        stateStack.pop();
-        applyState(stateStack[stateStack.length - 1]);
-        return true;
-      }
-      return false;
-    };
-
-    searchInput.addEventListener("input", renderSongs);
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      setTheme(localStorage.getItem(THEME_KEY) || "dark");
-      try {
-        const songsList = await loadSongs();
-        if (!songsList.length) throw new Error("Empty songs list");
-
-        remoteSongs = songsList;
-        audioAvailableIds = new Set();
-        remoteSongs.forEach(s => { if (s && s.audio) audioAvailableIds.add(s.id); });
-
-        updateCounters();
-        applyState(stateStack[0]);
-      } catch (err) {
-        const detail = err && err.message ? err.message : String(err);
-        updateCounters();
-        statusMsg.classList.remove("hidden");
-        statusMsg.textContent = "Unable to load songs (" + detail + ").";
-        alert("ERROR: " + detail);
-      }
-    });
+    // Initialize everything
+    applyTheme(activeThemeId);
+    applyBackground(activeBgId);
+    setFontExact(lyricSize);
+    renderThemesGrid();
+    renderBackgroundsGrid();
+    loadSongs();
   </script>
 </body>
 </html>
