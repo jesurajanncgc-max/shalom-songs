@@ -40,7 +40,6 @@
       background-attachment: fixed;
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -176,6 +175,12 @@
       cursor: pointer;
     }
 
+    .icon-btn.yt-btn {
+      background: #ff0000;
+      border-color: #cc0000;
+      color: #ffffff;
+    }
+
     .brand-title {
       font-size: 18px;
       font-weight: 800;
@@ -188,7 +193,42 @@
       color: var(--text-muted);
     }
 
-    /* Side Drawer (3-line Menu) */
+    /* Top Tab Bar (English Only) */
+    .top-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 12px 8px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 65px;
+      z-index: 40;
+      scrollbar-width: none;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-pill.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Side Drawer (Shalom Menu) */
     #drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -196,7 +236,6 @@
       background: rgba(0, 0, 0, 0.65);
       display: none;
     }
-
     #drawer-backdrop.open { display: block; }
 
     #side-drawer {
@@ -204,7 +243,7 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 290px;
+      width: 285px;
       max-width: 84vw;
       z-index: 210;
       background: var(--bg-secondary);
@@ -216,7 +255,6 @@
       padding: 18px 14px;
       overflow-y: auto;
     }
-
     #side-drawer.open { transform: translateX(0); }
 
     .drawer-head {
@@ -226,15 +264,33 @@
     }
 
     .drawer-head h2 {
-      font-size: 19px;
+      font-size: 20px;
       color: var(--accent);
+      letter-spacing: 0.5px;
     }
 
-    .drawer-head p {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.45;
+    .mode-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
     }
 
     .drawer-item {
@@ -245,18 +301,31 @@
       border: none;
       background: transparent;
       color: var(--text-main);
-      font-size: 15px;
+      font-size: 14.5px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .drawer-item:hover, .drawer-item.active {
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
+    }
+
+    .yt-icon-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 16px;
+      border-radius: 4px;
+      background: #ff0000;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: bold;
     }
 
     .drawer-footer {
@@ -282,7 +351,80 @@
       padding: 14px 14px 96px;
     }
 
-    .search-box {
+    /* Library Letters Grid (Dynamic from songs.json) */
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .letter-btn {
+      padding: 14px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .letter-btn.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    .letter-char {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .letter-count {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    /* Album Cards */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .album-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .album-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .album-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .album-count {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Search & Inputs */
+    .search-box, .form-input, .form-textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -292,27 +434,40 @@
       font-size: 15px;
       margin-bottom: 10px;
       outline: none;
+      font-family: inherit;
     }
 
-    .search-box:focus {
+    .form-textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .search-box:focus, .form-input:focus, .form-textarea:focus {
       border-color: var(--accent);
     }
 
-    .tabs {
+    .section-header {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0 10px;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .tab-btn {
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-secondary);
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12.5px;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -404,18 +559,19 @@
       font-weight: 700;
     }
 
-    .fav-btn {
+    .fav-btn, .del-btn {
       background: transparent;
       border: none;
-      font-size: 20px;
+      font-size: 19px;
       cursor: pointer;
       color: var(--text-muted);
       padding: 4px;
     }
 
     .fav-btn.active { color: #ff5c7c; }
+    .del-btn { color: #ff7b7b; font-size: 16px; }
 
-    /* Panel Views (Themes / Backgrounds / Settings) */
+    /* Panel Views */
     .panel-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -439,12 +595,11 @@
       font-size: 14px;
       gap: 10px;
     }
-
     .settings-row:last-child { border-bottom: none; }
 
     .font-preview {
       margin-top: 10px;
-      padding: 12px;
+      padding: 14px 12px;
       border-radius: 10px;
       background: var(--bg-secondary);
       border: 1px solid var(--border);
@@ -453,7 +608,6 @@
       text-align: center;
     }
 
-    /* Swatch Grids */
     .swatch-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
@@ -502,7 +656,7 @@
     }
 
     .action-btn.yt {
-      background: #ff2d2d;
+      background: #ff0000;
       color: #fff;
     }
 
@@ -517,7 +671,6 @@
       display: none;
       flex-direction: column;
     }
-
     #lyrics-modal.open { display: flex; }
 
     .lyrics-header {
@@ -563,7 +716,7 @@
       gap: 8px;
     }
 
-    /* Home Screen Footer (Prakash name REMOVED here) */
+    /* Home Screen Footer */
     .home-footer {
       text-align: center;
       padding: 18px 12px 28px;
@@ -609,25 +762,47 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="switchView('themes')" title="Themes">🎨</button>
-      <button class="icon-btn" onclick="openYouTube()" title="YouTube Channel">▶</button>
+      <button class="icon-btn" onclick="switchView('search')" title="Search">🔍</button>
+      <button class="icon-btn yt-btn" onclick="openYouTube()" title="YouTube Channel">▶</button>
     </div>
   </header>
 
-  <!-- Side Drawer (3-line Menu) -->
+  <!-- Top Navigation Tabs (English Only) -->
+  <nav class="top-nav">
+    <button class="nav-pill" id="tab-library" onclick="switchView('library')">Library</button>
+    <button class="nav-pill" id="tab-all" onclick="switchView('all')">All Songs</button>
+    <button class="nav-pill" id="tab-search" onclick="switchView('search')">Search</button>
+    <button class="nav-pill" id="tab-albums" onclick="switchView('albums')">Albums</button>
+    <button class="nav-pill" id="tab-favorites" onclick="switchView('favorites')">Favorites</button>
+    <button class="nav-pill" id="tab-mysongs" onclick="switchView('mysongs')">My Songs</button>
+    <button class="nav-pill" id="tab-audio" onclick="switchView('audio')">Audio</button>
+  </nav>
+
+  <!-- Side Drawer (Shalom Menu) -->
   <div id="drawer-backdrop" onclick="closeDrawer()"></div>
   <aside id="side-drawer">
     <div class="drawer-head">
-      <h2>SHALOM SONGS</h2>
-      <p>NEW COVENANT GOSPEL CHURCH<br/>THALAVAIPURAM, RAJAPALAM</p>
+      <h2>Shalom Menu</h2>
     </div>
-    <button class="drawer-item" id="nav-all" onclick="switchView('all'); closeDrawer();">🎵 All Songs (அனைத்து பாடல்கள்)</button>
-    <button class="drawer-item" id="nav-audio" onclick="switchView('audio'); closeDrawer();">🎧 Audio Songs (MP3 பாடல்கள்)</button>
-    <button class="drawer-item" id="nav-fav" onclick="switchView('fav'); closeDrawer();">❤️ Favorites (விருப்பமானவை)</button>
-    <button class="drawer-item" id="nav-themes" onclick="switchView('themes'); closeDrawer();">🎨 Themes (30 கலர் தீம்கள்)</button>
-    <button class="drawer-item" id="nav-backgrounds" onclick="switchView('backgrounds'); closeDrawer();">🖼️ Backgrounds (20 பேக்ரவுண்ட்)</button>
-    <button class="drawer-item" id="nav-settings" onclick="switchView('settings'); closeDrawer();">⚙️ Settings (அமைப்புகள்)</button>
-    <button class="drawer-item" onclick="openYouTube(); closeDrawer();">▶️ YouTube: SHALOM SONGS jesurajan</button>
+
+    <div class="mode-row">
+      <button class="mode-btn" id="btn-light-mode" onclick="setMode('light')">Light Mode</button>
+      <button class="mode-btn" id="btn-dark-mode" onclick="setMode('dark')">Dark Mode</button>
+    </div>
+
+    <button class="drawer-item" id="nav-library" onclick="switchView('library'); closeDrawer();">📚 Library</button>
+    <button class="drawer-item" id="nav-all" onclick="switchView('all'); closeDrawer();">🎵 All Songs</button>
+    <button class="drawer-item" id="nav-search" onclick="switchView('search'); closeDrawer();">🔍 Search</button>
+    <button class="drawer-item" id="nav-albums" onclick="switchView('albums'); closeDrawer();">💿 Albums</button>
+    <button class="drawer-item" id="nav-favorites" onclick="switchView('favorites'); closeDrawer();">❤️ Favorites</button>
+    <button class="drawer-item" id="nav-mysongs" onclick="switchView('mysongs'); closeDrawer();">✍️ My Songs</button>
+    <button class="drawer-item" id="nav-audio" onclick="switchView('audio'); closeDrawer();">🎧 Audio</button>
+    <button class="drawer-item" id="nav-themes" onclick="switchView('themes'); closeDrawer();">🎨 Themes</button>
+    <button class="drawer-item" id="nav-backgrounds" onclick="switchView('backgrounds'); closeDrawer();">🖼️ Background</button>
+    <button class="drawer-item" id="nav-settings" onclick="switchView('settings'); closeDrawer();">⚙️ Settings</button>
+    <button class="drawer-item" onclick="openYouTube(); closeDrawer();">
+      <span class="yt-icon-inline">▶</span> YouTube
+    </button>
 
     <div class="drawer-footer">
       Designed by <strong>Shalom Studio Team, Sivakasi</strong>
@@ -637,52 +812,117 @@
 
   <!-- Main Content -->
   <main class="container">
-    <!-- Songs List View -->
-    <div id="main-list-view">
-      <input id="search-input" class="search-box" type="search" placeholder="பாடல் எண், தலைப்பு அல்லது வரிகள் தேட..." oninput="renderSongs()" />
-      <div class="tabs" id="category-tabs"></div>
-      <div id="songs-container">
-        <div class="status-box" id="status-box">Loading songs...</div>
-      </div>
-    </div>
 
-    <!-- Themes View (30 High-Contrast Color Palettes) -->
-    <div id="themes-view" style="display:none;">
+    <!-- 1. Library View (Home Screen - Dynamic First Letters from songs.json) -->
+    <section id="view-library">
+      <div class="section-header">
+        <div class="section-title" id="library-heading">Library</div>
+        <button class="tab-btn" id="library-back-btn" style="display:none;" onclick="clearSelectedLetter()">All Letters</button>
+      </div>
+      <div id="letter-grid" class="letter-grid"></div>
+      <div id="library-songs-container">
+        <div class="status-box">Loading songs...</div>
+      </div>
+    </section>
+
+    <!-- 2. All Songs View -->
+    <section id="view-all" style="display:none;">
+      <div class="section-header">
+        <div class="section-title">All Songs</div>
+        <span style="font-size:12px; color:var(--text-muted);" id="all-count-label"></span>
+      </div>
+      <div id="all-songs-container"></div>
+    </section>
+
+    <!-- 3. Search View -->
+    <section id="view-search" style="display:none;">
+      <div class="section-header">
+        <div class="section-title">Search Songs</div>
+      </div>
+      <input id="search-input" class="search-box" type="search" placeholder="Search by song number, title, album or lyrics..." oninput="renderSearch()" />
+      <div id="search-songs-container">
+        <div class="status-box">Type song number, title, or lyrics to search.</div>
+      </div>
+    </section>
+
+    <!-- 4. Albums View -->
+    <section id="view-albums" style="display:none;">
+      <div class="section-header">
+        <div class="section-title" id="albums-heading">Albums</div>
+        <button class="tab-btn" id="album-back-btn" style="display:none;" onclick="clearSelectedAlbum()">All Albums</button>
+      </div>
+      <div id="albums-grid" class="album-grid"></div>
+      <div id="album-songs-container"></div>
+    </section>
+
+    <!-- 5. Favorites View -->
+    <section id="view-favorites" style="display:none;">
+      <div class="section-header">
+        <div class="section-title">Favorites</div>
+      </div>
+      <div id="favorites-songs-container"></div>
+    </section>
+
+    <!-- 6. My Songs View (Custom Typed Songs) -->
+    <section id="view-mysongs" style="display:none;">
       <div class="panel-card">
-        <h3>🎨 Color Themes (30 High-Contrast Themes)</h3>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">உங்களுக்குப் பிடித்த கலர் தீமைத் தேர்வு செய்யுங்கள்:</p>
+        <h3>New Song</h3>
+        <input id="my-song-title" class="form-input" type="text" placeholder="Song Title" />
+        <input id="my-song-album" class="form-input" type="text" placeholder="Album" />
+        <textarea id="my-song-lyrics" class="form-textarea" placeholder="Lyrics"></textarea>
+        <button class="action-btn" style="width:100%;" onclick="saveMySong()">Save New Song</button>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">My Typed Songs</div>
+      </div>
+      <div id="my-songs-container"></div>
+    </section>
+
+    <!-- 7. Audio Songs View -->
+    <section id="view-audio" style="display:none;">
+      <div class="section-header">
+        <div class="section-title">Audio Songs</div>
+        <span style="font-size:12px; color:var(--text-muted);" id="audio-count-label"></span>
+      </div>
+      <div id="audio-songs-container"></div>
+    </section>
+
+    <!-- 8. Themes View (30 High-Contrast Themes) -->
+    <section id="view-themes" style="display:none;">
+      <div class="panel-card">
+        <h3>Color Themes (30)</h3>
         <div class="swatch-grid" id="themes-grid"></div>
       </div>
-      <button class="action-btn" onclick="switchView('all')">← Back to Songs</button>
-    </div>
+      <button class="action-btn" onclick="switchView('library')">← Back to Library</button>
+    </section>
 
-    <!-- Backgrounds View (20 Background Panels / Patterns) -->
-    <div id="backgrounds-view" style="display:none;">
+    <!-- 9. Backgrounds View (20 Patterns) -->
+    <section id="view-backgrounds" style="display:none;">
       <div class="panel-card">
-        <h3>🖼️ Background Patterns (20 Backgrounds)</h3>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">ஹோம் ஸ்கிரீன் பின்புலத்தை மாற்றலாம் (கட்டம் Default ஆக உள்ளது):</p>
+        <h3>Background Patterns (20)</h3>
         <div class="swatch-grid" id="backgrounds-grid"></div>
       </div>
-      <button class="action-btn" onclick="switchView('all')">← Back to Songs</button>
-    </div>
+      <button class="action-btn" onclick="switchView('library')">← Back to Library</button>
+    </section>
 
-    <!-- Settings View -->
-    <div id="settings-view" style="display:none;">
+    <!-- 10. Settings View -->
+    <section id="view-settings" style="display:none;">
       <div class="panel-card">
-        <h3>🔠 Lyrics Font Size (எழுத்து அளவு)</h3>
+        <h3>Lyrics Font Size</h3>
         <div class="settings-row">
-          <span>தற்போதைய அளவு: <strong id="font-size-val">18px</strong></span>
+          <span>Current Size: <strong id="font-size-val">18px</strong></span>
           <div style="display:flex; gap:6px;">
             <button class="tab-btn" onclick="changeFont(-2)">A-</button>
             <button class="tab-btn" onclick="changeFont(2)">A+</button>
           </div>
         </div>
         <input type="range" id="font-slider" min="13" max="34" value="18" style="width:100%; margin-top:8px;" oninput="setFontExact(this.value)" />
-        <div class="font-preview">கர்த்தர் என் மேய்ப்பராய் இருக்கிறார் — ஷாலோம் பாடல்கள்</div>
+        <div class="font-preview">கர்த்தருக்கு புதுப்பாட்டை பாடுங்கள்</div>
       </div>
 
       <div class="panel-card">
-        <h3>🎨 Quick Appearance</h3>
+        <h3>Appearance</h3>
         <div class="settings-row">
           <span>Color Themes (30)</span>
           <button class="tab-btn active" onclick="switchView('themes')">Open Themes</button>
@@ -694,7 +934,7 @@
       </div>
 
       <div class="panel-card">
-        <h3>▶️ YouTube Channel</h3>
+        <h3>YouTube Channel</h3>
         <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:10px;">
           <strong>SHALOM SONGS jesurajan</strong>
         </p>
@@ -702,25 +942,21 @@
       </div>
 
       <div class="panel-card">
-        <h3>⛪ Church Address (சர்ச் முகவரி)</h3>
-        <p style="font-size:14px; color:var(--text-main); line-height:1.65;">
+        <h3>About</h3>
+        <p style="font-size:14px; color:var(--text-main); line-height:1.65; margin-bottom:8px;">
           <strong>NEW COVENANT GOSPEL CHURCH</strong><br/>
           THALAVAIPURAM, RAJAPALAM.
         </p>
-      </div>
-
-      <div class="panel-card">
-        <h3>ℹ️ About</h3>
-        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.6;">
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
           Designed by <strong>Shalom Studio Team, Sivakasi</strong><br/>
-          <span style="font-size:11.5px;">App Design &amp; Dev: Prakash</span>
+          <span style="font-size:11px;">App Design &amp; Dev: Prakash</span>
         </p>
       </div>
 
-      <button class="action-btn" onclick="switchView('all')">← Back to Songs</button>
-    </div>
+      <button class="action-btn" onclick="switchView('library')">← Back to Library</button>
+    </section>
 
-    <!-- Home Screen Footer (Prakash name REMOVED here) -->
+    <!-- Home Screen Footer -->
     <footer class="home-footer">
       Designed by <strong>Shalom Studio Team, Sivakasi</strong>
     </footer>
@@ -784,9 +1020,9 @@
       { id: "lavender-light", name: "Soft Lavender", p: "#faf5ff", s: "#ffffff", c: "#f3e8ff", a: "#6d28d9", t: "#2e1065", m: "#5b526e" }
     ];
 
-    // 20 Background Patterns / Panels (Default: 0 = Classic Grid கட்டம்)
+    // 20 Background Patterns (Default: Classic Grid)
     const BACKGROUNDS = [
-      { id: "grid-classic", name: "Classic Grid (கட்டம்)", img: "linear-gradient(to right, rgba(255,255,255,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.065) 1px, transparent 1px)", size: "28px 28px" },
+      { id: "grid-classic", name: "Classic Grid", img: "linear-gradient(to right, rgba(255,255,255,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.065) 1px, transparent 1px)", size: "28px 28px" },
       { id: "grid-gold", name: "Golden Grid", img: "linear-gradient(to right, rgba(245,185,66,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,185,66,0.12) 1px, transparent 1px)", size: "32px 32px" },
       { id: "grid-fine", name: "Fine Graph", img: "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)", size: "16px 16px" },
       { id: "dots-soft", name: "Soft Dots", img: "radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)", size: "20px 20px" },
@@ -809,12 +1045,27 @@
     ];
 
     let allSongs = [];
-    let currentView = "all";
-    let currentCategory = "All";
+    let currentView = "library";
+    let selectedLetter = null;
+    let selectedAlbum = null;
     let favorites = JSON.parse(localStorage.getItem("shalom_favs") || "[]");
+    let mySongs = JSON.parse(localStorage.getItem("shalom_my_songs") || "[]");
     let lyricSize = parseInt(localStorage.getItem("shalom_font") || "18", 10);
     let activeThemeId = localStorage.getItem("shalom_theme") || "navy-gold";
     let activeBgId = localStorage.getItem("shalom_bg") || "grid-classic";
+
+    function getTamilBaseLetter(title) {
+      if (!title) return "";
+      const clean = title.trim().replace(/^[\d\.\-\s"'\(]+/, "");
+      if (!clean) return "";
+      // Take the first Unicode base character (Tamil consonant/vowel without vowel signs)
+      const ch = Array.from(clean)[0];
+      return ch;
+    }
+
+    function isLightTheme(id) {
+      return ["pure-light", "warm-paper", "sky-light", "mint-light", "lavender-light"].includes(id);
+    }
 
     function applyTheme(id) {
       const th = THEMES.find(x => x.id === id) || THEMES[0];
@@ -828,7 +1079,15 @@
       root.setProperty("--text-muted", th.m);
       root.setProperty("--accent-soft", th.a + "28");
       localStorage.setItem("shalom_theme", th.id);
+      const isLight = isLightTheme(th.id);
+      document.getElementById("btn-light-mode").classList.toggle("active", isLight);
+      document.getElementById("btn-dark-mode").classList.toggle("active", !isLight);
       renderThemesGrid();
+    }
+
+    function setMode(mode) {
+      if (mode === "light") applyTheme("pure-light");
+      else applyTheme("navy-gold");
     }
 
     function applyBackground(id) {
@@ -901,22 +1160,23 @@
 
     function switchView(view) {
       currentView = view;
-      const map = {
-        all: "main-list-view",
-        audio: "main-list-view",
-        fav: "main-list-view",
-        themes: "themes-view",
-        backgrounds: "backgrounds-view",
-        settings: "settings-view"
-      };
-      ["main-list-view", "themes-view", "backgrounds-view", "settings-view"].forEach(id => {
-        document.getElementById(id).style.display = (map[view] === id) ? "block" : "none";
+      const views = ["library", "all", "search", "albums", "favorites", "mysongs", "audio", "themes", "backgrounds", "settings"];
+      views.forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.style.display = (v === view) ? "block" : "none";
+        const tab = document.getElementById("tab-" + v);
+        if (tab) tab.classList.toggle("active", v === view);
+        const nav = document.getElementById("nav-" + v);
+        if (nav) nav.classList.toggle("active", v === view);
       });
-      ["all", "audio", "fav", "themes", "backgrounds", "settings"].forEach(k => {
-        const nav = document.getElementById("nav-" + k);
-        if (nav) nav.classList.toggle("active", k === view);
-      });
-      if (map[view] === "main-list-view") renderSongs();
+
+      if (view === "library") renderLibrary();
+      if (view === "all") renderAllSongs();
+      if (view === "search") renderSearch();
+      if (view === "albums") renderAlbums();
+      if (view === "favorites") renderFavorites();
+      if (view === "mysongs") renderMySongs();
+      if (view === "audio") renderAudioSongs();
     }
 
     function toggleFav(id, ev) {
@@ -925,21 +1185,220 @@
       if (idx >= 0) favorites.splice(idx, 1);
       else favorites.push(id);
       localStorage.setItem("shalom_favs", JSON.stringify(favorites));
-      renderSongs();
+      if (currentView === "library") renderLibrary();
+      if (currentView === "all") renderAllSongs();
+      if (currentView === "search") renderSearch();
+      if (currentView === "albums") renderAlbums();
+      if (currentView === "favorites") renderFavorites();
+      if (currentView === "audio") renderAudioSongs();
     }
 
-    function buildCategories() {
-      const cats = ["All", ...new Set(allSongs.map(s => s.category).filter(Boolean))];
-      const box = document.getElementById("category-tabs");
-      box.innerHTML = cats.map(c =>
-        `<button class="tab-btn ${c === currentCategory ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
-      ).join("");
+    function songCardHtml(s) {
+      const hasAudio = !!(s.audio && String(s.audio).trim());
+      return `
+        <div class="song-card" onclick="openLyrics(${s.id})">
+          <div class="song-id">${s.id}</div>
+          <div class="song-meta">
+            <div class="song-title">${s.title || "Untitled"}${hasAudio ? '<span class="badge-audio">MP3</span>' : ''}</div>
+            <div class="song-sub">${s.category || s.album || ""}${s.language ? " • " + s.language : ""}</div>
+          </div>
+          <button class="fav-btn ${favorites.includes(s.id) ? "active" : ""}" onclick="toggleFav(${s.id}, event)">
+            ${favorites.includes(s.id) ? "♥" : "♡"}
+          </button>
+        </div>
+      `;
     }
 
-    function setCategory(cat) {
-      currentCategory = cat;
-      buildCategories();
-      renderSongs();
+    // 1. Library (Dynamic starting letters from songs.json only)
+    function renderLibrary() {
+      const grid = document.getElementById("letter-grid");
+      const container = document.getElementById("library-songs-container");
+      const heading = document.getElementById("library-heading");
+      const backBtn = document.getElementById("library-back-btn");
+
+      if (!allSongs.length) return;
+
+      const map = new Map();
+      allSongs.forEach(s => {
+        const ch = getTamilBaseLetter(s.title);
+        if (!ch) return;
+        if (!map.has(ch)) map.set(ch, []);
+        map.get(ch).push(s);
+      });
+
+      const letters = Array.from(map.keys());
+      grid.innerHTML = letters.map(ch => `
+        <button class="letter-btn ${selectedLetter === ch ? 'active' : ''}" onclick="selectLetter('${ch}')">
+          <div class="letter-char">${ch}</div>
+          <div class="letter-count">${map.get(ch).length}</div>
+        </button>
+      `).join("");
+
+      if (selectedLetter && map.has(selectedLetter)) {
+        heading.textContent = `Library — ${selectedLetter} (${map.get(selectedLetter).length})`;
+        backBtn.style.display = "inline-block";
+        container.innerHTML = map.get(selectedLetter).map(songCardHtml).join("");
+      } else {
+        heading.textContent = `Library (${letters.length} Letters)`;
+        backBtn.style.display = "none";
+        container.innerHTML = `<div class="status-box">Select a letter above to view songs.</div>`;
+      }
+    }
+
+    function selectLetter(ch) {
+      selectedLetter = ch;
+      renderLibrary();
+    }
+
+    function clearSelectedLetter() {
+      selectedLetter = null;
+      renderLibrary();
+    }
+
+    // 2. All Songs
+    function renderAllSongs() {
+      document.getElementById("all-count-label").textContent = allSongs.length + " songs";
+      document.getElementById("all-songs-container").innerHTML = allSongs.length
+        ? allSongs.map(songCardHtml).join("")
+        : `<div class="status-box">No songs loaded.</div>`;
+    }
+
+    // 3. Search
+    function renderSearch() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const container = document.getElementById("search-songs-container");
+      if (!q) {
+        container.innerHTML = `<div class="status-box">Type song number, title, album, or lyrics to search.</div>`;
+        return;
+      }
+      const list = allSongs.filter(s =>
+        String(s.id).includes(q) ||
+        (s.title || "").toLowerCase().includes(q) ||
+        (s.category || s.album || "").toLowerCase().includes(q) ||
+        (s.lyrics || "").toLowerCase().includes(q)
+      );
+      container.innerHTML = list.length
+        ? list.map(songCardHtml).join("")
+        : `<div class="status-box">No matching songs found.</div>`;
+    }
+
+    // 4. Albums
+    function renderAlbums() {
+      const grid = document.getElementById("albums-grid");
+      const container = document.getElementById("album-songs-container");
+      const heading = document.getElementById("albums-heading");
+      const backBtn = document.getElementById("album-back-btn");
+
+      const map = new Map();
+      allSongs.forEach(s => {
+        const alb = (s.album || s.category || "General").trim();
+        if (!map.has(alb)) map.set(alb, []);
+        map.get(alb).push(s);
+      });
+
+      const albums = Array.from(map.keys());
+      grid.innerHTML = albums.map(a => `
+        <div class="album-card ${selectedAlbum === a ? 'active' : ''}" onclick="selectAlbum('${a.replace(/'/g, "\\'")}')">
+          <div class="album-title">${a}</div>
+          <div class="album-count">${map.get(a).length} Songs</div>
+        </div>
+      `).join("");
+
+      if (selectedAlbum && map.has(selectedAlbum)) {
+        heading.textContent = selectedAlbum;
+        backBtn.style.display = "inline-block";
+        container.innerHTML = map.get(selectedAlbum).map(songCardHtml).join("");
+      } else {
+        heading.textContent = "Albums";
+        backBtn.style.display = "none";
+        container.innerHTML = "";
+      }
+    }
+
+    function selectAlbum(name) {
+      selectedAlbum = name;
+      renderAlbums();
+    }
+
+    function clearSelectedAlbum() {
+      selectedAlbum = null;
+      renderAlbums();
+    }
+
+    // 5. Favorites
+    function renderFavorites() {
+      const list = allSongs.filter(s => favorites.includes(s.id));
+      document.getElementById("favorites-songs-container").innerHTML = list.length
+        ? list.map(songCardHtml).join("")
+        : `<div class="status-box">No favorite songs yet.</div>`;
+    }
+
+    // 6. My Songs (Custom Typed Songs)
+    function saveMySong() {
+      const title = (document.getElementById("my-song-title").value || "").trim();
+      const album = (document.getElementById("my-song-album").value || "").trim() || "My Songs";
+      const lyrics = (document.getElementById("my-song-lyrics").value || "").trim();
+      if (!title || !lyrics) {
+        alert("Please enter Song Title and Lyrics.");
+        return;
+      }
+      const item = {
+        id: "my_" + Date.now(),
+        title,
+        album,
+        lyrics
+      };
+      mySongs.unshift(item);
+      localStorage.setItem("shalom_my_songs", JSON.stringify(mySongs));
+      document.getElementById("my-song-title").value = "";
+      document.getElementById("my-song-album").value = "";
+      document.getElementById("my-song-lyrics").value = "";
+      renderMySongs();
+    }
+
+    function deleteMySong(id, ev) {
+      ev.stopPropagation();
+      mySongs = mySongs.filter(x => x.id !== id);
+      localStorage.setItem("shalom_my_songs", JSON.stringify(mySongs));
+      renderMySongs();
+    }
+
+    function openMySong(id) {
+      const s = mySongs.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("modal-title").textContent = s.title;
+      document.getElementById("modal-sub").textContent = s.album || "My Songs";
+      document.getElementById("modal-lyrics").textContent = s.lyrics;
+      document.getElementById("modal-audio-bar").style.display = "none";
+      document.getElementById("modal-audio").pause();
+      document.getElementById("lyrics-modal").classList.add("open");
+    }
+
+    function renderMySongs() {
+      const container = document.getElementById("my-songs-container");
+      if (!mySongs.length) {
+        container.innerHTML = `<div class="status-box">No typed songs saved yet.</div>`;
+        return;
+      }
+      container.innerHTML = mySongs.map((s, idx) => `
+        <div class="song-card" onclick="openMySong('${s.id}')">
+          <div class="song-id">${idx + 1}</div>
+          <div class="song-meta">
+            <div class="song-title">${s.title}</div>
+            <div class="song-sub">${s.album}</div>
+          </div>
+          <button class="del-btn" onclick="deleteMySong('${s.id}', event)" title="Delete">🗑</button>
+        </div>
+      `).join("");
+    }
+
+    // 7. Audio Songs
+    function renderAudioSongs() {
+      const list = allSongs.filter(s => !!(s.audio && String(s.audio).trim()));
+      document.getElementById("audio-count-label").textContent = list.length + " MP3";
+      document.getElementById("audio-songs-container").innerHTML = list.length
+        ? list.map(songCardHtml).join("")
+        : `<div class="status-box">No MP3 audio songs found in songs.json.</div>`;
     }
 
     function normalizeSongs(data) {
@@ -949,9 +1408,6 @@
     }
 
     async function loadSongs() {
-      const status = document.getElementById("status-box");
-      if (status) status.innerHTML = "Loading songs...";
-
       // 1. Offline Android WebView Bridge first
       try {
         if (window.ShalomBridge && typeof window.ShalomBridge.getSongsJson === "function") {
@@ -985,61 +1441,26 @@
       }
 
       document.getElementById("song-count-sub").textContent = "Load failed";
-      document.getElementById("songs-container").innerHTML = `
+      document.getElementById("library-songs-container").innerHTML = `
         <div class="status-box">
-          <div style="color:#ff8a8a; font-weight:700; margin-bottom:6px;">songs.json திறக்க முடியவில்லை</div>
+          <div style="color:#ff8a8a; font-weight:700; margin-bottom:6px;">songs.json could not be loaded</div>
           <div style="font-size:12px;">${lastErr ? String(lastErr.message) : "Unknown error"}</div>
-          <button class="retry-btn" onclick="loadSongs()">மீண்டும் முயற்சி (Retry)</button>
+          <button class="retry-btn" onclick="loadSongs()">Retry</button>
         </div>
       `;
     }
 
     function onSongsLoaded() {
-      const audioCount = allSongs.filter(s => !!s.audio).length;
+      const audioCount = allSongs.filter(s => !!(s.audio && String(s.audio).trim())).length;
       document.getElementById("song-count-sub").textContent = `${allSongs.length} Songs • ${audioCount} MP3`;
-      buildCategories();
-      renderSongs();
-    }
-
-    function renderSongs() {
-      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
-      let list = allSongs.slice();
-      if (currentView === "audio") list = list.filter(s => !!s.audio);
-      if (currentView === "fav") list = list.filter(s => favorites.includes(s.id));
-      if (currentCategory !== "All") list = list.filter(s => s.category === currentCategory);
-      if (q) {
-        list = list.filter(s =>
-          String(s.id).includes(q) ||
-          (s.title || "").toLowerCase().includes(q) ||
-          (s.lyrics || "").toLowerCase().includes(q)
-        );
-      }
-
-      const container = document.getElementById("songs-container");
-      if (!list.length) {
-        container.innerHTML = `<div class="status-box">பாடல்கள் எதுவும் கிடைக்கவில்லை.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(s => `
-        <div class="song-card" onclick="openLyrics(${s.id})">
-          <div class="song-id">${s.id}</div>
-          <div class="song-meta">
-            <div class="song-title">${s.title || "Untitled"}${s.audio ? '<span class="badge-audio">MP3</span>' : ''}</div>
-            <div class="song-sub">${s.category || ""}${s.language ? " • " + s.language : ""}</div>
-          </div>
-          <button class="fav-btn ${favorites.includes(s.id) ? "active" : ""}" onclick="toggleFav(${s.id}, event)">
-            ${favorites.includes(s.id) ? "♥" : "♡"}
-          </button>
-        </div>
-      `).join("");
+      switchView("library");
     }
 
     function openLyrics(id) {
       const s = allSongs.find(x => x.id === id);
       if (!s) return;
       document.getElementById("modal-title").textContent = s.id + ". " + (s.title || "");
-      document.getElementById("modal-sub").textContent = (s.category || "") + (s.language ? " • " + s.language : "");
+      document.getElementById("modal-sub").textContent = (s.category || s.album || "") + (s.language ? " • " + s.language : "");
       document.getElementById("modal-lyrics").textContent = s.lyrics || "";
 
       const bar = document.getElementById("modal-audio-bar");
@@ -1047,8 +1468,8 @@
       const statusText = document.getElementById("audio-status-text");
       const directLink = document.getElementById("audio-direct-link");
 
-      if (s.audio) {
-        const audioUrl = s.audio.trim();
+      if (s.audio && String(s.audio).trim()) {
+        const audioUrl = String(s.audio).trim();
         audio.src = audioUrl;
         audio.load();
         directLink.href = audioUrl;
@@ -1056,7 +1477,7 @@
         audio.oncanplay = () => { statusText.textContent = "Ready to play"; };
         audio.onplaying = () => { statusText.textContent = "Playing..."; };
         audio.onerror = () => {
-          statusText.textContent = "Audio load failed (404 / format) — " + audioUrl;
+          statusText.textContent = "Audio load failed — " + audioUrl;
         };
         bar.style.display = "block";
       } else {
@@ -1073,12 +1494,13 @@
       document.getElementById("lyrics-modal").classList.remove("open");
     }
 
-    // Initialize everything
+    // Initialize
     applyTheme(activeThemeId);
     applyBackground(activeBgId);
     setFontExact(lyricSize);
     renderThemesGrid();
     renderBackgroundsGrid();
+    renderMySongs();
     loadSongs();
   </script>
 </body>
