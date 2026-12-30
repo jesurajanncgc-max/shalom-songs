@@ -13,7 +13,7 @@
       --accent-soft: rgba(245, 185, 66, 0.16);
       --text-main: #f4f6fc;
       --text-muted: #9aa7c7;
-      --border: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.14);
       --grid-color: rgba(255, 255, 255, 0.06);
       --lyric-size: 19px;
       --header-grad: linear-gradient(135deg, #5b46b8 0%, #c85a32 55%, #f59e0b 100%);
@@ -114,7 +114,7 @@
       font-weight: 600;
     }
 
-    /* Header matching uploaded screenshots */
+    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -141,8 +141,8 @@
       width: 44px;
       height: 44px;
       border-radius: 13px;
-      border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.18);
       color: #ffffff;
       font-size: 22px;
       font-weight: 800;
@@ -163,27 +163,36 @@
       margin-top: 4px;
       padding: 3px 11px;
       border-radius: 999px;
-      background: rgba(15, 18, 30, 0.72);
+      background: rgba(15, 18, 30, 0.78);
       color: #ffd166;
       font-size: 12px;
       font-weight: 800;
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.16);
     }
-    .header-pill-btn {
+    /* Clear, high-contrast Back Button */
+    .header-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 9px 15px;
       border-radius: 13px;
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(245, 158, 11, 0.92);
+      border: 2px solid rgba(255,255,255,0.85);
+      background: #0f172a;
       color: #ffffff;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: 0.3px;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    }
+    .header-back-btn:active {
+      transform: scale(0.96);
     }
     .header-yt-btn {
       width: 42px;
       height: 42px;
       border-radius: 13px;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 2px solid rgba(255,255,255,0.65);
       background: #ff0000;
       color: #ffffff;
       font-size: 16px;
@@ -192,6 +201,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
     }
 
     /* Top Navigation Tabs */
@@ -200,7 +210,7 @@
       gap: 8px;
       overflow-x: auto;
       padding: 10px 12px;
-      background: rgba(12, 16, 32, 0.92);
+      background: rgba(12, 16, 32, 0.94);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 69px;
@@ -227,7 +237,7 @@
       font-weight: 800;
     }
 
-    /* Side Drawer (SHALOM menu) */
+    /* Side Drawer (SHALOM MENU - bold SHALOM + CAPS MENU) */
     #drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -256,23 +266,27 @@
     #side-drawer.open { transform: translateX(0); }
     .drawer-head {
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--accent);
       margin-bottom: 12px;
       display: flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 8px;
     }
     .drawer-brand-caps {
-      font-size: 21px;
+      font-size: 26px;
       font-weight: 900;
       color: var(--accent);
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(245,185,66,0.35);
     }
-    .drawer-menu-lower {
-      font-size: 17px;
-      font-weight: 700;
+    .drawer-menu-caps {
+      font-size: 15px;
+      font-weight: 900;
       color: var(--text-main);
-      text-transform: lowercase;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      opacity: 0.92;
     }
     .mode-row {
       display: flex;
@@ -331,15 +345,9 @@
       margin-top: auto;
       padding-top: 14px;
       border-top: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
-      line-height: 1.5;
-    }
-    .drawer-credit-small {
-      font-size: 10px;
-      color: var(--text-muted);
-      opacity: 0.85;
-      margin-top: 3px;
+      line-height: 1.55;
     }
 
     /* Main Content */
@@ -369,7 +377,7 @@
       color: var(--text-muted);
     }
 
-    /* Library Letters Grid matching screenshot 1 */
+    /* Library Letters Grid */
     .letter-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -403,7 +411,7 @@
     }
     .letter-btn.active .letter-count { color: #fff; }
 
-    /* Album Cards - vertical/line-by-line option + grid */
+    /* Album Cards */
     .album-list {
       display: flex;
       flex-direction: column;
@@ -455,7 +463,7 @@
       line-height: 1.65;
     }
 
-    /* Song Cards matching screenshots 2 & 5 */
+    /* Song Cards */
     .song-card {
       background: rgba(18, 24, 48, 0.94);
       border: 1px solid var(--border);
@@ -517,7 +525,25 @@
       background: rgba(255, 92, 124, 0.14);
     }
 
-    /* Song Detail View (inside main flow so scroll position is preserved) */
+    /* Audio YouTube Notice Banner */
+    .yt-notice-card {
+      background: linear-gradient(135deg, rgba(255, 0, 0, 0.18), rgba(24, 34, 70, 0.94));
+      border: 1px solid rgba(255, 80, 80, 0.45);
+      border-radius: 15px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .yt-notice-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Song Detail View */
     #song-detail-view {
       display: none;
     }
@@ -547,6 +573,35 @@
       gap: 10px;
       margin-bottom: 14px;
     }
+    .detail-right-tools {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .mini-settings-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.1);
+      color: var(--text-main);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quick-font-popover {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent);
+    }
+    .quick-font-popover.open { display: block; }
     .play-inline-btn {
       display: inline-flex;
       align-items: center;
@@ -561,8 +616,7 @@
       cursor: pointer;
     }
     .slideshow-btn {
-      margin-left: auto;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 13px;
       border: 1px solid rgba(245, 185, 66, 0.45);
       background: rgba(245, 185, 66, 0.14);
@@ -746,8 +800,15 @@
       color: var(--text-muted);
       border-top: 1px solid var(--border);
       margin-top: 24px;
+      line-height: 1.7;
     }
     .home-footer strong { color: var(--accent); }
+    .footer-dev {
+      font-size: 12px;
+      color: var(--text-main);
+      font-weight: 800;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -778,7 +839,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="header-pill-btn" onclick="stepBack()">Back</button>
+      <button class="header-back-btn" onclick="stepBack()">← Back</button>
       <button class="header-yt-btn" onclick="openYouTube()" title="YouTube Channel">▶</button>
     </div>
   </header>
@@ -794,12 +855,12 @@
     <button class="nav-pill" id="tab-audio" onclick="navigateTo('audio', true)">Audio</button>
   </nav>
 
-  <!-- Side Drawer (SHALOM menu) -->
+  <!-- Side Drawer (SHALOM MENU) -->
   <div id="drawer-backdrop" onclick="closeDrawer()"></div>
   <aside id="side-drawer">
     <div class="drawer-head">
       <span class="drawer-brand-caps">SHALOM</span>
-      <span class="drawer-menu-lower">menu</span>
+      <span class="drawer-menu-caps">MENU</span>
     </div>
 
     <div class="mode-row">
@@ -814,23 +875,24 @@
     <button class="drawer-item" id="nav-favorites" onclick="navigateTo('favorites', true); closeDrawer();">❤️ Favorites</button>
     <button class="drawer-item" id="nav-mysongs" onclick="navigateTo('mysongs', true); closeDrawer();">✍️ My Songs</button>
     <button class="drawer-item" id="nav-audio" onclick="navigateTo('audio', true); closeDrawer();">🎧 Audio</button>
-    <button class="drawer-item" id="nav-themes" onclick="navigateTo('themes', true); closeDrawer();">🎨 Themes</button>
-    <button class="drawer-item" id="nav-backgrounds" onclick="navigateTo('backgrounds', true); closeDrawer();">🖼️ Background</button>
+    <button class="drawer-item" id="nav-themes" onclick="navigateTo('themes', true); closeDrawer();">🎨 Themes (50)</button>
+    <button class="drawer-item" id="nav-backgrounds" onclick="navigateTo('backgrounds', true); closeDrawer();">🖼️ Background (50)</button>
     <button class="drawer-item" id="nav-settings" onclick="navigateTo('settings', true); closeDrawer();">⚙️ Settings</button>
     <button class="drawer-item" onclick="openYouTube(); closeDrawer();">
       <span class="yt-icon-inline">▶</span> YouTube
     </button>
 
     <div class="drawer-footer">
-      Designed by <strong>Shalom Studio Team, Sivakasi</strong>
-      <div class="drawer-credit-small">App Design &amp; Dev: Prakash</div>
+      <div>Designed by</div>
+      <div><strong>Shalom Studio Team, Sivakasi</strong></div>
+      <div style="color:var(--text-main); font-weight:800; margin-top:2px;">Prakash</div>
     </div>
   </aside>
 
   <!-- Main Content -->
   <main class="container">
 
-    <!-- Song Detail View (Preserves exact scroll position on exit) -->
+    <!-- Song Detail View -->
     <section id="song-detail-view">
       <div class="detail-card">
         <div class="detail-title" id="detail-title"></div>
@@ -838,7 +900,20 @@
         <div class="detail-toolbar">
           <button class="play-inline-btn" id="detail-play-btn" onclick="toggleInlineAudio()">▶ Play</button>
           <button class="fav-btn" id="detail-fav-btn" onclick="toggleDetailFav()">♡</button>
-          <button class="slideshow-btn" onclick="openSlideShow()">Slide Show</button>
+          <div class="detail-right-tools">
+            <button class="mini-settings-btn" onclick="toggleQuickFont()" title="Font Size Settings">⚙️</button>
+            <button class="slideshow-btn" onclick="openSlideShow()">Slide Show</button>
+          </div>
+        </div>
+        <div class="quick-font-popover" id="quick-font-popover">
+          <div class="settings-row" style="border-bottom:none; padding:0 0 8px;">
+            <span>Font Size: <strong id="quick-font-val">19px</strong></span>
+            <div style="display:flex; gap:6px;">
+              <button class="tab-btn" onclick="changeFont(-2)">A-</button>
+              <button class="tab-btn" onclick="changeFont(2)">A+</button>
+            </div>
+          </div>
+          <input type="range" id="quick-font-slider" min="14" max="34" value="19" style="width:100%;" oninput="setFontExact(this.value)" />
         </div>
         <div class="mini-audio-box" id="mini-audio-box">
           <audio id="detail-audio" controls preload="metadata"></audio>
@@ -851,14 +926,23 @@
       </div>
     </section>
 
-    <!-- 1. Library View (Home Screen) -->
+    <!-- 1. Library View (Sorted Letters Grid Only) -->
     <section id="view-library">
       <div class="section-header">
-        <div class="section-title" id="library-heading">LIBRARY (A-Z)</div>
+        <div class="section-title">LIBRARY (A-Z)</div>
         <div class="section-meta" id="library-meta"></div>
       </div>
       <div id="letter-grid" class="letter-grid"></div>
-      <div id="library-songs-container"></div>
+      <div id="library-status"></div>
+    </section>
+
+    <!-- 1b. Dedicated Library Letter Songs Screen -->
+    <section id="view-library-songs" style="display:none;">
+      <div class="section-header">
+        <div class="section-title" id="library-letter-heading">LIBRARY</div>
+        <div class="section-meta" id="library-letter-count"></div>
+      </div>
+      <div id="library-letter-songs-container"></div>
     </section>
 
     <!-- 2. All Songs View -->
@@ -870,16 +954,17 @@
       <div id="all-songs-container"></div>
     </section>
 
-    <!-- 3. Search View -->
+    <!-- 3. Search View (Shows all songs by default) -->
     <section id="view-search" style="display:none;">
       <div class="section-header">
         <div class="section-title">SEARCH</div>
+        <div class="section-meta" id="search-count-label"></div>
       </div>
       <input id="search-input" class="search-box" type="search" placeholder="Search song by number, title, album..." oninput="renderSearch()" />
       <div id="search-songs-container"></div>
     </section>
 
-    <!-- 4. Albums View (Line-by-line vertical list) -->
+    <!-- 4. Albums View -->
     <section id="view-albums" style="display:none;">
       <div class="section-header">
         <div class="section-title" id="albums-heading">ALBUMS</div>
@@ -914,8 +999,16 @@
       <div id="my-songs-container"></div>
     </section>
 
-    <!-- 7. Audio View -->
+    <!-- 7. Audio View with YouTube Notice -->
     <section id="view-audio" style="display:none;">
+      <div class="yt-notice-card">
+        <div class="yt-notice-text">
+          For songs without audio here, please visit our YouTube channel <strong>SHALOM SONGS jesurajan</strong>.
+        </div>
+        <div>
+          <button class="action-btn yt" onclick="openYouTube()">▶ Open YouTube Channel</button>
+        </div>
+      </div>
       <div class="section-header">
         <div class="section-title">AUDIO</div>
         <div class="section-meta" id="audio-count-label"></div>
@@ -923,18 +1016,18 @@
       <div id="audio-songs-container"></div>
     </section>
 
-    <!-- 8. Themes View -->
+    <!-- 8. Themes View (50) -->
     <section id="view-themes" style="display:none;">
       <div class="panel-card">
-        <h3>Color Themes (30)</h3>
+        <h3>Color Themes (50)</h3>
         <div class="swatch-grid" id="themes-grid"></div>
       </div>
     </section>
 
-    <!-- 9. Backgrounds View -->
+    <!-- 9. Backgrounds View (50) -->
     <section id="view-backgrounds" style="display:none;">
       <div class="panel-card">
-        <h3>Background Patterns (20)</h3>
+        <h3>Background Patterns (50)</h3>
         <div class="swatch-grid" id="backgrounds-grid"></div>
       </div>
     </section>
@@ -957,11 +1050,11 @@
       <div class="panel-card">
         <h3>Appearance</h3>
         <div class="settings-row">
-          <span>Color Themes (30)</span>
+          <span>Color Themes (50)</span>
           <button class="tab-btn" onclick="navigateTo('themes', true)">Open</button>
         </div>
         <div class="settings-row">
-          <span>Backgrounds (20)</span>
+          <span>Backgrounds (50)</span>
           <button class="tab-btn" onclick="navigateTo('backgrounds', true)">Open</button>
         </div>
       </div>
@@ -980,20 +1073,23 @@
           NEW COVENANT GOSPEL CHURCH<br/>
           THALAVAIPURAM, RAJAPALAM.
         </p>
-        <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
-          Designed by <strong>Shalom Studio Team, Sivakasi</strong><br/>
-          <span style="font-size:11px;">App Design &amp; Dev: Prakash</span>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.55;">
+          Designed by<br/>
+          <strong>Shalom Studio Team, Sivakasi</strong><br/>
+          <span style="color:var(--text-main); font-weight:800;">Prakash</span>
         </p>
       </div>
     </section>
 
-    <!-- Home Screen Footer -->
+    <!-- Footer under all pages -->
     <footer class="home-footer">
-      Designed by <strong>Shalom Studio Team, Sivakasi</strong>
+      <div>Designed by</div>
+      <div><strong>Shalom Studio Team, Sivakasi</strong></div>
+      <div class="footer-dev">Prakash</div>
     </footer>
   </main>
 
-  <!-- Slide Show Overlay (No swipe next/prev) -->
+  <!-- Slide Show Overlay -->
   <div id="slideshow-overlay">
     <div class="slide-text" id="slide-text"></div>
     <div class="slide-controls">
@@ -1009,6 +1105,22 @@
     const THEMES = [
       { id: "navy-gold", name: "Midnight Gold", p: "#0b1020", s: "#121933", c: "#182246", a: "#f5b942", t: "#f4f6fc", m: "#9aa7c7" },
       { id: "amoled-amber", name: "AMOLED Amber", p: "#000000", s: "#0d0d0d", c: "#171717", a: "#ffb300", t: "#ffffff", m: "#b0b0b0" },
+      { id: "neon-cyan", name: "Neon Cyan", p: "#040d14", s: "#081c2b", c: "#0d2b40", a: "#00f5ff", t: "#e8ffff", m: "#7ee8f0" },
+      { id: "neon-lime", name: "Neon Lime", p: "#070f05", s: "#0e1f0a", c: "#163010", a: "#39ff14", t: "#f2ffed", m: "#9ce88e" },
+      { id: "neon-pink", name: "Neon Pink", p: "#12040e", s: "#24081c", c: "#360d29", a: "#ff1493", t: "#fff0f8", m: "#f099cb" },
+      { id: "neon-yellow", name: "Electric Yellow", p: "#0c0c04", s: "#1a1a08", c: "#29290d", a: "#ffe600", t: "#ffffeb", m: "#e0da82" },
+      { id: "neon-orange", name: "Laser Orange", p: "#140802", s: "#291004", c: "#3d1806", a: "#ff6700", t: "#fff4ec", m: "#f0a97f" },
+      { id: "neon-purple", name: "Cyber Violet", p: "#0c0417", s: "#190830", c: "#260d4a", a: "#bf00ff", t: "#f8edff", m: "#d18ff0" },
+      { id: "neon-mint", name: "Glow Mint", p: "#03120d", s: "#06241a", c: "#0a3627", a: "#00ffaa", t: "#ebfff8", m: "#82e8c6" },
+      { id: "neon-red", name: "Crimson Laser", p: "#140306", s: "#29060c", c: "#3d0912", a: "#ff1744", t: "#fff0f2", m: "#f08f9f" },
+      { id: "neon-blue", name: "Electric Blue", p: "#030817", s: "#061130", c: "#0a1a47", a: "#00b0ff", t: "#edf7ff", m: "#8ecdf0" },
+      { id: "hyper-aqua", name: "Hyper Aqua", p: "#021212", s: "#042424", c: "#073636", a: "#18ffff", t: "#ebffff", m: "#87e8e8" },
+      { id: "acid-gold", name: "Acid Gold", p: "#121002", s: "#242004", c: "#363007", a: "#ffd600", t: "#fffde8", m: "#e0d484" },
+      { id: "hot-magenta", name: "Hot Magenta", p: "#140211", s: "#290422", c: "#3d0733", a: "#ff00cc", t: "#ffebfa", m: "#eb8fd8" },
+      { id: "toxic-green", name: "Toxic Green", p: "#051203", s: "#0a2406", c: "#10360a", a: "#76ff03", t: "#f3ffeb", m: "#aee884" },
+      { id: "solar-coral", name: "Solar Coral", p: "#140605", s: "#290d0a", c: "#3d1410", a: "#ff5252", t: "#ffefed", m: "#eb9e96" },
+      { id: "ultra-indigo", name: "Ultra Indigo", p: "#070517", s: "#0f0a2e", c: "#171045", a: "#7c4dff", t: "#f2edff", m: "#b09cf0" },
+      { id: "plasma-teal", name: "Plasma Teal", p: "#021210", s: "#042420", c: "#073630", a: "#1de9b6", t: "#ebfffb", m: "#87e8d2" },
       { id: "royal-cyan", name: "Royal Cyan", p: "#071626", s: "#0c223a", c: "#123052", a: "#22d3ee", t: "#ecfeff", m: "#8ec5d6" },
       { id: "emerald-dark", name: "Emerald Night", p: "#061a14", s: "#0b2920", c: "#113a2d", a: "#34d399", t: "#ecfdf5", m: "#8bc4b0" },
       { id: "crimson-velvet", name: "Crimson Velvet", p: "#1c080c", s: "#2b0d14", c: "#3b131d", a: "#fb7185", t: "#fff1f2", m: "#d6a0aa" },
@@ -1032,6 +1144,10 @@
       { id: "arctic-dark", name: "Arctic Dark", p: "#0b131a", s: "#12202b", c: "#1a2d3d", a: "#bae6fd", t: "#f0f9ff", m: "#9db7c9" },
       { id: "grape-gold", name: "Grape Gold", p: "#140b24", s: "#21123b", c: "#2f1a52", a: "#fbbf24", t: "#faf5ff", m: "#b5a0d1" },
       { id: "magenta-pro", name: "Magenta Pro", p: "#1d0816", s: "#2e0d23", c: "#401331", a: "#f43f5e", t: "#fff1f2", m: "#d19ab3" },
+      { id: "amber-flare", name: "Amber Flare", p: "#140b02", s: "#261504", c: "#381f06", a: "#ffab00", t: "#fff9eb", m: "#e0b878" },
+      { id: "cyber-rose", name: "Cyber Rose", p: "#14040a", s: "#260814", c: "#380c1e", a: "#ff4081", t: "#fff0f5", m: "#e892b2" },
+      { id: "neon-sky", name: "Neon Sky", p: "#030e17", s: "#061c2e", c: "#0a2a45", a: "#40c4ff", t: "#edf9ff", m: "#8cc8e8" },
+      { id: "matrix-dark", name: "Matrix Glow", p: "#020d04", s: "#041a08", c: "#07290d", a: "#00e676", t: "#ebfff2", m: "#82d9a0" },
       { id: "pure-light", name: "Pure Daylight", p: "#f8fafc", s: "#ffffff", c: "#eef2f7", a: "#b45309", t: "#0f172a", m: "#475569" },
       { id: "warm-paper", name: "Warm Paper", p: "#fdf6e3", s: "#f5ebd1", c: "#ece0c0", a: "#9a3412", t: "#292524", m: "#78716c" },
       { id: "sky-light", name: "Sky Breeze", p: "#f0f9ff", s: "#ffffff", c: "#e0f2fe", a: "#0369a1", t: "#0c4a6e", m: "#475569" },
@@ -1041,25 +1157,62 @@
 
     const BACKGROUNDS = [
       { id: "grid-classic", name: "Classic Grid", img: "linear-gradient(to right, rgba(255,255,255,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.065) 1px, transparent 1px)", size: "28px 28px" },
-      { id: "grid-gold", name: "Golden Grid", img: "linear-gradient(to right, rgba(245,185,66,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,185,66,0.12) 1px, transparent 1px)", size: "32px 32px" },
-      { id: "grid-fine", name: "Fine Graph", img: "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)", size: "16px 16px" },
-      { id: "dots-soft", name: "Soft Dots", img: "radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)", size: "20px 20px" },
-      { id: "dots-gold", name: "Gold Dots", img: "radial-gradient(rgba(245,185,66,0.22) 1.5px, transparent 1.5px)", size: "24px 24px" },
-      { id: "diag-lines", name: "Diagonal Lines", img: "repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 14px)", size: "auto" },
-      { id: "diag-reverse", name: "Crosshatch", img: "repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 16px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 16px)", size: "auto" },
-      { id: "aurora-1", name: "Aurora Glow", img: "radial-gradient(circle at 15% 20%, rgba(245,185,66,0.18), transparent 45%), radial-gradient(circle at 85% 80%, rgba(56,189,248,0.18), transparent 45%)", size: "100% 100%" },
-      { id: "aurora-2", name: "Purple Nebula", img: "radial-gradient(circle at 80% 15%, rgba(192,132,252,0.2), transparent 48%), radial-gradient(circle at 20% 85%, rgba(244,114,182,0.16), transparent 48%)", size: "100% 100%" },
-      { id: "aurora-3", name: "Emerald Mist", img: "radial-gradient(circle at 25% 25%, rgba(52,211,153,0.18), transparent 48%), radial-gradient(circle at 75% 75%, rgba(34,211,238,0.16), transparent 48%)", size: "100% 100%" },
-      { id: "cross-pattern", name: "Subtle Cross", img: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px)", size: "30px 30px" },
-      { id: "blueprint", name: "Blueprint", img: "linear-gradient(to right, rgba(56,189,248,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.11) 1px, transparent 1px)", size: "24px 24px" },
-      { id: "notebook", name: "Ruled Lines", img: "linear-gradient(to bottom, transparent 27px, rgba(255,255,255,0.07) 28px)", size: "100% 28px" },
-      { id: "checker", name: "Soft Checker", img: "linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%), linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%)", size: "32px 32px" },
-      { id: "sunset-fade", name: "Sunset Glow", img: "linear-gradient(180deg, rgba(249,115,22,0.14) 0%, transparent 50%, rgba(244,63,94,0.12) 100%)", size: "100% 100%" },
-      { id: "spotlight", name: "Top Spotlight", img: "radial-gradient(ellipse at 50% 0%, rgba(245,185,66,0.22), transparent 60%)", size: "100% 100%" },
-      { id: "radial-center", name: "Center Halo", img: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.09), transparent 55%)", size: "100% 100%" },
-      { id: "vertical-stripes", name: "Vertical Beams", img: "repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 24px)", size: "auto" },
-      { id: "woven", name: "Woven Fabric", img: "linear-gradient(to right, rgba(255,255,255,0.04) 2px, transparent 2px), linear-gradient(to bottom, rgba(255,255,255,0.04) 2px, transparent 2px)", size: "12px 12px" },
+      { id: "grid-gold", name: "Golden Grid", img: "linear-gradient(to right, rgba(245,185,66,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,185,66,0.16) 1px, transparent 1px)", size: "32px 32px" },
+      { id: "grid-cyan", name: "Neon Cyan Grid", img: "linear-gradient(to right, rgba(0,245,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,245,255,0.18) 1px, transparent 1px)", size: "26px 26px" },
+      { id: "grid-lime", name: "Neon Lime Grid", img: "linear-gradient(to right, rgba(57,255,20,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(57,255,20,0.15) 1px, transparent 1px)", size: "26px 26px" },
+      { id: "grid-pink", name: "Neon Pink Grid", img: "linear-gradient(to right, rgba(255,20,147,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,20,147,0.18) 1px, transparent 1px)", size: "26px 26px" },
+      { id: "grid-violet", name: "Cyber Violet Grid", img: "linear-gradient(to right, rgba(191,0,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(191,0,255,0.18) 1px, transparent 1px)", size: "26px 26px" },
+      { id: "grid-orange", name: "Laser Orange Grid", img: "linear-gradient(to right, rgba(255,103,0,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,103,0,0.18) 1px, transparent 1px)", size: "28px 28px" },
+      { id: "grid-fine", name: "Fine Graph", img: "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)", size: "16px 16px" },
+      { id: "dots-soft", name: "Soft Dots", img: "radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px)", size: "20px 20px" },
+      { id: "dots-gold", name: "Gold Dots", img: "radial-gradient(rgba(245,185,66,0.28) 1.6px, transparent 1.6px)", size: "24px 24px" },
+      { id: "dots-cyan", name: "Cyan Dots", img: "radial-gradient(rgba(0,245,255,0.28) 1.6px, transparent 1.6px)", size: "22px 22px" },
+      { id: "dots-pink", name: "Pink Dots", img: "radial-gradient(rgba(255,20,147,0.28) 1.6px, transparent 1.6px)", size: "22px 22px" },
+      { id: "dots-lime", name: "Lime Dots", img: "radial-gradient(rgba(57,255,20,0.26) 1.6px, transparent 1.6px)", size: "22px 22px" },
+      { id: "diag-lines", name: "Diagonal Lines", img: "repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 14px)", size: "auto" },
+      { id: "diag-reverse", name: "Crosshatch", img: "repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 16px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 16px)", size: "auto" },
+      { id: "diag-cyan", name: "Cyan Stripes", img: "repeating-linear-gradient(45deg, rgba(0,245,255,0.12) 0, rgba(0,245,255,0.12) 1px, transparent 1px, transparent 14px)", size: "auto" },
+      { id: "diag-gold", name: "Gold Stripes", img: "repeating-linear-gradient(-45deg, rgba(245,185,66,0.13) 0, rgba(245,185,66,0.13) 1px, transparent 1px, transparent 14px)", size: "auto" },
+      { id: "aurora-1", name: "Aurora Glow", img: "radial-gradient(circle at 15% 20%, rgba(245,185,66,0.24), transparent 45%), radial-gradient(circle at 85% 80%, rgba(56,189,248,0.24), transparent 45%)", size: "100% 100%" },
+      { id: "aurora-2", name: "Purple Nebula", img: "radial-gradient(circle at 80% 15%, rgba(192,132,252,0.26), transparent 48%), radial-gradient(circle at 20% 85%, rgba(244,114,182,0.22), transparent 48%)", size: "100% 100%" },
+      { id: "aurora-3", name: "Emerald Mist", img: "radial-gradient(circle at 25% 25%, rgba(52,211,153,0.24), transparent 48%), radial-gradient(circle at 75% 75%, rgba(34,211,238,0.22), transparent 48%)", size: "100% 100%" },
+      { id: "aurora-neon", name: "Cyber Aurora", img: "radial-gradient(circle at 15% 15%, rgba(0,245,255,0.26), transparent 45%), radial-gradient(circle at 85% 85%, rgba(255,20,147,0.24), transparent 45%)", size: "100% 100%" },
+      { id: "aurora-lime", name: "Electric Forest", img: "radial-gradient(circle at 20% 80%, rgba(57,255,20,0.22), transparent 46%), radial-gradient(circle at 80% 20%, rgba(0,255,170,0.22), transparent 46%)", size: "100% 100%" },
+      { id: "aurora-fire", name: "Solar Flare", img: "radial-gradient(circle at 50% 0%, rgba(255,103,0,0.28), transparent 52%), radial-gradient(circle at 50% 100%, rgba(255,23,68,0.22), transparent 52%)", size: "100% 100%" },
+      { id: "aurora-gold", name: "Royal Halo", img: "radial-gradient(circle at 50% 20%, rgba(255,214,0,0.26), transparent 50%), radial-gradient(circle at 50% 90%, rgba(124,77,255,0.22), transparent 50%)", size: "100% 100%" },
+      { id: "cross-pattern", name: "Subtle Cross", img: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px)", size: "30px 30px" },
+      { id: "blueprint", name: "Blueprint", img: "linear-gradient(to right, rgba(56,189,248,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.16) 1px, transparent 1px)", size: "24px 24px" },
+      { id: "notebook", name: "Ruled Lines", img: "linear-gradient(to bottom, transparent 27px, rgba(255,255,255,0.1) 28px)", size: "100% 28px" },
+      { id: "checker", name: "Soft Checker", img: "linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%), linear-gradient(-45deg, rgba(255,255,255,0.05) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.05) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.05) 75%)", size: "32px 32px" },
+      { id: "checker-cyan", name: "Cyan Checker", img: "linear-gradient(45deg, rgba(0,245,255,0.08) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,245,255,0.08) 25%, transparent 25%)", size: "28px 28px" },
+      { id: "sunset-fade", name: "Sunset Glow", img: "linear-gradient(180deg, rgba(249,115,22,0.2) 0%, transparent 50%, rgba(244,63,94,0.18) 100%)", size: "100% 100%" },
+      { id: "spotlight", name: "Top Spotlight", img: "radial-gradient(ellipse at 50% 0%, rgba(245,185,66,0.28), transparent 60%)", size: "100% 100%" },
+      { id: "spotlight-cyan", name: "Cyan Spotlight", img: "radial-gradient(ellipse at 50% 0%, rgba(0,245,255,0.26), transparent 60%)", size: "100% 100%" },
+      { id: "spotlight-pink", name: "Pink Spotlight", img: "radial-gradient(ellipse at 50% 0%, rgba(255,20,147,0.26), transparent 60%)", size: "100% 100%" },
+      { id: "radial-center", name: "Center Halo", img: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.14), transparent 55%)", size: "100% 100%" },
+      { id: "vertical-stripes", name: "Vertical Beams", img: "repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 24px)", size: "auto" },
+      { id: "horiz-scan", name: "Scanlines", img: "repeating-linear-gradient(0deg, rgba(0,245,255,0.07) 0, rgba(0,245,255,0.07) 1px, transparent 1px, transparent 6px)", size: "auto" },
+      { id: "woven", name: "Woven Fabric", img: "linear-gradient(to right, rgba(255,255,255,0.06) 2px, transparent 2px), linear-gradient(to bottom, rgba(255,255,255,0.06) 2px, transparent 2px)", size: "12px 12px" },
+      { id: "prism-1", name: "Prism Glow", img: "linear-gradient(135deg, rgba(0,245,255,0.16), transparent 45%, rgba(191,0,255,0.18))", size: "100% 100%" },
+      { id: "prism-2", name: "Citrus Wave", img: "linear-gradient(135deg, rgba(255,230,0,0.16), transparent 45%, rgba(57,255,20,0.16))", size: "100% 100%" },
+      { id: "prism-3", name: "Berry Wave", img: "linear-gradient(135deg, rgba(255,20,147,0.18), transparent 45%, rgba(0,176,255,0.16))", size: "100% 100%" },
+      { id: "mesh-1", name: "Corner Glows", img: "radial-gradient(at 0% 0%, rgba(255,214,0,0.22), transparent 50%), radial-gradient(at 100% 0%, rgba(0,245,255,0.2), transparent 50%), radial-gradient(at 100% 100%, rgba(255,20,147,0.2), transparent 50%)", size: "100% 100%" },
+      { id: "mesh-2", name: "Electric Mesh", img: "radial-gradient(at 0% 100%, rgba(57,255,20,0.18), transparent 50%), radial-gradient(at 100% 0%, rgba(124,77,255,0.22), transparent 50%)", size: "100% 100%" },
+      { id: "dots-dense", name: "Dense Matrix", img: "radial-gradient(rgba(0,230,118,0.2) 1px, transparent 1px)", size: "12px 12px" },
+      { id: "double-grid", name: "Double Grid", img: "linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(to right, rgba(245,185,66,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,185,66,0.08) 1px, transparent 1px)", size: "48px 48px, 48px 48px, 12px 12px, 12px 12px" },
+      { id: "radial-rings", name: "Soft Rings", img: "repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 28px)", size: "auto" },
+      { id: "gold-beams", name: "Gold Beams", img: "repeating-linear-gradient(120deg, rgba(245,185,66,0.09) 0, rgba(245,185,66,0.09) 2px, transparent 2px, transparent 32px)", size: "auto" },
+      { id: "magenta-beams", name: "Magenta Beams", img: "repeating-linear-gradient(120deg, rgba(255,0,204,0.09) 0, rgba(255,0,204,0.09) 2px, transparent 2px, transparent 32px)", size: "auto" },
+      { id: "edge-vignette", name: "Dark Vignette", img: "radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.45) 100%)", size: "100% 100%" },
+      { id: "spark-center", name: "Center Spark", img: "radial-gradient(circle at 50% 50%, rgba(255,214,0,0.22), transparent 48%)", size: "100% 100%" },
       { id: "solid", name: "Solid Clean", img: "none", size: "auto" }
+    ];
+
+    // Official Tamil base-letter sort order
+    const TAMIL_ORDER = [
+      "அ","ஆ","இ","ஈ","உ","ஊ","எ","ஏ","ஐ","ஒ","ஓ","ஔ","ஃ",
+      "க","ங","ச","ஞ","ட","ண","த","ந","ப","ம","ய","ர","ல","வ","ழ","ள","ற","ன",
+      "ஜ","ஷ","ஸ","ஹ","க்ஷ","ஶ்ரீ"
     ];
 
     let allSongs = [];
@@ -1084,6 +1237,15 @@
       const clean = title.trim().replace(/^[\d\.\-\s"'\(]+/, "");
       if (!clean) return "";
       return Array.from(clean)[0];
+    }
+
+    function compareTamilLetters(a, b) {
+      const ia = TAMIL_ORDER.indexOf(a);
+      const ib = TAMIL_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, "ta");
     }
 
     function isLightTheme(id) {
@@ -1126,7 +1288,7 @@
       if (!el) return;
       el.innerHTML = THEMES.map(th => `
         <div class="swatch-item ${th.id === activeThemeId ? 'active' : ''}" onclick="applyTheme('${th.id}')">
-          <div class="swatch-preview" style="background: linear-gradient(135deg, ${th.p} 45%, ${th.a} 100%);"></div>
+          <div class="swatch-preview" style="background: linear-gradient(135deg, ${th.p} 42%, ${th.a} 100%);"></div>
           <div>${th.name}</div>
         </div>
       `).join("");
@@ -1148,13 +1310,22 @@
       document.documentElement.style.setProperty("--lyric-size", lyricSize + "px");
       const valEl = document.getElementById("font-size-val");
       const slider = document.getElementById("font-slider");
+      const qVal = document.getElementById("quick-font-val");
+      const qSlider = document.getElementById("quick-font-slider");
       if (valEl) valEl.textContent = lyricSize + "px";
       if (slider) slider.value = lyricSize;
+      if (qVal) qVal.textContent = lyricSize + "px";
+      if (qSlider) qSlider.value = lyricSize;
       localStorage.setItem("shalom_font", String(lyricSize));
     }
 
     function changeFont(delta) {
       setFontExact(lyricSize + delta);
+    }
+
+    function toggleQuickFont() {
+      const pop = document.getElementById("quick-font-popover");
+      if (pop) pop.classList.toggle("open");
     }
 
     function hideSplash() {
@@ -1190,24 +1361,29 @@
       requestAnimationFrame(() => window.scrollTo(0, y));
     }
 
+    const ALL_VIEWS = [
+      "library", "library-songs", "all", "search", "albums",
+      "favorites", "mysongs", "audio", "themes", "backgrounds", "settings"
+    ];
+
     function navigateTo(view, pushHistory = true) {
       saveCurrentScroll();
       stopAudio();
       detailActive = false;
       currentView = view;
 
-      const views = ["library", "all", "search", "albums", "favorites", "mysongs", "audio", "themes", "backgrounds", "settings"];
       document.getElementById("song-detail-view").style.display = "none";
-      views.forEach(v => {
+      ALL_VIEWS.forEach(v => {
         const el = document.getElementById("view-" + v);
         if (el) el.style.display = (v === view) ? "block" : "none";
         const tab = document.getElementById("tab-" + v);
-        if (tab) tab.classList.toggle("active", v === view);
+        if (tab) tab.classList.toggle("active", v === view || (view === "library-songs" && v === "library"));
         const nav = document.getElementById("nav-" + v);
-        if (nav) nav.classList.toggle("active", v === view);
+        if (nav) nav.classList.toggle("active", v === view || (view === "library-songs" && v === "library"));
       });
 
       if (view === "library") renderLibrary();
+      if (view === "library-songs") renderLibraryLetterSongs();
       if (view === "all") renderAllSongs();
       if (view === "search") renderSearch();
       if (view === "albums") renderAlbums();
@@ -1216,7 +1392,7 @@
       if (view === "audio") renderAudioSongs();
 
       if (pushHistory) {
-        navStack.push({ view, detail: false });
+        navStack.push({ view, detail: false, letter: selectedLetter });
         try { history.pushState({ view, detail: false }, ""); } catch (e) {}
       }
       restoreScroll(view);
@@ -1234,6 +1410,7 @@
       if (navStack.length > 1) {
         navStack.pop();
         const prev = navStack[navStack.length - 1];
+        if (prev.letter) selectedLetter = prev.letter;
         if (prev.detail && prev.songId) {
           openSongDetail(prev.songId, false);
         } else {
@@ -1253,7 +1430,7 @@
       else favorites.push(id);
       localStorage.setItem("shalom_favs", JSON.stringify(favorites));
       if (!detailActive) {
-        if (currentView === "library") renderLibrary();
+        if (currentView === "library-songs") renderLibraryLetterSongs();
         if (currentView === "all") renderAllSongs();
         if (currentView === "search") renderSearch();
         if (currentView === "albums") renderAlbums();
@@ -1297,13 +1474,7 @@
       `;
     }
 
-    function renderLibrary() {
-      const grid = document.getElementById("letter-grid");
-      const container = document.getElementById("library-songs-container");
-      const heading = document.getElementById("library-heading");
-      const meta = document.getElementById("library-meta");
-
-      if (!allSongs.length) return;
+    function getLetterMap() {
       const map = new Map();
       allSongs.forEach(s => {
         const ch = getBaseLetter(s.title);
@@ -1311,28 +1482,39 @@
         if (!map.has(ch)) map.set(ch, []);
         map.get(ch).push(s);
       });
+      return map;
+    }
 
-      const letters = Array.from(map.keys());
+    function renderLibrary() {
+      const grid = document.getElementById("letter-grid");
+      const meta = document.getElementById("library-meta");
+      if (!allSongs.length) return;
+      const map = getLetterMap();
+      const letters = Array.from(map.keys()).sort(compareTamilLetters);
       meta.textContent = `${letters.length} Letters`;
       grid.innerHTML = letters.map(ch => `
-        <button class="letter-btn ${selectedLetter === ch ? 'active' : ''}" onclick="selectLetter('${ch}')">
+        <button class="letter-btn" onclick="openLetterScreen('${ch}')">
           <div class="letter-char">${ch}</div>
           <div class="letter-count">${map.get(ch).length}</div>
         </button>
       `).join("");
-
-      if (selectedLetter && map.has(selectedLetter)) {
-        heading.textContent = `LIBRARY — ${selectedLetter}`;
-        container.innerHTML = map.get(selectedLetter).map(songCardHtml).join("");
-      } else {
-        heading.textContent = "LIBRARY (A-Z)";
-        container.innerHTML = "";
-      }
     }
 
-    function selectLetter(ch) {
-      selectedLetter = (selectedLetter === ch) ? null : ch;
-      renderLibrary();
+    function openLetterScreen(ch) {
+      selectedLetter = ch;
+      scrollPositions["library-songs"] = 0;
+      navigateTo("library-songs", true);
+    }
+
+    function renderLibraryLetterSongs() {
+      const heading = document.getElementById("library-letter-heading");
+      const count = document.getElementById("library-letter-count");
+      const container = document.getElementById("library-letter-songs-container");
+      const map = getLetterMap();
+      const list = (selectedLetter && map.has(selectedLetter)) ? map.get(selectedLetter) : [];
+      heading.textContent = selectedLetter ? `LIBRARY — ${selectedLetter}` : "LIBRARY";
+      count.textContent = `${list.length} Songs`;
+      container.innerHTML = list.length ? list.map(songCardHtml).join("") : `<div class="status-box">No songs found.</div>`;
     }
 
     function renderAllSongs() {
@@ -1343,16 +1525,14 @@
     function renderSearch() {
       const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
       const container = document.getElementById("search-songs-container");
-      if (!q) {
-        container.innerHTML = `<div class="status-box">No songs found.</div>`;
-        return;
-      }
-      const list = allSongs.filter(s =>
+      const countEl = document.getElementById("search-count-label");
+      const list = !q ? allSongs : allSongs.filter(s =>
         String(s.id).includes(q) ||
         (s.title || "").toLowerCase().includes(q) ||
         (s.category || s.album || "").toLowerCase().includes(q) ||
         (s.lyrics || "").toLowerCase().includes(q)
       );
+      if (countEl) countEl.textContent = list.length + " Songs";
       container.innerHTML = list.length ? list.map(songCardHtml).join("") : `<div class="status-box">No songs found.</div>`;
     }
 
@@ -1434,7 +1614,7 @@
       document.getElementById("audio-count-label").textContent = list.length + " Songs";
       document.getElementById("audio-songs-container").innerHTML = list.length
         ? list.map(songCardHtml).join("")
-        : `<div class="status-box">No songs found.</div>`;
+        : `<div class="status-box">No audio files found.</div>`;
     }
 
     function openSongDetail(id, pushHistory = true) {
@@ -1444,11 +1624,12 @@
       currentSongObj = s;
       detailActive = true;
 
-      ["library", "all", "search", "albums", "favorites", "mysongs", "audio", "themes", "backgrounds", "settings"].forEach(v => {
+      ALL_VIEWS.forEach(v => {
         const el = document.getElementById("view-" + v);
         if (el) el.style.display = "none";
       });
       document.getElementById("song-detail-view").style.display = "block";
+      document.getElementById("quick-font-popover").classList.remove("open");
 
       document.getElementById("detail-title").textContent = `${s.id}. ${s.title || ""}`;
       document.getElementById("detail-sub").textContent = `${s.category || s.album || ""} | ${s.language || "தமிழ்"}`;
@@ -1473,7 +1654,7 @@
       }
 
       if (pushHistory) {
-        navStack.push({ view: currentView, detail: true, songId: s.id });
+        navStack.push({ view: currentView, detail: true, songId: s.id, letter: selectedLetter });
         try { history.pushState({ view: currentView, detail: true, songId: s.id }, ""); } catch (e) {}
       }
       window.scrollTo(0, 0);
@@ -1554,7 +1735,7 @@
         }
       }
       document.getElementById("song-count-pill").textContent = "Load failed";
-      document.getElementById("library-songs-container").innerHTML = `
+      document.getElementById("library-status").innerHTML = `
         <div class="status-box">
           <div>songs.json could not be loaded (${lastErr ? lastErr.message : "Error"})</div>
           <button class="retry-btn" onclick="loadSongs()">Retry</button>
@@ -1565,6 +1746,7 @@
     function onSongsLoaded() {
       document.getElementById("song-count-pill").textContent = `${allSongs.length} Loaded`;
       renderLibrary();
+      renderSearch();
     }
 
     applyTheme(activeThemeId);
