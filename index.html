@@ -234,7 +234,7 @@
     }
 
     /* Compact Library Letters Grid */
-    .letter-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 10px; }
+    .letter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
     .letter-btn { padding: 9px 4px; border-radius: 11px; border: 1px solid var(--border); background: rgba(20, 26, 52, 0.92); color: #ffd166; cursor: pointer; text-align: center; }
     .letter-btn.active { background: linear-gradient(135deg, #6b4ce6, #e67e22); color: #ffffff; border-color: transparent; }
     .letter-char { font-size: 18px; font-weight: 900; line-height: 1.1; }
@@ -1228,6 +1228,29 @@
     }
     function nextSlide() { if (slideLines.length) { slideIdx = (slideIdx + 1) % slideLines.length; updateSlideView(); } }
     function prevSlide() { if (slideLines.length) { slideIdx = (slideIdx - 1 + slideLines.length) % slideLines.length; updateSlideView(); } }
+
+    /* Swipe Left / Right on Slide Show */
+    (function setupSlideSwipe() {
+      let sx = 0, sy = 0;
+      const ov = document.getElementById("slideshow-overlay");
+      if (!ov) return;
+      ov.addEventListener("touchstart", e => {
+        if (e.target.closest(".slide-popover") || e.target.closest(".slide-controls") || e.target.closest(".slide-top-bar")) return;
+        const t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+      }, { passive: true });
+      ov.addEventListener("touchend", e => {
+        if (e.target.closest(".slide-popover") || e.target.closest(".slide-controls") || e.target.closest(".slide-top-bar")) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        const isForceLand = ov.classList.contains("force-land") && window.innerHeight > window.innerWidth;
+        const dist = isForceLand ? dy : dx;
+        const cross = isForceLand ? dx : dy;
+        if (Math.abs(dist) < 40 || Math.abs(dist) < Math.abs(cross) * 1.2) return;
+        if (dist < 0) nextSlide();
+        else prevSlide();
+      }, { passive: true });
+    })();
+
     function closeSlideShow() {
       closeAllSlidePanels();
       const ov = document.getElementById("slideshow-overlay");
