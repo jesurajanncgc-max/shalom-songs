@@ -1152,9 +1152,7 @@
       document.getElementById("detail-title").textContent = `${s.id}. ${s.title || ""}`;
       document.getElementById("detail-sub").textContent = `${s.category || s.album || ""} | ${s.language || "தமிழ்"}`;
       const lyricContainer = document.getElementById("detail-lyrics");
-      const rawLines = String(s.lyrics || "").split(/
-?
-/);
+      const rawLines = String(s.lyrics || "").split(/\r?\n/);
       lyricContainer.innerHTML = rawLines.map(ln => {
         const t = ln.trim();
         if (!t) return `<div class="lyric-stanza-gap"></div>`;
@@ -1212,9 +1210,7 @@
     function updateSlideView() { document.getElementById("slide-text").textContent = slideLines[slideIdx] || ""; document.getElementById("slide-counter").textContent = `${slideIdx + 1} / ${slideLines.length}`; }
     function openSlideShow() {
       if (!currentSongObj) return;
-      const lines = (currentSongObj.lyrics || "").split(/
-?
-/).map(x => x.trim()).filter(Boolean);
+      const lines = (currentSongObj.lyrics || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
       slideLines = lines.length ? lines : [(currentSongObj.title || "")];
       slideIdx = 0; closeAllSlidePanels(); applySlideMotionState(); applyMovingBg(activeMotionId);
       renderSlideMiniThemes(); renderSlideMiniBgs(); renderSlideMiniMotions(); renderColorRowInto("slide-color-row");
@@ -1246,10 +1242,10 @@
 
     function normalizeSongs(d) { return Array.isArray(d) ? d : (d && Array.isArray(d.songs) ? d.songs : []); }
     async function loadSongs() {
-      try { if (window.ShalomBridge && typeof window.ShalomBridge.getSongsJson === "function") { const raw = window.ShalomBridge.getSongsJson(); if (raw) { allSongs = normalizeSongs(JSON.parse(raw.replace(/^﻿/, ""))); if (allSongs.length) return onSongsLoaded(); } } } catch (e) {}
+      try { if (window.ShalomBridge && typeof window.ShalomBridge.getSongsJson === "function") { const raw = window.ShalomBridge.getSongsJson(); if (raw) { allSongs = normalizeSongs(JSON.parse(raw.replace(/^\uFEFF/, ""))); if (allSongs.length) return onSongsLoaded(); } } } catch (e) {}
       let lastErr = null;
       for (const u of ["./songs.json", "songs.json"]) {
-        try { const res = await fetch(u + "?v=" + Date.now(), { cache: "no-store" }); if (!res.ok) throw new Error("HTTP " + res.status); allSongs = normalizeSongs(JSON.parse((await res.text()).replace(/^﻿/, ""))); if (allSongs.length) return onSongsLoaded(); } catch (err) { lastErr = err; }
+        try { const res = await fetch(u + "?v=" + Date.now(), { cache: "no-store" }); if (!res.ok) throw new Error("HTTP " + res.status); allSongs = normalizeSongs(JSON.parse((await res.text()).replace(/^\uFEFF/, ""))); if (allSongs.length) return onSongsLoaded(); } catch (err) { lastErr = err; }
       }
       document.getElementById("song-count-pill").textContent = "Load failed";
       document.getElementById("library-status").innerHTML = `<div class="status-box"><div>songs.json could not be loaded (${lastErr ? lastErr.message : "Error"})</div><button class="retry-btn" onclick="loadSongs()">Retry</button></div>`;
